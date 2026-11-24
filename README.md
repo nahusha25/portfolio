@@ -20,18 +20,18 @@ This is a modern static portfolio site built with semantic HTML5, pure CSS3 desi
 - **Experience**: Industry internships:
   - **ERPNext Developer Intern** — ATHRU Technologies Pvt. Ltd., Bangalore (Sep 2026 – Present)
 - **Skills**: Organized across:
-  - *Programming Languages*: Java, Python, JavaScript, C, SQL
-  - *Web & Frameworks*: React, Django, HTML5, CSS3, Bootstrap
-  - *ERP & Business Systems*: ERPNext, Custom DocTypes, Workflow Automation, Server/Client Scripts
-  - *Databases & Cloud*: MySQL, SQLite, Relational Database Design (DBMS), Cloud Computing
-  - *Tools & Methodologies*: Git, GitHub, RESTful APIs, Agile
+  - *Programming Languages*: Python, Java, JavaScript, C, SQL
+  - *Web Technologies*: React, Django, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap
+  - *ERP & Frameworks*: ERPNext, Frappe, Custom DocTypes, Workflow Automation, Server/Client Scripts
+  - *Databases & Cloud*: MySQL, SQLite, MariaDB, Relational Database Design, AWS, GCP
+  - *Tools & Concepts*: Git, GitHub, REST APIs, Agile, FastAPI, SQLAlchemy, Google OR-Tools
 - **Projects**: The 4 featured projects:
-  - *AutoFleet – Vehicle Service Management App* (Frappe, ERPNext, Python, MariaDB) [Primary Featured]
+  - *Izen Bistro – Restaurant Management System* (Frappe, ERPNext, Python, JavaScript, MariaDB) [Primary Featured]
   - *Placement Week Scheduler – Command Center* (Python, FastAPI, Google OR-Tools, Next.js)
   - *Pet Adoption & Rescue Portal* (Python, Django, SQLite)
   - *Clothing E-Commerce Web Application* (JavaScript, HTML5, CSS3, REST APIs)
 - **Certifications & Achievements**:
-  - Introduction to Generative AI – IBM SkillBuild
+  - Introduction to Generative AI – IBM SkillsBuild
   - Machine Learning with Python – Infosys Springboard
   - Java Full-Stack Development Workshop – Learn Online
   - Participant, BMS College of Engineering Hackathon
