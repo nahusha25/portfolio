@@ -12,7 +12,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nahushar.online/">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://nahushar.online/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nahusha R, ERPNext and full-stack developer. Show me how the work gets done. I'll build the software for it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23FFDF80'/%3E%3Ctext x='50' y='68' font-size='50' font-family='Arial,sans-serif' font-weight='700' fill='%231C1F26' text-anchor='middle'%3ENR%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,15 +70,60 @@
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px));
   }
   .docket h2 { font-size: 1.35rem; }
-  .docket li { padding-top: 14px; margin-top: 14px; border-top: 1.5px dashed var(--docket-line); }
   .docket b { display: block; font-weight: 650; }
   .docket .row { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
   .docket .sum { font-weight: 650; }
+  .docket .part { padding-top: 12px; margin-top: 12px; border-top: 1.5px dashed var(--docket-line); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .order[hidden] { display: none; }
+  .dishes { border: 0; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dishes label { position: relative; cursor: pointer; }
+  .dishes input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: inherit; }
+  .dishes span { display: block; padding: 8px 12px 6px; border: 1.5px solid var(--docket-line); font-weight: 600; }
+  .dishes i { display: block; font-style: normal; font-weight: 400; }
+  .dishes input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fff6da; }
+  .dishes input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .dishes:disabled { opacity: .55; }
+  .dishes:disabled input { cursor: default; }
+  .step { display: block; width: 100%; margin-top: 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .step:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .say { margin-top: 10px; min-height: 2.8em; }
+  .docket .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; font-size: .95rem; }
+  .docket .stages li { margin: 0; padding: 5px 0 0; border-top: 4px solid #dcc47c; color: #6b5a1f; }
+  .docket .stages li.done { border-color: var(--ink); color: var(--ink); }
+  .docket .stages li.now { font-weight: 650; }
+  .docket .row { padding: 1px 6px; margin: 0 -6px; }
+  .docket .row.hit { animation: hit 1.6s ease-out; }
+  @keyframes hit { 0%, 45% { background: #fff; } }
+  @media (prefers-reduced-motion: reduce) { .docket .row.hit { animation: none; background: #fff; } }
   .under { margin-top: 14px; font-size: 1rem; color: var(--soft); }
 
   /* Projects */
   .work > h2, .plain > h2 { font-size: 2rem; font-stretch: 92%; }
   .work > .lead { margin-top: 10px; color: var(--soft); max-width: 40em; }
+  .index { margin-top: 28px; border-bottom: 1px solid var(--line); }
+  .index a { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
+  .index a:hover { background: none; }
+  .index a:hover b { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .index img, .index .swap { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; border: 1px solid var(--line); }
+  .index .swap { display: grid; place-items: center; background: var(--docket); border-color: var(--docket); font-weight: 650; }
+  .index a > span:last-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 32px; align-items: baseline; }
+  .index b { font-size: 1.45rem; font-weight: 650; font-stretch: 90%; line-height: 1.15; }
+  .index b + span { color: var(--soft); }
+
+  .flow { margin-top: 34px; }
+  .flow svg { display: block; width: 100%; height: auto; font-size: 18px; }
+  .flow text { text-anchor: middle; fill: var(--ink); }
+  .flow .lane { fill: #f4f5f7; }
+  .flow g rect { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+  .flow .key rect { fill: var(--docket); }
+  .flow .name { text-anchor: start; font-weight: 650; }
+  .flow .note { text-anchor: start; }
+  .flow .line path { fill: none; stroke: var(--ink); stroke-width: 1.5; marker-end: url(#tip); }
+  .flow marker path { fill: var(--ink); }
+  .flow ol { display: none; }
+  .flow figcaption { margin-top: 10px; font-size: 1rem; color: var(--soft); }
+
   .project { border-top: 2px solid var(--ink); margin-top: 56px; padding-top: 26px; }
   .project + .project { margin-top: 104px; }
   .project h3 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-stretch: 90%; letter-spacing: -0.012em; }
@@ -126,6 +175,11 @@
   @media (max-width: 900px) {
     .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 60px; padding-bottom: 84px; }
     .docket-wrap { max-width: 460px; }
+    .flow svg { display: none; }
+    .flow ol { display: block; counter-reset: f; border: 1px solid var(--line); padding: 4px 20px; }
+    .flow li { counter-increment: f; position: relative; padding: 12px 0 12px 32px; }
+    .flow li + li { border-top: 1px solid var(--line); }
+    .flow li::before { content: counter(f); position: absolute; left: 0; font-weight: 650; }
     .pair { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .pair .shot { max-width: 640px; }
     .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -140,6 +194,10 @@
     .hero { padding-top: 48px; }
     .hero .intro, .project .what { font-size: 1.18rem; }
     .notes { grid-template-columns: minmax(0, 1fr); }
+    .index a { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .index a > span:last-child { grid-template-columns: minmax(0, 1fr); }
+    .index b { font-size: 1.25rem; }
+    .index .swap { font-size: .95rem; }
     .project + .project { margin-top: 76px; }
     .chain { grid-template-columns: minmax(0, 1fr); }
     .chain li + li { border-left: 0; border-top: 1px solid var(--line); }
@@ -175,30 +233,49 @@
       </div>
     </div>
 
-    <div class="docket-wrap">
+    <div class="docket-wrap" id="demo">
       <div class="docket">
-        <h2>What happens when Room 101 orders paneer tikka</h2>
-        <ol>
-          <li><b>The kitchen gets a ticket</b>1 × Paneer Tikka, Room 101</li>
-          <li><b>Ingredients leave the stock</b>
-            <div class="row"><span>Paneer</span><span>250 g</span></div>
-            <div class="row"><span>Spices and masala</span><span>50 g</span></div>
-            <div class="row"><span>Cooking oil</span><span>50 ml</span></div>
-          </li>
-          <li><b>The guest's bill updates on delivery</b>
-            <div class="row"><span>Food</span><span>₹320.00</span></div>
-            <div class="row"><span>GST at 5%</span><span>₹16.00</span></div>
-            <div class="row sum"><span>Added to the room</span><span>₹336.00</span></div>
-          </li>
-        </ol>
+        <h2>Send an order to Room 101</h2>
+        <form class="order" hidden>
+          <fieldset class="dishes">
+            <legend class="sr">Choose a dish</legend>
+            <label><input type="radio" name="dish" value="tikka" checked><span>Paneer Tikka <i>₹320</i></span></label>
+            <label><input type="radio" name="dish" value="dal"><span>Dal Makhani <i>₹280</i></span></label>
+          </fieldset>
+          <button class="button step" type="submit">Order to Room 101</button>
+          <p class="say" role="status">Pick a dish, then follow the order through the kitchen.</p>
+          <ol class="stages" aria-label="Order progress">
+            <li>Confirmed</li><li>Preparing</li><li>Ready</li><li>Delivered</li>
+          </ol>
+        </form>
+        <div class="part">
+          <b>Kitchen stock</b>
+          <div class="row" data-stock="paneer"><span>Paneer</span><span>500 g</span></div>
+          <div class="row" data-stock="spices"><span>Spices and masala</span><span>200 g</span></div>
+          <div class="row" data-stock="oil"><span>Cooking oil</span><span>150 ml</span></div>
+          <div class="row" data-stock="cream"><span>Cream and butter</span><span>300 g</span></div>
+        </div>
+        <div class="part">
+          <b>Room 101's hotel bill</b>
+          <div class="row" data-bill="food"><span>Food</span><span>₹0.00</span></div>
+          <div class="row" data-bill="gst"><span>GST at 5%</span><span>₹0.00</span></div>
+          <div class="row sum" data-bill="total"><span>Added to the room</span><span>₹0.00</span></div>
+        </div>
       </div>
-      <p class="under">I connected my restaurant system to a hotel system to make this work. <a href="#izensphere">See how</a></p>
+      <p class="under">A simplified demo with sample data. It follows the same rules as the real system. <a href="#izensphere">See the real one</a></p>
     </div>
   </section>
 
   <section class="page work" id="work">
     <h2>Projects</h2>
     <p class="lead">Four business systems, then a smaller tool for stock costs. All the code is public, and the screenshots use demo data.</p>
+    <ul class="index">
+      <li><a href="#restrosphere"><img src="assets/projects/thumb-restro.webp" width="400" height="240" alt=""><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span></a></li>
+      <li><a href="#izensphere"><img src="assets/projects/thumb-hotel.webp" width="400" height="240" alt=""><span><b>Izensphere Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span></a></li>
+      <li><a href="#workforce"><img src="assets/projects/thumb-work.webp" width="400" height="240" alt=""><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span></a></li>
+      <li><a href="#education"><img src="assets/projects/thumb-edu.webp" width="400" height="240" alt=""><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span></a></li>
+      <li><a href="#fifo"><span class="swap" aria-hidden="true">₹60 → ₹80</span><span><b>FIFO Repost Engine</b><span>Corrects stock costs after an old price changes.</span></span></a></li>
+    </ul>
 
     <article class="project" id="restrosphere">
       <h3>RestroSphere</h3>
@@ -236,6 +313,32 @@
       <figure class="shot">
         <a href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt="Hotel bill listing a room-service paneer tikka for 336 rupees above two nights in Room 101, with GST and a grand total of 6,216 rupees."></a>
         <figcaption>A guest's hotel bill. The first line came from the restaurant kitchen.</figcaption>
+      </figure>
+
+      <figure class="flow">
+        <svg viewBox="0 0 1076 356" role="img" aria-labelledby="flow-t">
+          <title id="flow-t">How a room-service order moves between RestroSphere and the hotel app. The same steps are listed in text on small screens.</title>
+          <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
+          <rect class="lane" x="0" y="0" width="1076" height="166"/><rect class="lane" x="0" y="190" width="1076" height="166"/>
+          <text class="name" x="20" y="31">RestroSphere</text><text class="name" x="20" y="221">Hotel app</text>
+          <g class="line"><path d="M115 128V244"/><path d="M210 285H362V130"/><path d="M457 91H517"/><path d="M709 91H770"/><path d="M866 128V244"/><path d="M771 285H712"/></g>
+          <g class=""><rect x="20" y="54" width="190" height="74"/><text x="115" y="86">Guest orders</text><text x="115" y="109">from the room</text></g>
+          <g class=""><rect x="20" y="248" width="190" height="74"/><text x="115" y="280">Is the guest</text><text x="115" y="303">still staying?</text></g>
+          <g class=""><rect x="267" y="54" width="190" height="74"/><text x="362" y="86">Kitchen display</text><text x="362" y="109">shows the order</text></g>
+          <g class=""><rect x="520" y="54" width="190" height="74"/><text x="615" y="86">Preparing uses</text><text x="615" y="109">up the stock</text></g>
+          <g class=""><rect x="773" y="54" width="190" height="74"/><text x="868" y="86">Order is</text><text x="868" y="109">delivered</text></g>
+          <g class="key"><rect x="773" y="248" width="190" height="74"/><text x="868" y="280">Already on</text><text x="868" y="303">the bill?</text></g>
+          <g class=""><rect x="519" y="248" width="190" height="74"/><text x="614" y="280">No: add food</text><text x="614" y="303">and GST</text></g>
+          <text class="note" x="976" y="280">Yes: no</text><text class="note" x="976" y="302">charge</text>
+        </svg>
+        <ol>
+          <li><b>RestroSphere</b> takes the order from the room.</li>
+          <li><b>Hotel app</b> confirms the guest is still staying.</li>
+          <li><b>RestroSphere</b> shows it to the kitchen. Preparing it uses up the stock.</li>
+          <li><b>RestroSphere</b> marks it delivered.</li>
+          <li><b>Hotel app</b> looks for the order number on the bill. If it's missing, food and GST are added. If it's there, nothing is charged.</li>
+        </ol>
+        <figcaption>One room-service order, passed between the two apps.</figcaption>
       </figure>
 
       <div class="notes">
@@ -388,5 +491,81 @@
 </main>
 
 <footer class="page">Nahusha R, Bangalore, 2026</footer>
+<script>
+(function () {
+  var demo = document.getElementById('demo'), form = demo.querySelector('form');
+  var button = form.querySelector('.step'), say = form.querySelector('.say'), dishes = form.querySelector('.dishes');
+  var stages = form.querySelectorAll('.stages li');
+  // Prices, recipes, stages and GST match the real app. Amounts are in g and ml.
+  var menu = {
+    tikka: { name: 'Paneer Tikka', price: 320, uses: { paneer: 250, spices: 50, oil: 50 } },
+    dal: { name: 'Dal Makhani', price: 280, uses: { cream: 100, spices: 50 } }
+  };
+  var names = { paneer: 'paneer', spices: 'spices', oil: 'cooking oil', cream: 'cream and butter' };
+  var stock, bill, order, count;
+
+  function money(n) { return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function put(kind, key, text, flash) {
+    var row = demo.querySelector('[data-' + kind + '="' + key + '"]');
+    row.lastElementChild.textContent = text;
+    row.classList.remove('hit');
+    if (flash) { void row.offsetWidth; row.classList.add('hit'); }
+  }
+  function showStock(changed) {
+    Object.keys(stock).forEach(function (k) { put('stock', k, stock[k] + (k === 'oil' ? ' ml' : ' g'), changed && changed[k]); });
+  }
+  function showBill(flash) {
+    var food = bill.reduce(function (sum, line) { return sum + line.price; }, 0), gst = food * 0.05;
+    put('bill', 'food', money(food), flash); put('bill', 'gst', money(gst), flash); put('bill', 'total', money(food + gst), flash);
+  }
+  function show(stage, label, text) {
+    stages.forEach(function (li, i) {
+      li.className = i < stage ? 'done' : i === stage ? 'done now' : '';
+      if (i === stage) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    dishes.disabled = stage >= 0;
+    button.textContent = label; say.textContent = text;
+  }
+  function reset() {
+    stock = { paneer: 500, spices: 200, oil: 150, cream: 300 }; bill = []; order = null; count = 154;
+    showStock(); showBill();
+    show(-1, 'Order to Room 101', 'Pick a dish, then follow the order through the kitchen.');
+  }
+  function postToBill() {
+    if (bill.some(function (line) { return line.id === order.id; })) return false;
+    bill.push({ id: order.id, price: order.dish.price }); return true;
+  }
+  var steps = {
+    confirmed: function () {
+      var short = Object.keys(order.dish.uses).filter(function (k) { return stock[k] < order.dish.uses[k]; });
+      if (short.length) {
+        order.at = 'blocked';
+        return show(0, 'Restock and start over', 'Not enough ' + names[short[0]] + ' in the kitchen, so this can\'t be prepared. Stock never goes below zero.');
+      }
+      Object.keys(order.dish.uses).forEach(function (k) { stock[k] -= order.dish.uses[k]; });
+      showStock(order.dish.uses); order.at = 'preparing';
+      show(1, 'Mark as ready', 'The recipe\'s ingredients have left the kitchen stock.');
+    },
+    preparing: function () { order.at = 'ready'; showStock(); show(2, 'Mark as delivered', 'The food is ready to go up to Room 101.'); },
+    ready: function () {
+      postToBill(); showBill(true); order.at = 'delivered';
+      show(3, 'Send the delivery again', 'Food and GST are on the hotel bill. Now try sending the same delivery twice.');
+    },
+    delivered: function () {
+      if (!postToBill()) { showBill(); order.at = 'done'; show(3, 'Order something else', order.id + ' is already on the bill, so the guest isn\'t charged twice.'); }
+    },
+    done: function () { order = null; show(-1, 'Order to Room 101', 'Pick a dish. The bill and the stock carry on from here.'); },
+    blocked: reset
+  };
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (order) return steps[order.at]();
+    count += 1;
+    order = { id: 'ORD-0' + count, dish: menu[form.elements.dish.value], at: 'confirmed' };
+    show(0, 'Start preparing', order.id + ': 1 × ' + order.dish.name + '. The kitchen display has it.');
+  });
+  reset(); form.hidden = false;
+})();
+</script>
 </body>
 </html>
