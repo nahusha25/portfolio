@@ -20,22 +20,22 @@ This is a modern static portfolio site built with semantic HTML5, pure CSS3 desi
 - **Experience**: Industry internships:
   - **ERPNext Developer Intern** — ATHRU Technologies Pvt. Ltd., Bangalore (Sep 2026 – Present)
 - **Skills**: Organized across:
-  - *Programming Languages*: Python, Java, JavaScript, C, SQL
-  - *Web Technologies*: React, Django, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap
-  - *ERP & Frameworks*: ERPNext, Frappe, Custom DocTypes, Workflow Automation, Server/Client Scripts
-  - *Databases & Cloud*: MySQL, SQLite, MariaDB, Relational Database Design, AWS, GCP
-  - *Tools & Concepts*: Git, GitHub, REST APIs, Agile, FastAPI, SQLAlchemy, Google OR-Tools
+  - *Programming Languages*: Python, Java, JavaScript, TypeScript, C, SQL
+  - *Web Technologies*: React, Vue.js, Django, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap
+  - *ERP & Frameworks*: ERPNext, Frappe, Custom DocTypes, Server/Client Scripts
+  - *Databases & Cloud*: MySQL, SQLite, MariaDB, Redis, Relational Database Design, AWS, GCP
+  - *Tools & Concepts*: Git, GitHub, REST APIs, Socket.IO, Agile, FastAPI, SQLAlchemy, Google OR-Tools
 - **Projects**: The 4 featured projects:
-  - *Izen Bistro – Restaurant Management System* (Frappe, ERPNext, Python, JavaScript, MariaDB) [Primary Featured]
-  - *Placement Week Scheduler – Command Center* (Python, FastAPI, Google OR-Tools, Next.js)
-  - *Pet Adoption & Rescue Portal* (Python, Django, SQLite)
-  - *Clothing E-Commerce Web Application* (JavaScript, HTML5, CSS3, REST APIs)
+  - *RestroSphere – Restaurant Management* (Frappe v16, ERPNext, Python, JavaScript, MariaDB, Socket.IO) [Primary Featured]
+  - *Izensphere Stay & Dine – Hotel PMS* (Frappe v16, ERPNext, React, TypeScript, Tailwind CSS, Socket.IO)
+  - *Workforce Management* (Frappe v16, Python, React 19, Vite, Tailwind CSS, MariaDB, Redis, Leaflet)
+  - *Education Management Portal* (Frappe, ERPNext, Python, Vue.js, Tailwind CSS, MariaDB)
 - **Certifications & Achievements**:
   - Introduction to Generative AI – IBM SkillsBuild
   - Machine Learning with Python – Infosys Springboard
-  - Java Full-Stack Development Workshop – Learn Online
-  - Participant, BMS College of Engineering Hackathon
-  - Participant, VTU Debate Competition
+  - Java Full-Stack Development Workshop
+  - Active participant, BMS College of Engineering Hackathon
+  - Active participant, VTU Debate Competition
 - **Languages & Interests**:
   - *Languages*: English, Kannada, Hindi, Marathi
   - *Interests*: Bike riding, Traveling
