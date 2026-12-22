@@ -52,8 +52,9 @@
   .top li a:hover { text-decoration: underline; text-decoration-color: var(--mark); background: none; }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; align-items: center; padding-top: 88px; padding-bottom: 112px; }
-  .hero h1 { font-size: clamp(2.5rem, 5.4vw, 4.25rem); font-stretch: 88%; letter-spacing: -0.008em; line-height: 1.02; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; align-items: center; padding-top: 64px; padding-bottom: 104px; }
+  .hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.75rem); font-stretch: 88%; letter-spacing: -0.008em; line-height: 1.02; }
+  .hero h1 span { display: block; text-wrap: balance; }
   .hero .intro { margin-top: 28px; font-size: 1.3rem; line-height: 1.45; max-width: 33em; }
   .hero .links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
   .button { background: var(--ink); color: #fff; text-decoration: none; padding: 13px 22px 11px; font-weight: 600; }
@@ -165,7 +166,7 @@
 <main>
   <section class="page hero">
     <div>
-      <h1>Show me how the work gets done. I'll build the software for it.</h1>
+      <h1><span>Show me how the work gets done.</span> <span>I'll build the software for it.</span></h1>
       <p class="intro">I'm Nahusha, a full-stack and ERPNext developer in Bangalore. My projects so far cover restaurants, hotels, field teams and colleges, built mostly in Python and JavaScript. I'm open to software developer roles.</p>
       <div class="links">
         <a class="button" href="#work">See my projects</a>
