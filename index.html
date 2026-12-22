@@ -176,7 +176,7 @@
   footer.page { margin-top: 104px; padding-bottom: 40px; color: var(--soft); font-size: 1rem; }
 
   @media (max-width: 900px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 60px; padding-bottom: 84px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 44px; padding-bottom: 84px; }
     .docket-wrap { max-width: 460px; }
     .flow svg { display: none; }
     .flow ol { display: block; counter-reset: f; border: 1px solid var(--line); padding: 4px 20px; }
@@ -543,7 +543,7 @@
       var short = Object.keys(order.dish.uses).filter(function (k) { return stock[k] < order.dish.uses[k]; });
       if (short.length) {
         order.at = 'blocked';
-        return show(0, 'Restock and start over', 'Not enough ' + names[short[0]] + ' in the kitchen, so this can\'t be prepared. Stock never goes below zero.');
+        return show(0, 'Restock and start over', 'Not enough ' + names[short[0]] + ' to prepare this. Stock never goes below zero.');
       }
       Object.keys(order.dish.uses).forEach(function (k) { stock[k] -= order.dish.uses[k]; });
       showStock(order.dish.uses); order.at = 'preparing';
@@ -552,7 +552,7 @@
     preparing: function () { order.at = 'ready'; showStock(); show(2, 'Mark as delivered', 'The food is ready to go up to Room 101.'); },
     ready: function () {
       postToBill(); showBill(true); order.at = 'delivered';
-      show(3, 'Send the delivery again', 'Food and GST are on the hotel bill. Now try sending the same delivery twice.');
+      show(3, 'Send the delivery again', 'Food and GST are on the bill. Now try sending the delivery twice.');
     },
     delivered: function () {
       if (!postToBill()) { showBill(); order.at = 'done'; show(3, 'Order something else', order.id + ' is already on the bill, so the guest isn\'t charged twice.'); }
