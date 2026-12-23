@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nahushar.online/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://nahushar.online/assets/preview.png">
+<meta property="og:image" content="https://nahushar.online/assets/preview.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nahusha R, ERPNext and full-stack developer. Show me how the work gets done. I'll build the software for it.">
@@ -29,9 +29,13 @@
     --docket: #ffeaa9;
     --docket-line: #b89a3c;
     --mark: #f2b705;
+    --sun: #ffdc7a;
+    --hero: #0b5d4b;
+    --on-hero: #fff;
+    --torn: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px));
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0; background: #fff; color: var(--ink);
@@ -49,70 +53,166 @@
   .skip:focus { left: 16px; top: 12px; background: #fff; padding: 8px 12px; z-index: 2; }
 
   /* Header */
-  .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 28px; padding-top: 28px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 28px; padding-top: 14px; padding-bottom: 10px; position: sticky; top: 0; z-index: 10; }
   .top .name { font-size: 1.5rem; line-height: 1.2; font-weight: 650; font-stretch: 90%; text-decoration: none; }
   .top ul { display: flex; flex-wrap: wrap; gap: 4px 24px; }
   .top li a { text-decoration: none; display: inline-block; padding: 4px 0; }
   .top li a:hover { text-decoration: underline; text-decoration-color: var(--mark); background: none; }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 72px; align-items: start; padding-top: 44px; padding-bottom: 104px; }
-  .hero h1 { font-size: clamp(2.4rem, 4.8vw, 3.75rem); font-stretch: 88%; letter-spacing: -0.008em; line-height: 1.02; }
+  .top, .hero { background: var(--hero); color: var(--on-hero); box-shadow: 0 0 0 100vmax var(--hero); clip-path: inset(0 -100vmax); }
+  .top a, .top li a:hover, .hero a { text-decoration-color: var(--on-hero); }
+  .top .name:hover { background: none; }
+  .hero a:not(.button):hover { background: #fff; color: var(--ink); }
+  .top a:focus-visible, .hero a:focus-visible { outline-color: var(--on-hero); }
+  .pitch .button { background: #fff; color: var(--ink); }
+  .pitch .button:hover { background: var(--docket); }
+  .hero { margin-top: -1px; padding-top: 37px; padding-bottom: 60px; }
+  .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-stretch: 88%; letter-spacing: -0.012em; line-height: 1; }
   .hero h1 span { display: block; text-wrap: balance; }
-  .hero .intro { margin-top: 28px; font-size: 1.3rem; line-height: 1.45; max-width: 33em; }
-  .hero .links { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .pitch { margin-top: 22px; display: flex; justify-content: space-between; align-items: end; gap: 24px 56px; }
+  .pitch .intro { font-size: 1.2rem; line-height: 1.42; max-width: 33em; }
+  .pitch .links { flex: none; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
   .button { background: var(--ink); color: #fff; text-decoration: none; padding: 13px 22px 11px; font-weight: 600; }
   .button:hover { background: #3a404d; }
 
-  /* Kitchen docket */
-  .docket {
-    background: var(--docket); padding: 20px 26px 28px; font-size: 1.02rem; line-height: 1.4;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px));
-  }
-  .docket h2 { font-size: 1.35rem; }
-  .docket b { display: block; font-weight: 650; }
-  .docket .row { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
-  .docket .sum { font-weight: 650; }
-  .docket .part { padding-top: 12px; margin-top: 12px; border-top: 1.5px dashed var(--docket-line); }
+  /* Order demo: guest's phone, kitchen display, hotel bill */
+  .stage { position: relative; display: grid; grid-template-columns: 270px minmax(0, 1fr) 280px; gap: 44px; margin-top: 38px; font-size: 1rem; line-height: 1.35; }
+  .stage::before { content: ""; position: absolute; left: 24px; right: 24px; top: 50%; border-top: 3px dashed var(--on-hero); }
+  .stage > * { position: relative; min-width: 0; }
+  .stage h2 { font-size: 1.15rem; }
+  .stage button { display: block; width: 100%; border: 0; border-radius: 0; font: inherit; font-weight: 600; padding: 12px 12px 10px; cursor: pointer; }
+  .stage button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .stage button[aria-disabled="true"] { background: #6b707b; cursor: default; }
+  .stage [hidden] { display: none; }
+  .stage .again[hidden] { display: block; visibility: hidden; }
+  .stock .row span, .uses span { white-space: nowrap; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .order[hidden] { display: none; }
-  .dishes { border: 0; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+
+  .phone, .bill { color: var(--ink); }
+  .phone { background: #fff; border: 9px solid var(--ink); border-radius: 30px; padding: 18px 16px 16px; }
+  .dishes { border: 0; margin: 12px 0 10px; padding: 0; min-width: 0; display: grid; gap: 8px; }
   .dishes label { position: relative; cursor: pointer; }
   .dishes input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: inherit; }
-  .dishes span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 9px 10px 7px; border: 1.5px solid var(--docket-line); font-weight: 600; }
+  .dishes span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; padding: 10px 12px 8px; border: 1.5px solid #a9aeb8; font-weight: 600; }
   .dishes i { font-style: normal; font-weight: 400; }
-  .dishes input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: #fff6da; }
+  .dishes input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--docket); }
   .dishes input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .dishes:disabled { opacity: .55; }
-  .dishes:disabled input { cursor: default; }
-  .step { display: block; width: 100%; margin-top: 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
-  .step:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .say { margin-top: 10px; min-height: 2.8em; }
-  .docket .stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; font-size: .95rem; }
-  .docket .stages li { margin: 0; padding: 5px 0 0; border-top: 4px solid #dcc47c; color: #6b5a1f; }
-  .docket .stages li.done { border-color: var(--ink); color: var(--ink); }
-  .docket .stages li.now { font-weight: 650; }
-  .docket .row { padding: 1px 6px; margin: 0 -6px; }
-  .stock { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-  .stock b { grid-column: 1 / -1; }
-  .stock span { white-space: nowrap; }
-  .docket .row.hit { animation: hit 1.6s ease-out; }
-  @keyframes hit { 0%, 45% { background: #fff; } }
-  @media (prefers-reduced-motion: reduce) { .docket .row.hit { animation: none; background: #fff; } }
-  .under { margin-top: 14px; font-size: 1rem; color: var(--soft); }
+  .stages { margin-top: 16px; }
+  .stages li { position: relative; padding: 4px 0 4px 26px; color: var(--soft); }
+  .stages li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: #fff; border: 2px solid #a9aeb8; z-index: 1; transition: background .3s, border-color .3s; }
+  .stages li + li::after { content: ""; position: absolute; left: 7.5px; bottom: calc(100% - 9px); height: 18px; border-left: 2px solid #a9aeb8; }
+  .stages .done { color: var(--ink); }
+  .stages .done::before { background: var(--ink); border-color: var(--ink); }
+  .stages .done::after { border-color: var(--ink); }
+  .stages .now { font-weight: 650; }
+  .stages .now::before { box-shadow: 0 0 0 4px var(--sun); }
+
+  .kitchen { background: var(--ink); color: #fff; padding: 22px 24px 20px; display: grid; grid-template: auto 1fr auto / minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px 26px; }
+  .kitchen h2, .kitchen .say { grid-column: 1 / -1; }
+  .slot { position: relative; min-height: 190px; border: 2px dashed #6b717e; display: grid; }
+  .slot .empty { place-self: center; padding: 12px; text-align: center; color: #c3c7cf; }
+  .ticket { background: var(--docket); color: var(--ink); padding: 14px 16px 22px; clip-path: var(--torn); }
+  .slot .ticket { position: absolute; inset: -2px; }
+  .ticket b { display: block; font-weight: 650; }
+  .ticket .dish { font-size: 1.15rem; line-height: 1.2; margin: 6px 0; }
+  .ticket .uses { border-top: 1.5px dashed var(--docket-line); padding-top: 6px; }
+  .stock li + li { margin-top: 10px; }
+  .bar { height: 7px; margin-top: 3px; background: #434956; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--sun); transform-origin: left; transition: transform .9s cubic-bezier(.3, 0, .2, 1); }
+  .stock .short { color: #ffb4a3; }
+  .stock .short .bar i { background: #ff8a70; }
+  .kitchen .say { min-height: 2.7em; display: grid; align-content: center; gap: 10px; }
+  .stage .kitchen button { background: var(--sun); color: var(--ink); }
+  .stage .kitchen button:focus-visible { outline-color: #fff; }
+
+  .bill { background: #fff; padding: 22px 22px 34px; clip-path: var(--torn); display: flex; flex-direction: column; }
+  .bill .lines { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed #a9aeb8; }
+  .bill .row { padding: 3px 6px; margin: 0 -6px; }
+  .bill .sum { font-weight: 650; }
+  .bill .sum span:last-child { font-size: 1.7rem; line-height: 1.1; }
+  .bill .sum { display: block; margin-top: 8px; }
+  .bill .sum span { display: block; }
+  .bill .say { margin: 12px 0; min-height: 4.1em; }
+  .bill button { margin-top: auto; }
+  .stage .bill button:focus-visible { outline-offset: -6px; outline-color: var(--sun); }
+  .hit { animation: hit 1.6s ease-out; }
+  @keyframes hit { 0%, 45% { background: var(--sun); } }
+  .fly { position: absolute; left: 0; top: 0; width: 150px; z-index: 3; pointer-events: none; font-size: 1rem; }
+  html:not(.js) .stage button { display: none; }
+  @media (prefers-reduced-motion: reduce) { .hit { animation: none; } .bar i, .stages li::before { transition: none; } }
+  .under { margin-top: 20px; font-size: 1rem; }
+  /* Laptops with little height: bring more of the demo into the first screen */
+  @media (min-width: 901px) and (max-height: 760px) {
+    .hero { padding-top: 21px; }
+    .hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.2rem); }
+    .pitch { margin-top: 12px; }
+    .pitch .intro { font-size: 1.05rem; max-width: 37em; }
+    .stage { margin-top: 22px; }
+    .phone { padding: 12px 16px 10px; }
+    .dishes { margin: 8px 0; gap: 6px; }
+    .dishes span { padding: 7px 12px 5px; }
+    .stages { margin-top: 8px; }
+    .stages li { padding: 2px 0 2px 26px; }
+    .stages li::before { top: 6px; }
+    .stages li + li::after { height: 14px; }
+    .kitchen, .bill { padding-top: 16px; }
+    .kitchen { padding-bottom: 12px; }
+    .slot { min-height: 170px; }
+    .bill .say { margin: 8px 0; }
+  }
 
   /* Projects */
+  .work { padding-top: 64px; }
   .work > h2, .plain > h2 { font-size: 2rem; font-stretch: 92%; }
   .work > .lead { margin-top: 10px; color: var(--soft); max-width: 40em; }
-  .index { margin-top: 28px; border-bottom: 1px solid var(--line); }
-  .index a { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
-  .index a:hover { background: none; }
-  .index a:hover b { text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-  .index img, .index .swap { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; border: 1px solid var(--line); }
-  .index .swap { display: grid; place-items: center; background: var(--docket); border-color: var(--docket); font-weight: 650; }
-  .index a > span:last-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 32px; align-items: baseline; }
-  .index b { font-size: 1.45rem; font-weight: 650; font-stretch: 90%; line-height: 1.15; }
-  .index b + span { color: var(--soft); }
+  .panels { margin-top: 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+  .panels li { grid-column: span 6; display: grid; }
+  .panels li:first-child { grid-column: 1 / -1; }
+  .panels li:nth-child(4) { grid-column: span 7; }
+  .panels li:nth-child(5) { grid-column: span 5; }
+  .panel { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; overflow: hidden; background: var(--tone); color: #fff; text-decoration: none; padding: 28px 0 0 30px; }
+  .panel:hover { background: var(--tone); }
+  .panel > span:first-child { padding-right: 30px; }
+  .panel b { display: block; font-size: 2rem; font-weight: 650; font-stretch: 90%; line-height: 1.08; }
+  .panel b + span { display: block; margin-top: 8px; line-height: 1.42; max-width: 27em; }
+  .panel:hover b, .panel:focus-visible b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  /* Each crop shows one part of a full screenshot: --x, --y and --w are in image pixels, --iw is the image's width. */
+  .crop { display: block; overflow: hidden; background: #fff; aspect-ratio: var(--shape); }
+  .crop img { display: block; transform-origin: 0 0; transition: transform .5s cubic-bezier(.2, .7, .2, 1); max-width: none; height: auto; width: calc(100% * var(--iw) / var(--w)); margin: calc(-100% * var(--y) / var(--w)) 0 0 calc(-100% * var(--x) / var(--w)); }
+  .panel:hover .crop img { transform: scale(1.03); }
+  .restro { --tone: #b83c0b; } .hotel { --tone: #14284f; } .field { --tone: #473bb8; } .campus { --tone: #66405c; } .fifo { --tone: var(--ink); }
+  .restro .crop { --iw: 1584; --x: 190; --y: 215; --w: 820; --shape: 820 / 455; }
+  .hotel .crop { --iw: 1559; --x: 0; --y: 0; --w: 670; --shape: 670 / 308; }
+  .field .crop { --iw: 780; --x: 72; --y: 616; --w: 634; --shape: 670 / 308; }
+  .campus .crop { --iw: 1917; --x: 572; --y: 148; --w: 780; --shape: 780 / 385; }
+  .panel.restro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); padding-top: 0; }
+  .restro > span:first-child { padding: 32px 0; }
+  .restro b { font-size: 2.6rem; }
+  .restro .crop { align-self: stretch; }
+  .panel.fifo { padding-bottom: 26px; }
+  .fifo .swap { font-size: clamp(3rem, 6.4vw, 4.9rem); font-weight: 650; font-stretch: 80%; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+  .fifo .swap s { text-decoration-thickness: 5px; font-weight: 400; }
+  @media (prefers-reduced-motion: reduce) { .crop img { transition: none; } .panel:hover .crop img { transform: none; } }
+  @media (max-width: 600px) {
+    .panels { gap: 16px; }
+    .panels li, .panels li:nth-child(n) { grid-column: 1 / -1; }
+    .panel, .panel.restro { display: flex; padding: 24px 0 0 22px; gap: 22px; }
+    .restro > span:first-child { padding: 0 22px 0 0; }
+    .panel b, .restro b { font-size: 1.75rem; }
+    .restro .crop { --x: 455; --y: 288; --w: 490; --shape: 490 / 300; }
+    .hotel .crop { --x: 172; --w: 500; --shape: 500 / 180; }
+    .campus .crop { --x: 954; --w: 405; --shape: 405 / 280; }
+    .panel.fifo { padding-bottom: 22px; }
+  }
+
+  /* Order diagram draws itself, one step at a time */
+  .wait [style] { opacity: 0; }
+  .go [style] { animation: appear .4s ease-out calc(var(--i) * .27s) both; }
+  .go .line [style] { stroke-dasharray: 1; animation: draw .4s ease-in-out calc(var(--i) * .27s) both; }
+  @keyframes appear { from { opacity: 0; } }
+  @keyframes draw { 0% { opacity: 1; stroke-dashoffset: 1; marker-end: none; } 95% { marker-end: none; } 100% { opacity: 1; stroke-dashoffset: 0; } }
 
   .flow { margin-top: 34px; }
   .flow svg { display: block; width: 100%; height: auto; font-size: 18px; }
@@ -127,7 +227,7 @@
   .flow ol { display: none; }
   .flow figcaption { margin-top: 10px; font-size: 1rem; color: var(--soft); }
 
-  .project { border-top: 2px solid var(--ink); margin-top: 56px; padding-top: 26px; }
+  .project { border-top: 6px solid var(--tone); margin-top: 56px; padding-top: 26px; }
   .project + .project { margin-top: 104px; }
   .project h3 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-stretch: 90%; letter-spacing: -0.012em; }
   .project .what { margin-top: 12px; font-size: 1.3rem; line-height: 1.42; max-width: 36em; }
@@ -136,6 +236,14 @@
   .shot a { display: block; background: none; }
   .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
   .shot figcaption { margin-top: 10px; font-size: 1rem; color: var(--soft); }
+  .extra { margin-top: 28px; }
+  .extra summary { display: inline-block; padding: 10px 18px 8px; border: 1.5px solid var(--ink); font-weight: 600; cursor: pointer; list-style: none; }
+  .extra summary::-webkit-details-marker { display: none; }
+  .extra summary::after { content: " +"; }
+  .extra[open] summary::after { content: " −"; }
+  .extra summary:hover { background: var(--docket); }
+  .extra summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .extra .shot { margin-top: 20px; }
   .pair { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: start; }
   .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; margin-top: 34px; }
   .notes h4 { margin: 0 0 6px; font-size: 1.125rem; font-weight: 650; }
@@ -175,9 +283,18 @@
   .contact .ways { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
   footer.page { margin-top: 104px; padding-bottom: 40px; color: var(--soft); font-size: 1rem; }
 
+  @media (max-width: 1100px) {
+    .stage { grid-template-columns: 226px minmax(0, 1fr) 226px; gap: 26px; }
+    .kitchen { padding-left: 18px; padding-right: 18px; column-gap: 18px; }
+    .bill { padding-left: 18px; padding-right: 18px; }
+  }
   @media (max-width: 900px) {
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; padding-top: 44px; padding-bottom: 84px; }
-    .docket-wrap { max-width: 460px; }
+    .pitch { display: block; }
+    .pitch .links { margin-top: 24px; }
+    .stage { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+    .stage::before { display: none; }
+    .bill { grid-column: 1 / -1; }
+    .bill .say { min-height: 1.35em; }
     .flow svg { display: none; }
     .flow ol { display: block; counter-reset: f; border: 1px solid var(--line); padding: 4px 20px; }
     .flow li { counter-increment: f; position: relative; padding: 12px 0 12px 32px; }
@@ -192,24 +309,175 @@
   }
   @media (max-width: 600px) {
     .page { padding-left: 20px; padding-right: 20px; }
-    .top { padding-top: 20px; }
-    .top ul { gap: 4px 18px; }
-    .hero { padding-top: 40px; }
+    html { scroll-padding-top: 56px; }
+    .top { padding-top: 16px; top: -46px; }
+    .top nav { width: 100%; }
+    .top ul { justify-content: space-between; gap: 0; font-size: 1rem; }
+    .hero { padding-top: 33px; padding-bottom: 44px; }
+    .stage { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 32px; }
+    .phone { border-width: 6px; border-radius: 22px; padding: 14px 14px 12px; }
+    .dishes { grid-template-columns: 1fr 1fr; margin-top: 8px; }
+    .stages { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; margin-top: 10px; font-size: .95rem; }
+    .stages li { padding: 18px 0 0; }
+    .stages li::before { left: 0; top: 2px; }
+    .stages li + li::after { display: none; }
+    .kitchen { padding: 16px 16px 12px; gap: 10px 18px; }
+    .slot { min-height: 178px; }
+    .ticket { padding: 10px 12px 18px; }
+    .stock li + li { margin-top: 11px; }
+    .bill { padding: 16px 16px 26px; }
+    .bill .lines { margin-top: 8px; padding-top: 8px; }
+    .bill .say { margin: 8px 0; min-height: 2.7em; }
     .hero .intro, .project .what { font-size: 1.18rem; }
     .notes { grid-template-columns: minmax(0, 1fr); }
-    .index a { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
-    .index a > span:last-child { grid-template-columns: minmax(0, 1fr); }
-    .index b { font-size: 1.25rem; }
-    .index .swap { font-size: .95rem; }
     .project + .project { margin-top: 76px; }
     .chain { grid-template-columns: minmax(0, 1fr); }
     .chain li + li { border-left: 0; border-top: 1px solid var(--line); }
     .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   }
-  @media print { .docket { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  /* Field-work demo: drag a worker on the site map */
+  .js .chain { border-color: var(--tone); }
+  .chain li { transition: background .3s, color .3s; }
+  .chain .on { background: var(--tone); color: #fff; }
+  .chain .on span { color: #fff; }
+  .chain .past b::after { content: " ✓"; }
+  .site { display: grid; grid-template-columns: minmax(0, 1fr) 330px; background: #211a5c; }
+  html:not(.js) .site { display: none; }
+  .map { position: relative; min-height: 440px; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; font-size: 17px; user-select: none; -webkit-user-select: none; }
+  .map text { fill: #fff; text-anchor: middle; font-weight: 600; }
+  .map .roads { fill: none; stroke: #3a318f; stroke-width: 26; }
+  .map .homes { fill: #2b2374; }
+  .map .fence { fill: #ffb36b; fill-opacity: .14; stroke: #ffb36b; stroke-width: 3; stroke-dasharray: 9 7; transition: stroke .3s, fill .3s; }
+  .map .inside .fence { fill: #5fe3ae; stroke: #5fe3ae; }
+  .map .ripple { fill: none; stroke: #5fe3ae; stroke-width: 4; opacity: 0; }
+  .map .route { fill: none; stroke: #b9b3f5; stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; opacity: 0; transition: opacity .4s; }
+  .map .laying .route { opacity: 1; }
+  .map .cable { fill: none; stroke: var(--sun); stroke-width: 8; stroke-linejoin: round; transition: stroke .5s; }
+  .map .approved .cable { stroke: #5fe3ae; }
+  .map .light { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 14 60; opacity: 0; }
+  .map .billed .light { opacity: 1; animation: light 1.1s linear infinite; }
+  @keyframes light { to { stroke-dashoffset: -74; } }
+  .map .tape { stroke: #fff; stroke-width: 2; stroke-dasharray: 5 6; }
+  .map .laying .tape, .map .laying .tag { display: none; }
+  .map .worker { cursor: grab; touch-action: none; outline: none; }
+  .map .worker:active { cursor: grabbing; }
+  .map .worker .reach { fill: transparent; }
+  .map .worker .dot { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+  .map .worker .helmet { fill: #f08a24; }
+  .map .worker .halo { fill: #fff; opacity: .22; }
+  .map .worker:focus-visible .dot { stroke: var(--sun); stroke-width: 7; }
+  .map .fresh .halo { animation: halo 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes halo { from { transform: scale(.6); opacity: .5; } to { transform: scale(1.7); opacity: 0; } }
+  .record { background: #fff; border: 1px solid var(--line); border-left: 0; padding: 20px 22px; display: flex; flex-direction: column; font-size: 1.05rem; line-height: 1.4; }
+  .record .row { padding: 6px; margin: 0 -6px; border-bottom: 1px solid var(--line); }
+  .record .row span:last-child { font-weight: 600; text-align: right; }
+  .record .row.far span:last-child { color: #a33a06; }
+  .record .row.near span:last-child { color: #0b6b4c; }
+  .record .total { border-bottom: 0; align-items: baseline; }
+  .record .total span:last-child { font-size: 1.5rem; font-weight: 650; line-height: 1.1; }
+  .record .note { margin: 12px 0 14px; min-height: 5.6em; }
+  .record .acts { margin-top: auto; display: grid; gap: 8px; }
+  .record button { border: 1.5px solid var(--tone); background: #fff; color: var(--ink); font: inherit; font-weight: 600; padding: 10px 12px 8px; cursor: pointer; }
+  .record button:first-child { background: var(--tone); color: #fff; }
+  .record button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .map .billed .light, .map .fresh .halo { animation: none; } }
+  @media (max-width: 900px) {
+    .site { grid-template-columns: minmax(0, 1fr); }
+    .map { min-height: 0; height: 400px; }
+    .record { border-left: 1px solid var(--line); }
+    .record .note { min-height: 2.8em; }
+  }
+  @media (max-width: 600px) {
+    .js .chain { grid-template-columns: 1fr 1fr; }
+    .js .chain li { padding: 12px 14px 10px; }
+    .js .chain li:nth-child(n) { border-left: 0; }
+    .js .chain span { display: none; }
+    .js .chain b { margin: 0; font-size: 1.1rem; }
+    .js .chain li:nth-child(2) { border-top: 0; }
+    .js .chain li:nth-child(even) { border-left: 1px solid var(--line); }
+    .map { height: 270px; }
+    .map svg { font-size: 27px; }
+    .map .worker .dot { r: 23px; }
+    .map .worker .halo { r: 34px; }
+    .map .worker .reach { r: 60px; }
+    .map .worker .helmet { transform: scale(1.5); }
+    .record { padding: 14px 16px 16px; }
+    .record .row { padding: 4px 6px; }
+    .record .note { min-height: 5.6em; margin: 10px 0; }
+  }
+  .try { margin-top: 34px; }
+  .try h4 { margin: 0; font-size: 1.35rem; font-weight: 650; }
+  .try p { margin-top: 4px; color: var(--soft); max-width: 44em; }
+  .try + .site { margin-top: 16px; }
+  html:not(.js) .try, html:not(.js) .try ~ .under { display: none; }
+
+  /* RestroSphere: many booking requests for the last table */
+  .floor { background: #2b1812; }
+  .floor .wall { fill: #3d241b; stroke: #6d4433; stroke-width: 4; }
+  .floor .gate { fill: none; stroke: var(--sun); stroke-width: 4; }
+  .floor .seat { fill: #7a5242; }
+  .floor .table { cursor: pointer; outline: none; }
+  .floor .table .top { fill: #54342a; stroke: #7a5242; stroke-width: 3; transition: fill .3s, stroke .3s; }
+  .floor .table text { fill: #dcc3b8; }
+  .floor .table.free .top { fill: #fff; stroke: #5fe3ae; stroke-width: 5; }
+  .floor .table.free text { fill: var(--ink); }
+  .floor .table.taken .top { fill: #5fe3ae; stroke: #fff; stroke-width: 5; }
+  .floor .table.taken text { fill: var(--ink); }
+  .floor .table:hover .top, .floor .table:focus-visible .top { stroke: var(--sun); }
+  .floor .table:focus-visible .top { stroke-width: 8; }
+  .floor .guest { pointer-events: none; }
+  .floor .guest circle { fill: #fff; stroke: #2b1812; stroke-width: 2; transition: fill .15s; }
+  .floor .guest.yes circle { fill: #5fe3ae; }
+  .floor .guest.no circle { fill: #ff8a70; }
+  .floor .guest.same circle { fill: var(--sun); }
+
+  /* Education Portal: place classes without a clash */
+  .week { background: #38212f; color: #fff; padding: 14px; display: grid; grid-template-columns: 60px repeat(4, minmax(0, 1fr)); grid-template-rows: auto repeat(3, minmax(126px, 1fr)); gap: 6px; font-size: 1rem; line-height: 1.25; }
+  .week .day { font-weight: 650; padding: 0 4px; }
+  .week .time { align-self: center; }
+  .week .cell { display: grid; grid-template-rows: 1fr 1fr; gap: 4px; padding: 4px; border: 2px solid transparent; background: #4d3042; font: inherit; color: var(--ink); text-align: left; cursor: pointer; min-width: 0; }
+  .week .cell:hover { border-color: #b48aa5; }
+  .week .cell.good { border-color: #5fe3ae; background: #35604f; }
+  .week .cell.bad { border-color: #ff8a70; background: #7a3434; }
+  .week .cell:focus-visible { outline: 3px solid var(--sun); outline-offset: 1px; }
+  .class { display: block; padding: 5px 8px 3px; min-width: 0; overflow: hidden; background: #cddcff; }
+  .class.b { background: var(--sun); grid-row: 2; }
+  .class.exam { background: #ffc2b6; }
+  .class b, .class span { display: block; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .class span { font-weight: 400; font-size: .94rem; }
+  .class.new { animation: drop .35s ease-out; }
+  .class.clash { animation: shake .4s; box-shadow: inset 0 0 0 3px #c3260b; }
+  @keyframes drop { from { transform: translateY(-14px) scale(1.08); opacity: 0; } }
+  @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+  .record .class { position: relative; z-index: 4; padding: 12px 14px 9px; border: 2px solid var(--ink); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .record .class.held { cursor: grabbing; pointer-events: none; }
+  .record .class.full { background: #d9f5e8; cursor: default; }
+  .record .checks { margin-top: 12px; }
+  @media (prefers-reduced-motion: reduce) { .class.new, .class.clash { animation: none; } }
+
+  /* FIFO price slider */
+  .price { margin-top: 18px; }
+  .price label { display: flex; justify-content: space-between; font-weight: 600; }
+  .price input { display: block; width: 100%; height: 32px; margin: 4px 0 0; accent-color: var(--ink); cursor: pointer; }
+  @media (max-width: 900px) { .week { min-height: 0; } }
+  @media (max-width: 600px) {
+    .map.floor { height: auto; aspect-ratio: 720 / 440; }
+    .floor svg { font-size: 25px; }
+    .week { padding: 8px; gap: 4px; grid-template-columns: 22px repeat(4, minmax(0, 1fr)); grid-template-rows: auto repeat(3, 78px); }
+    .week .time { font-size: 0; }
+    .week .time b { font-size: 1rem; }
+    .week .cell { padding: 2px; gap: 2px; border-width: 2px; }
+    .week .class { padding: 5px 5px 2px; }
+    .week .class b { font-size: .95rem; text-overflow: clip; }
+    .week .class span { display: none; }
+  }
+  @media print { .top, .hero, .hero *, .panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 </style>
+<meta name="theme-color" content="#0b5d4b">
 </head>
 <body>
+<script>document.documentElement.className = 'js';</script>
 <a class="skip" href="#work">Skip to projects</a>
 
 <header class="page top" id="top">
@@ -220,14 +488,15 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="assets/Nahusha_resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </nav>
 </header>
 
 <main>
   <section class="page hero">
-    <div>
-      <h1><span>Show me how the work gets done.</span> <span>I'll build the software for it.</span></h1>
+    <h1><span>Show me how the work gets done.</span> <span>I'll build the software for it.</span></h1>
+    <div class="pitch">
       <p class="intro">I'm Nahusha, a full-stack and ERPNext developer in Bangalore. My projects so far cover restaurants, hotels, field teams and colleges, built mostly in Python and JavaScript. I'm open to software developer roles.</p>
       <div class="links">
         <a class="button" href="#work">See my projects</a>
@@ -236,53 +505,89 @@
       </div>
     </div>
 
-    <div class="docket-wrap" id="demo">
-      <div class="docket">
-        <h2>Send an order to Room 101</h2>
-        <form class="order" hidden>
-          <fieldset class="dishes">
-            <legend class="sr">Choose a dish</legend>
-            <label><input type="radio" name="dish" value="tikka" checked><span>Paneer Tikka <i>₹320</i></span></label>
-            <label><input type="radio" name="dish" value="dal"><span>Dal Makhani <i>₹280</i></span></label>
-          </fieldset>
-          <button class="button step" type="submit">Order to Room 101</button>
-          <p class="say" role="status">Pick a dish, then follow the order through the kitchen.</p>
-          <ol class="stages" aria-label="Order progress">
-            <li>Confirmed</li><li>Preparing</li><li>Ready</li><li>Delivered</li>
-          </ol>
-        </form>
-        <div class="part stock">
-          <b>Kitchen stock</b>
-          <div class="row" data-stock="paneer"><span>Paneer</span><span>500 g</span></div>
-          <div class="row" data-stock="spices"><span>Spices</span><span>200 g</span></div>
-          <div class="row" data-stock="oil"><span>Oil</span><span>150 ml</span></div>
-          <div class="row" data-stock="cream"><span>Cream</span><span>300 g</span></div>
+    <div class="stage" id="demo">
+      <form class="phone">
+        <h2>Room service</h2>
+        <fieldset class="dishes">
+          <legend class="sr">Choose a dish</legend>
+          <label><input type="radio" name="dish" value="tikka" checked><span>Paneer Tikka <i>₹320</i></span></label>
+          <label><input type="radio" name="dish" value="dal"><span>Dal Makhani <i>₹280</i></span></label>
+        </fieldset>
+        <button class="button" type="submit">Order to Room 101</button>
+        <ol class="stages" aria-label="Order progress">
+          <li>Confirmed</li><li>Preparing</li><li>Ready</li><li>Delivered</li>
+        </ol>
+      </form>
+
+      <div class="kitchen">
+        <h2>Kitchen display</h2>
+        <div class="slot">
+          <p class="empty">Waiting for an order</p>
+          <div class="ticket" hidden><b class="id"></b>Room 101<b class="dish"></b><div class="uses"></div></div>
         </div>
-        <div class="part">
-          <b>Room 101's hotel bill</b>
+        <ul class="stock" aria-label="Kitchen stock">
+          <li data-stock="paneer"><div class="row"><span>Paneer</span><span>500 g</span></div><div class="bar"><i></i></div></li>
+          <li data-stock="spices"><div class="row"><span>Spices</span><span>200 g</span></div><div class="bar"><i></i></div></li>
+          <li data-stock="oil"><div class="row"><span>Oil</span><span>150 ml</span></div><div class="bar"><i></i></div></li>
+          <li data-stock="cream"><div class="row"><span>Cream</span><span>300 g</span></div><div class="bar"><i></i></div></li>
+        </ul>
+        <div class="say"><p>Preparing a dish uses up its ingredients.</p><button type="button" class="restock" hidden>Restock the kitchen</button></div>
+      </div>
+
+      <div class="bill">
+        <h2>Room 101's hotel bill</h2>
+        <div class="lines">
           <div class="row" data-bill="food"><span>Food</span><span>₹0.00</span></div>
           <div class="row" data-bill="gst"><span>GST at 5%</span><span>₹0.00</span></div>
           <div class="row sum" data-bill="total"><span>Added to the room</span><span>₹0.00</span></div>
         </div>
+        <p class="say">Food is added when the order is delivered.</p>
+        <button type="button" class="button again" hidden>Send the delivery again</button>
       </div>
-      <p class="under">A simplified demo with sample data. It follows the same rules as the real system. <a href="#izensphere">See the real one</a></p>
+      <p class="sr" role="status"></p>
     </div>
+    <p class="under">A simplified demo with sample data. It follows the same rules as the real system. <a href="#izensphere">See the real one</a></p>
   </section>
 
   <section class="page work" id="work">
     <h2>Projects</h2>
     <p class="lead">Four business systems, then a smaller tool for stock costs. All the code is public, and the screenshots use demo data.</p>
-    <ul class="index">
-      <li><a href="#restrosphere"><img src="assets/projects/thumb-restro.webp" width="400" height="240" alt=""><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span></a></li>
-      <li><a href="#izensphere"><img src="assets/projects/thumb-hotel.webp" width="400" height="240" alt=""><span><b>Izensphere Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span></a></li>
-      <li><a href="#workforce"><img src="assets/projects/thumb-work.webp" width="400" height="240" alt=""><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span></a></li>
-      <li><a href="#education"><img src="assets/projects/thumb-edu.webp" width="400" height="240" alt=""><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span></a></li>
-      <li><a href="#fifo"><span class="swap" aria-hidden="true">₹60 → ₹80</span><span><b>FIFO Repost Engine</b><span>Corrects stock costs after an old price changes.</span></span></a></li>
+    <ul class="panels">
+      <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/restro-tables.webp" width="1584" height="678" alt=""></span></a></li>
+      <li><a class="panel hotel" href="#izensphere"><span><b>Izensphere Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel field" href="#workforce"><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span><span class="crop"><img src="assets/projects/work-attendance.webp" width="780" height="1240" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel campus" href="#education"><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span><span class="crop"><img src="assets/projects/edu-timetable.webp" width="1917" height="981" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel fifo" href="#fifo"><span><b>FIFO Repost Engine</b><span>Corrects stock costs after an old price changes.</span></span><span class="swap" aria-hidden="true"><s>₹60</s> ₹80</span></a></li>
     </ul>
 
-    <article class="project" id="restrosphere">
+    <article class="project" id="restrosphere" style="--tone: #b83c0b">
       <h3>RestroSphere</h3>
       <p class="what">Runs a restaurant from the table booking to the final bill. Guests order from a QR code at the table, and the kitchen sees the order within seconds.</p>
+
+      <div class="try">
+        <h4>Try to double-book a table</h4>
+        <p>It's 8 PM and one table is left. Send in the crowd, or tap any table to free it or fill it first.</p>
+      </div>
+      <div class="site" id="rush">
+        <div class="map floor">
+          <svg viewBox="0 0 720 440" role="group" aria-label="Restaurant floor plan with eight tables">
+            <path class="wall" d="M236 24H700V416H236V262M236 178V24"/>
+            <circle class="gate" cx="236" cy="220" r="24"/>
+            <text x="112" y="50">One request</text><text x="112" y="78">at a time</text>
+            <g class="tables"></g><g class="guests"></g>
+          </svg>
+        </div>
+        <div class="record">
+          <div class="row" data-r="sent"><span>Requests sent</span><span>0</span></div>
+          <div class="row" data-r="booked"><span>Tables booked</span><span>0</span></div>
+          <div class="row" data-r="refused"><span>Told it's full</span><span>0</span></div>
+          <div class="row" data-r="same"><span>Given the same booking</span><span>0</span></div>
+          <div class="row total" data-r="double"><span>Double bookings</span><span>0</span></div>
+          <p class="note" role="status">Pick a way to break it.</p>
+          <div class="acts"><button type="button" data-run="20">20 guests tap at once</button><button type="button" data-run="2">Two guests tap at once</button><button type="button" data-run="1">One guest double-taps</button></div>
+        </div>
+      </div>
+      <p class="under">A simplified demo with sample data. It follows the booking rules of the real app.</p>
 
       <figure class="shot">
         <a href="assets/projects/restro-kds.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-kds.webp" width="1996" height="1380" alt="Kitchen display with orders in three columns: new, preparing and ready to serve. Each dish lists its ingredients and quantities."></a>
@@ -300,18 +605,22 @@
         </div>
       </div>
 
+      <details class="extra">
+        <summary>More screenshots (1)</summary>
       <figure class="shot">
         <a href="assets/projects/restro-tables.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-tables.webp" width="1584" height="678" loading="lazy" alt="Restaurant floor plan with occupied and available tables. A panel shows the guests seated at table T-03 and buttons to start an order or move them."></a>
         <figcaption>The floor plan during service. Dark tables are occupied, and T-06 is booked for 8 PM.</figcaption>
       </figure>
+      </details>
 
       <p class="meta"><span class="stack">Frappe, ERPNext, Python, JavaScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere" target="_blank" rel="noopener">RestroSphere code on GitHub</a></p>
     </article>
 
-    <article class="project" id="izensphere">
+    <article class="project" id="izensphere" style="--tone: #14284f">
       <h3>Izensphere Stay &amp; Dine</h3>
       <p class="what">Joins a hotel system to RestroSphere, so a guest can order food to the room and pay for it at checkout.</p>
       <p class="credit">The hotel side is based on <a href="https://github.com/Kamra-PMS/kamra-pms" target="_blank" rel="noopener">Kamra PMS</a>, an open-source project. My work is the connection to the restaurant.</p>
+      <p class="meta"><a href="#demo">Send an order to Room 101 in the live demo</a></p>
 
       <figure class="shot">
         <a href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt="Hotel bill listing a room-service paneer tikka for 336 rupees above two nights in Room 101, with GST and a grand total of 6,216 rupees."></a>
@@ -324,15 +633,15 @@
           <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
           <rect class="lane" x="0" y="0" width="1076" height="166"/><rect class="lane" x="0" y="190" width="1076" height="166"/>
           <text class="name" x="20" y="31">RestroSphere</text><text class="name" x="20" y="221">Hotel app</text>
-          <g class="line"><path d="M115 128V244"/><path d="M210 285H362V130"/><path d="M457 91H517"/><path d="M709 91H770"/><path d="M866 128V244"/><path d="M771 285H712"/></g>
-          <g class=""><rect x="20" y="54" width="190" height="74"/><text x="115" y="86">Guest orders</text><text x="115" y="109">from the room</text></g>
-          <g class=""><rect x="20" y="248" width="190" height="74"/><text x="115" y="280">Is the guest</text><text x="115" y="303">still staying?</text></g>
-          <g class=""><rect x="267" y="54" width="190" height="74"/><text x="362" y="86">Kitchen display</text><text x="362" y="109">shows the order</text></g>
-          <g class=""><rect x="520" y="54" width="190" height="74"/><text x="615" y="86">Preparing uses</text><text x="615" y="109">up the stock</text></g>
-          <g class=""><rect x="773" y="54" width="190" height="74"/><text x="868" y="86">Order is</text><text x="868" y="109">delivered</text></g>
-          <g class="key"><rect x="773" y="248" width="190" height="74"/><text x="868" y="280">Already on</text><text x="868" y="303">the bill?</text></g>
-          <g class=""><rect x="519" y="248" width="190" height="74"/><text x="614" y="280">No: add food</text><text x="614" y="303">and GST</text></g>
-          <text class="note" x="976" y="280">Yes: no</text><text class="note" x="976" y="302">charge</text>
+          <g class="line"><path pathLength="1" style="--i:1" d="M115 128V244"/><path pathLength="1" style="--i:3" d="M210 285H362V130"/><path pathLength="1" style="--i:5" d="M457 91H517"/><path pathLength="1" style="--i:7" d="M709 91H770"/><path pathLength="1" style="--i:9" d="M866 128V244"/><path pathLength="1" style="--i:11" d="M771 285H712"/></g>
+          <g style="--i:0"><rect x="20" y="54" width="190" height="74"/><text x="115" y="86">Guest orders</text><text x="115" y="109">from the room</text></g>
+          <g style="--i:2"><rect x="20" y="248" width="190" height="74"/><text x="115" y="280">Is the guest</text><text x="115" y="303">still staying?</text></g>
+          <g style="--i:4"><rect x="267" y="54" width="190" height="74"/><text x="362" y="86">Kitchen display</text><text x="362" y="109">shows the order</text></g>
+          <g style="--i:6"><rect x="520" y="54" width="190" height="74"/><text x="615" y="86">Preparing uses</text><text x="615" y="109">up the stock</text></g>
+          <g style="--i:8"><rect x="773" y="54" width="190" height="74"/><text x="868" y="86">Order is</text><text x="868" y="109">delivered</text></g>
+          <g class="key" style="--i:10"><rect x="773" y="248" width="190" height="74"/><text x="868" y="280">Already on</text><text x="868" y="303">the bill?</text></g>
+          <g style="--i:12"><rect x="519" y="248" width="190" height="74"/><text x="614" y="280">No: add food</text><text x="614" y="303">and GST</text></g>
+          <text class="note" style="--i:12" x="976" y="280">Yes: no</text><text class="note" style="--i:12" x="976" y="302">charge</text>
         </svg>
         <ol>
           <li><b>RestroSphere</b> takes the order from the room.</li>
@@ -357,7 +666,7 @@
       <p class="meta"><span class="stack">Frappe, ERPNext, Python, React, TypeScript</span><a href="https://github.com/nahusha25/RestroSphere/tree/hotel-version-16" target="_blank" rel="noopener">Izensphere code on GitHub</a></p>
     </article>
 
-    <article class="project" id="workforce">
+    <article class="project" id="workforce" style="--tone: #473bb8">
       <h3>Workforce Management</h3>
       <p class="what">Follows a field team's day from checking in at the site to getting paid, and turns the approved work into a client invoice.</p>
 
@@ -367,12 +676,43 @@
         <li><b>Get approval</b><span>A supervisor approves or returns each line.</span></li>
         <li><b>Pay and bill</b><span>Payroll and GST invoices are prepared.</span></li>
       </ol>
+      <div class="site" id="site">
+        <div class="map">
+          <svg viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Map of a work site with a worker you can move">
+            <g class="scene">
+              <path class="homes" d="M20 75h50v60H20zM125 78h70v30h-70zM125 118h32v26h-32zM250 75h30v65h-30zM290 75h38v40h-38zM375 78h84v28h-84zM508 76h36v62h-36zM552 100h32v38h-32zM636 78h60v55h-60zM18 192h52v64H18zM122 190h40v68h-40zM172 215h30v43h-30zM252 192h72v34h-72zM374 190h34v70h-34zM418 215h38v44h-38zM508 192h76v30h-76zM545 230h40v28h-40zM638 195h50v60h-50zM20 312h48v56H20zM124 312h74v26h-74zM250 312h30v56h-30zM290 330h36v38h-36zM376 312h80v24h-80zM508 312h34v56h-34zM550 312h34v36h-34zM638 314h56v50h-56z"/>
+              <path class="roads" d="M0 50H720M0 165H720M0 285H720M0 395H720M95 0V440M225 0V440M350 0V440M480 0V440M610 0V440"/>
+              <circle class="fence" cx="480" cy="225" r="160"/><circle class="ripple" cx="480" cy="225" r="160"/>
+              <text x="480" y="112">Site, 200 m around</text>
+              <path class="route" d="M380 285H480V165H570"/>
+              <path class="cable" d=""/><path class="light" d=""/>
+              <line class="tape" x1="130" y1="330" x2="480" y2="225"/>
+              <text class="tag" x="130" y="296">457 m away</text>
+              <g class="worker fresh" tabindex="0" role="slider" aria-label="Worker's distance from the site, in metres" aria-valuemin="0" aria-valuemax="600" aria-valuenow="457" transform="translate(130 330)">
+                <circle class="reach" r="42"/><circle class="halo" r="24"/><circle class="dot" r="15"/><path class="helmet" d="M-9 2a9 9 0 0 1 18 0zM-12 2h24v4h-24z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="record">
+          <div class="row" data-r="far"><span>Distance from site</span><span>457 m</span></div>
+          <div class="row" data-r="laid"><span>Cable pulled</span><span>0 m</span></div>
+          <div class="row" data-r="value"><span>Value at ₹95 a metre</span><span>₹0.00</span></div>
+          <div class="row" data-r="gst"><span>GST at 18%</span><span>₹0.00</span></div>
+          <div class="row total" data-r="total"><span>Client invoice</span><span>₹0.00</span></div>
+          <p class="note" role="status">Drag the worker into the circle, then check in.</p>
+          <div class="acts"><button type="button"></button><button type="button"></button></div>
+        </div>
+      </div>
+      <p class="under">A simplified demo with sample data. The 200 m limit, the rate and the GST match the real app's demo data.</p>
 
       <figure class="shot">
         <a href="assets/projects/work-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/work-dashboard.webp" width="2010" height="486" loading="lazy" alt="Dashboard figures: 83.3 percent attendance, 3,25,706 rupees of billable work, spending and margin, with alerts for pending checks, a damaged tool and unbilled work."></a>
         <figcaption>What a manager sees first: the key numbers, then anything that needs attention.</figcaption>
       </figure>
 
+      <details class="extra">
+        <summary>More screenshots (2)</summary>
       <div class="pair">
         <figure class="shot">
           <a href="assets/projects/work-invoice.webp" target="_blank" rel="noopener"><img src="assets/projects/work-invoice.webp" width="1066" height="950" loading="lazy" alt="Tax invoice with four lines of fibre-laying work, 18 percent GST and a total of 2,27,127.58 rupees."></a>
@@ -383,6 +723,7 @@
           <figcaption>Attendance on a phone. This worker is outside the site, so the check-in is flagged.</figcaption>
         </figure>
       </div>
+      </details>
 
       <div class="notes">
         <div>
@@ -397,16 +738,38 @@
       <p class="meta"><span class="stack">Frappe, Python, React, Tailwind CSS, MariaDB, Redis, Leaflet</span><a href="https://github.com/nahusha25/Workforce-Management" target="_blank" rel="noopener">Workforce code on GitHub</a></p>
     </article>
 
-    <article class="project" id="education">
+    <article class="project" id="education" style="--tone: #66405c">
       <h3>Education Portal</h3>
       <p class="what">Gives students, teachers and admins their own view of classes, attendance, exams and fees.</p>
       <p class="credit">It extends <a href="https://github.com/frappe/education" target="_blank" rel="noopener">Frappe Education</a>, an open-source project. My work is the portal and the tools described here.</p>
+
+      <div class="try">
+        <h4>Build a timetable without a clash</h4>
+        <p>Drag the class onto the week, or tap a slot to try it there. Then let the generator do the whole thing.</p>
+      </div>
+      <div class="site" id="timetable">
+        <div class="week" role="group" aria-label="Timetable"></div>
+        <div class="record">
+          <div class="class next"></div>
+          <div class="checks">
+            <div class="row" data-r="room"><span>Room</span><span></span></div>
+            <div class="row" data-r="teacher"><span>Teacher</span><span></span></div>
+            <div class="row" data-r="section"><span>Section</span><span></span></div>
+            <div class="row" data-r="exam"><span>Exams</span><span></span></div>
+          </div>
+          <p class="note" role="status"></p>
+          <div class="acts"><button type="button">Generate the whole week</button><button type="button">Start over</button></div>
+        </div>
+      </div>
+      <p class="under">A simplified demo with sample data. The real app makes the same four checks before it saves a class.</p>
 
       <figure class="shot">
         <a href="assets/projects/edu-timetable.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-timetable.webp" width="1917" height="981" loading="lazy" alt="A teacher's weekly timetable with lectures, a lab and exams, and a button to mark attendance for each class."></a>
         <figcaption>A teacher's week. Attendance is marked from the class itself.</figcaption>
       </figure>
 
+      <details class="extra">
+        <summary>More screenshots (2)</summary>
       <div class="pair">
         <figure class="shot">
           <a href="assets/projects/edu-attendance.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-attendance.webp" width="1480" height="987" loading="lazy" alt="Attendance sheet listing students with present, absent and leave buttons."></a>
@@ -417,6 +780,7 @@
           <figcaption>A printable hall ticket with a QR code to scan.</figcaption>
         </figure>
       </div>
+      </details>
 
       <div class="notes">
         <div>
@@ -437,8 +801,9 @@
         <p>Tests with random stock histories exposed three bugs. I fixed them and wrote up the cause of each.</p>
         <p class="meta"><a href="https://nahusha25.github.io/fifo-repost-engine/demo.html" target="_blank" rel="noopener">See the demo</a><a href="https://github.com/nahusha25/fifo-repost-engine" target="_blank" rel="noopener">FIFO engine code on GitHub</a></p>
       </div>
-      <table>
-        <caption>Milk bought at ₹60 is corrected to ₹80</caption>
+      <div>
+      <table id="costs">
+        <caption>Milk bought at ₹60 is corrected to <span id="now">₹80</span></caption>
         <thead><tr><th scope="col">Cost</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
           <tr><th scope="row">Milk used to make powder</th><td>₹5,800</td><td>₹6,800</td></tr>
@@ -446,6 +811,8 @@
           <tr><th scope="row">Milk sold from older stock</th><td>₹4,000</td><td>₹4,000</td></tr>
         </tbody>
       </table>
+      <div class="price" hidden><label for="price"><span>Drag to correct the price</span><span>₹60 to ₹100</span></label><input type="range" id="price" min="60" max="100" step="1" value="80"></div>
+      </div>
     </article>
   </section>
 
@@ -496,78 +863,609 @@
 <footer class="page">Nahusha R, Bangalore, 2026</footer>
 <script>
 (function () {
-  var demo = document.getElementById('demo'), form = demo.querySelector('form');
-  var button = form.querySelector('.step'), say = form.querySelector('.say'), dishes = form.querySelector('.dishes');
-  var stages = form.querySelectorAll('.stages li');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+  // Counts from one number to another. A newer count on the same element replaces an older one.
+  function count(el, from, to, ms, write) {
+    var run = el.run = {}, start = performance.now();
+    if (calm.matches || from === to) { el.textContent = write(to); return; }
+    (function tick(now) {
+      if (el.run !== run) return;
+      var t = Math.min(1, Math.max(0, (now - start) / ms)), eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = write(t === 1 ? to : from + (to - from) * eased);
+      if (t < 1) requestAnimationFrame(tick);
+    })(start);
+  }
+  function flash(el) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+
+  /* Order demo */
+  var demo = document.getElementById('demo');
+  function $(selector) { return demo.querySelector(selector); }
+  var form = $('form'), orderButton = $('form button'), stages = demo.querySelectorAll('.stages li');
+  var slot = $('.slot'), ticket = $('.slot .ticket'), empty = $('.empty'), kitchenSay = $('.kitchen .say p'), restock = $('.restock');
+  var billBox = $('.bill'), billSay = $('.bill .say'), again = $('.again'), status = $('[role=status]');
   // Prices, recipes, stages and GST match the real app. Amounts are in g and ml.
   var menu = {
     tikka: { name: 'Paneer Tikka', price: 320, uses: { paneer: 250, spices: 50, oil: 50 } },
     dal: { name: 'Dal Makhani', price: 280, uses: { cream: 100, spices: 50 } }
   };
-  var names = { paneer: 'paneer', spices: 'spices', oil: 'oil', cream: 'cream' };
-  var stock, bill, order, count;
+  var full = { paneer: 500, spices: 200, oil: 150, cream: 300 };
+  var stock = Object.assign({}, full), bill = [], order = null, number = 154, busy = false;
 
   function money(n) { return '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function put(kind, key, text, flash) {
-    var row = demo.querySelector('[data-' + kind + '="' + key + '"]');
-    row.lastElementChild.textContent = text;
-    row.classList.remove('hit');
-    if (flash) { void row.offsetWidth; row.classList.add('hit'); }
+  function amount(key, n) { return Math.round(n) + (key === 'oil' ? ' ml' : ' g'); }
+  function tell(el, text) { el.textContent = text; status.textContent = text; }
+  function setBusy(on) {
+    busy = on;
+    [orderButton, again].forEach(function (b) { b.setAttribute('aria-disabled', on); });
   }
-  function showStock(changed) {
-    Object.keys(stock).forEach(function (k) { put('stock', k, stock[k] + (k === 'oil' ? ' ml' : ' g'), changed && changed[k]); });
-  }
-  function showBill(flash) {
-    var food = bill.reduce(function (sum, line) { return sum + line.price; }, 0), gst = food * 0.05;
-    put('bill', 'food', money(food), flash); put('bill', 'gst', money(gst), flash); put('bill', 'total', money(food + gst), flash);
-  }
-  function show(stage, label, text) {
+  function stage(now) {
     stages.forEach(function (li, i) {
-      li.className = i < stage ? 'done' : i === stage ? 'done now' : '';
-      if (i === stage) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.className = i < now ? 'done' : i === now ? 'done now' : '';
+      if (i === now) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
-    dishes.disabled = stage >= 0;
-    button.textContent = label; say.textContent = text;
   }
-  function reset() {
-    stock = { paneer: 500, spices: 200, oil: 150, cream: 300 }; bill = []; order = null; count = 154;
-    showStock(); showBill();
-    show(-1, 'Order to Room 101', 'Pick a dish, then follow the order through the kitchen.');
+  function setStock(next) {
+    Object.keys(full).forEach(function (key) {
+      var li = $('[data-stock="' + key + '"]');
+      count(li.querySelector('.row').lastElementChild, stock[key], next[key], 900, amount.bind(null, key));
+      li.querySelector('.bar i').style.transform = 'scaleX(' + next[key] / full[key] + ')';
+      li.classList.remove('short');
+    });
+    stock = next;
+  }
+  function totals() {
+    var food = bill.reduce(function (sum, line) { return sum + line.price; }, 0);
+    return { food: food, gst: food * 0.05, total: food * 1.05 };
   }
   function postToBill() {
     if (bill.some(function (line) { return line.id === order.id; })) return false;
-    bill.push({ id: order.id, price: order.dish.price }); return true;
+    var before = totals();
+    bill.push({ id: order.id, price: order.dish.price });
+    var after = totals();
+    Object.keys(after).forEach(function (key) {
+      var row = $('[data-bill="' + key + '"]');
+      count(row.lastElementChild, before[key], after[key], 900, money); flash(row);
+    });
+    return true;
   }
-  var steps = {
-    confirmed: function () {
-      var short = Object.keys(order.dish.uses).filter(function (k) { return stock[k] < order.dish.uses[k]; });
-      if (short.length) {
-        order.at = 'blocked';
-        return show(0, 'Restock and start over', 'Not enough ' + names[short[0]] + ' to prepare this. Stock never goes below zero.');
-      }
-      Object.keys(order.dish.uses).forEach(function (k) { stock[k] -= order.dish.uses[k]; });
-      showStock(order.dish.uses); order.at = 'preparing';
-      show(1, 'Mark as ready', 'The recipe\'s ingredients have left the kitchen stock.');
-    },
-    preparing: function () { order.at = 'ready'; showStock(); show(2, 'Mark as delivered', 'The food is ready to go up to Room 101.'); },
-    ready: function () {
-      postToBill(); showBill(true); order.at = 'delivered';
-      show(3, 'Send the delivery again', 'Food and GST are on the bill. Now try sending the delivery twice.');
-    },
-    delivered: function () {
-      if (!postToBill()) { showBill(); order.at = 'done'; show(3, 'Order something else', order.id + ' is already on the bill, so the guest isn\'t charged twice.'); }
-    },
-    done: function () { order = null; show(-1, 'Order to Room 101', 'Pick a dish. The bill and the stock carry on from here.'); },
-    blocked: reset
-  };
-  form.addEventListener('submit', function (event) {
+  function showTicket(on) {
+    ticket.hidden = !on; empty.hidden = on;
+    if (!on) return;
+    ticket.querySelector('.id').textContent = order.id;
+    ticket.querySelector('.dish').textContent = '1 × ' + order.dish.name;
+    ticket.querySelector('.uses').innerHTML = Object.keys(order.dish.uses).map(function (key) {
+      return '<div class="row"><span>' + key.charAt(0).toUpperCase() + key.slice(1) + '</span><span>' + amount(key, order.dish.uses[key]) + '</span></div>';
+    }).join('');
+  }
+  // Sends a small ticket from one panel to another. If it is refused, it bounces off and drops away.
+  function fly(from, to, refused) {
+    if (calm.matches || !demo.animate) return wait(300);
+    var base = demo.getBoundingClientRect(), a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
+    var el = document.createElement('div');
+    el.className = 'ticket fly'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<b></b>'; el.firstChild.textContent = order.id;
+    el.appendChild(document.createTextNode(order.dish.name));
+    demo.appendChild(el);
+    var w = el.offsetWidth / 2, h = el.offsetHeight / 2;
+    var x1 = a.left + a.width / 2 - base.left - w, y1 = a.top + a.height / 2 - base.top - h;
+    var x2 = b.left + b.width / 2 - base.left - w, y2 = b.top + b.height / 2 - base.top - h;
+    function at(x, y, turn, size) { return 'translate(' + x + 'px,' + y + 'px) rotate(' + turn + 'deg) scale(' + size + ')'; }
+    var frames = [
+      { transform: at(x1, y1, 0, .6), opacity: 0 },
+      { transform: at(x1, y1, -4, 1), opacity: 1, offset: .15 },
+      { transform: at((x1 + x2) / 2, Math.min(y1, y2) + Math.abs(y2 - y1) / 2 - 46, 5, 1.12), offset: .55 },
+      { transform: at(x2, y2, 0, 1), opacity: 1 }
+    ];
+    var trip = el.animate(frames, { duration: 950, easing: 'ease-in-out', fill: 'forwards' });
+    return trip.finished.then(function () {
+      if (!refused) return;
+      return el.animate([
+        { transform: at(x2, y2, 0, 1), opacity: 1 },
+        { transform: at(x2 - 40, y2 - 34, -14, 1), opacity: 1, offset: .35 },
+        { transform: at(x2 - 76, y2 + 130, -38, .9), opacity: 0 }
+      ], { duration: 750, easing: 'ease-in', fill: 'forwards' }).finished;
+    }).then(function () { el.remove(); });
+  }
+
+  form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (order) return steps[order.at]();
-    count += 1;
-    order = { id: 'ORD-0' + count, dish: menu[form.elements.dish.value], at: 'confirmed' };
-    show(0, 'Start preparing', order.id + ': 1 × ' + order.dish.name + '. The kitchen display has it.');
+    if (busy) return;
+    setBusy(true); again.hidden = true; restock.hidden = true; showTicket(false);
+    number += 1;
+    order = { id: 'ORD-0' + number, dish: menu[form.elements.dish.value] };
+    var uses = order.dish.uses;
+    stage(0); tell(kitchenSay, 'A new order is coming in from Room 101.');
+    billSay.textContent = 'Food is added when the order is delivered.';
+    await fly(orderButton, slot);
+    showTicket(true);
+    var short = Object.keys(uses).filter(function (key) { return stock[key] < uses[key]; });
+    if (short.length) {
+      short.forEach(function (key) { $('[data-stock="' + key + '"]').classList.add('short'); });
+      tell(kitchenSay, 'Not enough ' + short.join(' or ') + ' left, so this can\'t be prepared.');
+      restock.hidden = false; return setBusy(false);
+    }
+    await wait(700);
+    stage(1); tell(kitchenSay, 'Preparing. The ingredients have left the stock.');
+    var left = Object.assign({}, stock);
+    Object.keys(uses).forEach(function (key) { left[key] -= uses[key]; });
+    setStock(left);
+    await wait(1700);
+    stage(2); tell(kitchenSay, 'Ready to go up to Room 101.');
+    await wait(1000);
+    showTicket(false); kitchenSay.textContent = 'Preparing a dish uses up its ingredients.';
+    await fly(slot, billBox);
+    stage(3); postToBill();
+    tell(billSay, order.id + ' is delivered and on the bill. What if the delivery is sent twice?');
+    again.hidden = false; setBusy(false);
   });
-  reset(); form.hidden = false;
+
+  again.addEventListener('click', async function () {
+    if (busy) return;
+    setBusy(true);
+    await fly(slot, billBox, true);
+    if (!postToBill()) { tell(billSay, order.id + ' is already on the bill, so the guest isn\'t charged twice.'); flash(billSay); }
+    setBusy(false);
+  });
+
+  restock.addEventListener('click', function () {
+    setStock(Object.assign({}, full)); showTicket(false); stage(-1);
+    tell(kitchenSay, 'The kitchen is restocked. Place the order again.');
+    restock.hidden = true; orderButton.focus({ preventScroll: true });
+  });
+
+  /* Field-work demo. Map units are 0.8 to a metre. */
+  (function () {
+    var site = document.getElementById('site'), svg = site.querySelector('svg'), steps = document.querySelectorAll('.chain li');
+    function q(selector) { return site.querySelector(selector); }
+    var scene = q('.scene'), worker = q('.worker'), tape = q('.tape'), tag = q('.tag'), note = q('.note'), acts = site.querySelectorAll('.acts button');
+    var centre = { x: 480, y: 225 }, start = { x: 130, y: 330 }, SCALE = 0.8, LIMIT = 200, RATE = 95;
+    var route = [{ x: 380, y: 285 }, { x: 480, y: 285 }, { x: 480, y: 165 }, { x: 570, y: 165 }], LENGTH = 310;
+    var pos, laid, step, busy = false, invoiced, wasInside = false;
+
+    function away() { return Math.round(Math.hypot(pos.x - centre.x, pos.y - centre.y) / SCALE); }
+    function metres() { return Math.round(laid / SCALE); }
+    function cell(key) { return q('[data-r="' + key + '"]'); }
+    function put(key, text) { var el = cell(key).lastElementChild; el.run = null; el.textContent = text; }
+    // The point a given length along the route, and the path that leads to it.
+    function along(length) {
+      var d = 'M' + route[0].x + ' ' + route[0].y, rest = length;
+      for (var i = 1; i < route.length; i++) {
+        var a = route[i - 1], b = route[i], size = Math.hypot(b.x - a.x, b.y - a.y), t = Math.min(1, rest / size);
+        var p = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+        d += 'L' + p.x + ' ' + p.y; rest -= size;
+        if (rest <= 0) break;
+      }
+      return { point: p, d: d };
+    }
+    function place(p) {
+      pos = p;
+      var far = away(), inside = far <= LIMIT, edge = svg.clientWidth < 600 ? 172 : 100;
+      worker.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+      tape.setAttribute('x1', p.x); tape.setAttribute('y1', p.y);
+      tag.setAttribute('x', Math.max(edge, Math.min(720 - edge, p.x))); tag.setAttribute('y', p.y < 70 ? p.y + 58 : p.y - 34);
+      tag.textContent = far + ' m away';
+      put('far', far + ' m');
+      cell('far').className = 'row ' + (inside ? 'near' : 'far');
+      scene.classList.toggle('inside', inside);
+      if (step === 0) worker.setAttribute('aria-valuenow', far);
+    }
+    function lay(length) {
+      laid = Math.max(0, Math.min(LENGTH, length));
+      var now = along(laid);
+      q('.cable').setAttribute('d', laid ? now.d : ''); q('.light').setAttribute('d', laid ? now.d : '');
+      place(now.point);
+      put('laid', metres() + ' m'); put('value', money(metres() * RATE));
+      if (step === 1) worker.setAttribute('aria-valuenow', metres());
+    }
+    // Runs draw(0 to 1) over the given time.
+    function animate(ms, draw) {
+      if (calm.matches) { draw(1); return Promise.resolve(); }
+      busy = true;
+      return new Promise(function (done) {
+        var from = performance.now();
+        requestAnimationFrame(function tick(now) {
+          var t = Math.min(1, Math.max(0, (now - from) / ms));
+          draw(t < .5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2);
+          if (t < 1) requestAnimationFrame(tick); else { busy = false; done(); }
+        });
+      });
+    }
+    function walk(to, ms) {
+      var a = pos;
+      return animate(ms, function (t) { place({ x: a.x + (to.x - a.x) * t, y: a.y + (to.y - a.y) * t }); });
+    }
+    function go(next, text, first, second) {
+      step = next;
+      steps.forEach(function (li, i) {
+        li.className = i === step ? 'on' : i < step ? 'past' : '';
+        if (i === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      scene.classList.toggle('laying', step > 0);
+      scene.classList.toggle('approved', step > 2);
+      scene.classList.toggle('billed', step > 2);
+      worker.setAttribute('aria-label', step ? 'Cable pulled, in metres' : 'Worker\'s distance from the site, in metres');
+      worker.setAttribute('aria-valuemax', step ? LENGTH / SCALE : 600);
+      worker.setAttribute('aria-valuenow', step ? metres() : away());
+      if (step > 1) worker.setAttribute('aria-disabled', 'true'); else worker.removeAttribute('aria-disabled');
+      note.textContent = text; acts[0].textContent = first; acts[1].textContent = second;
+    }
+    function begin() {
+      laid = 0; step = 0; invoiced = wasInside = false; lay(0); place(start);
+      put('gst', money(0)); put('total', money(0));
+      go(0, 'Drag the worker into the circle, then check in.', 'Check in', 'Walk to the site');
+    }
+    async function checkIn() {
+      if (away() > LIMIT) {
+        note.textContent = 'Flagged: ' + away() + ' m from a site with a ' + LIMIT + ' m limit. A supervisor would see this. Move into the circle and try again.';
+        return flash(cell('far'));
+      }
+      var far = away();
+      if (!calm.matches && svg.animate) q('.ripple').animate([{ r: '20px', opacity: 1 }, { r: '260px', opacity: 0 }], { duration: 900, easing: 'ease-out' });
+      go(1, 'Checked in, ' + far + ' m from the centre. Now drag the worker along the dotted route to pull the cable.', 'Submit the work', 'Pull it for me');
+      await walk(route[0], 600);
+    }
+    function bill() {
+      if (invoiced) {
+        note.textContent = 'This work is already on INV-0010, so it can\'t be billed again. Cancelling that invoice would free it.';
+        return flash(cell('total'));
+      }
+      invoiced = true;
+      var value = metres() * RATE, gst = value * 0.18;
+      count(cell('gst').lastElementChild, 0, gst, 900, money); flash(cell('gst'));
+      count(cell('total').lastElementChild, 0, value + gst, 1300, money); flash(cell('total'));
+    }
+    acts[0].addEventListener('click', function () {
+      if (busy) return;
+      if (step === 0) return checkIn();
+      if (step === 1) {
+        if (metres() < 10) { note.textContent = 'There\'s nothing to submit yet. Pull at least 10 m of cable first.'; return; }
+        return go(2, 'You\'re the supervisor now. The worker logged ' + metres() + ' m of cable. Approve it, or send it back?', 'Approve', 'Return to the worker');
+      }
+      if (step === 2) {
+        go(3, 'Approved and billed on INV-0010. The work counts towards payroll too. Now try billing it twice.', 'Bill it again', 'Start over');
+      }
+      bill();
+    });
+    acts[1].addEventListener('click', async function () {
+      if (busy) return;
+      if (step === 0) {
+        await walk({ x: 400, y: 285 }, 1300); wasInside = true;
+        note.textContent = 'Inside the circle. The worker can check in now.';
+      } else if (step === 1) {
+        var from = laid;
+        await animate(1900, function (t) { lay(from + (LENGTH - from) * t); });
+      } else if (step === 2) {
+        go(1, 'Returned. The worker can correct the length and submit it again.', 'Submit the work', 'Pull it for me');
+      } else begin();
+    });
+
+    // Dragging: free movement before check-in, then only along the route.
+    var grip = null;
+    function point(event) {
+      return new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    }
+    function move(p) {
+      if (step === 0) {
+        place({ x: Math.max(100, Math.min(640, p.x)), y: Math.max(30, Math.min(410, p.y)) });
+        var inside = away() <= LIMIT;
+        if (inside !== wasInside) note.textContent = inside ? 'Inside the circle. The worker can check in now.' : 'Outside the circle. A check-in here would be flagged.';
+        wasInside = inside; return;
+      }
+      var best = laid, least = Infinity;
+      for (var s = Math.max(0, laid - 70); s <= Math.min(LENGTH, laid + 70); s += 1) {
+        var r = along(s).point, gap = Math.hypot(r.x - p.x, r.y - p.y);
+        if (gap < least) { least = gap; best = s; }
+      }
+      lay(best);
+    }
+    worker.addEventListener('pointerdown', function (event) {
+      if (busy || step > 1) return;
+      var p = point(event);
+      grip = { x: pos.x - p.x, y: pos.y - p.y };
+      worker.setPointerCapture(event.pointerId); worker.classList.remove('fresh');
+    });
+    worker.addEventListener('pointermove', function (event) {
+      if (!grip || busy) return;
+      var p = point(event); move({ x: p.x + grip.x, y: p.y + grip.y });
+    });
+    ['pointerup', 'pointercancel'].forEach(function (type) { worker.addEventListener(type, function () { grip = null; }); });
+    worker.addEventListener('keydown', function (event) {
+      var by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+      if (!by || busy || step > 1) return;
+      event.preventDefault(); worker.classList.remove('fresh');
+      if (step === 0) move({ x: pos.x + by[0] * 16, y: pos.y + by[1] * 16 });
+      else lay(laid + (by[0] - by[1]) * 8);
+    });
+    begin();
+  })();
+
+  /* RestroSphere demo: requests are handled one at a time, so a table is only given out once */
+  (function () {
+    var rush = document.getElementById('rush'), NS = 'http://www.w3.org/2000/svg';
+    function q(selector) { return rush.querySelector(selector); }
+    var note = q('.note'), buttons = rush.querySelectorAll('.acts button'), crowd = q('.guests'), busy = false, tally;
+    var tables = [130, 310].flatMap(function (y, row) {
+      return [310, 420, 530, 640].map(function (x, col) { return { x: x, y: y, name: 'T-0' + (row * 4 + col + 1), open: row === 1 && col === 1, by: null }; });
+    });
+    function paint(t) {
+      t.el.setAttribute('class', 'table' + (t.by ? ' taken' : t.open ? ' free' : ''));
+      t.el.setAttribute('aria-pressed', !t.open);
+      t.el.setAttribute('aria-label', t.name + (t.by ? ', just booked' : t.open ? ', free' : ', booked'));
+    }
+    tables.forEach(function (t) {
+      t.el = document.createElementNS(NS, 'g');
+      t.el.setAttribute('transform', 'translate(' + t.x + ' ' + t.y + ')');
+      t.el.setAttribute('role', 'button'); t.el.setAttribute('tabindex', '0');
+      t.el.innerHTML = '<circle class="seat" cx="-44" r="10"/><circle class="seat" cx="44" r="10"/><circle class="seat" cy="-44" r="10"/><circle class="seat" cy="44" r="10"/><circle class="top" r="37"/><text y="6">' + t.name + '</text>';
+      function toggle() {
+        if (busy) return;
+        clear(); t.open = !t.open; paint(t);
+        var left = tables.filter(function (o) { return o.open; }).length;
+        note.textContent = left ? left + (left === 1 ? ' table is' : ' tables are') + ' free. Now send in the guests.' : 'Every table is full. Guests will all be told so.';
+      }
+      t.el.addEventListener('click', toggle);
+      t.el.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); } });
+      q('.tables').appendChild(t.el); paint(t);
+    });
+    function show() {
+      tally.double = tally.booked - tables.filter(function (t) { return t.by; }).length;
+      Object.keys(tally).forEach(function (key) { q('[data-r="' + key + '"]').lastElementChild.textContent = tally[key]; });
+    }
+    function clear() {
+      crowd.textContent = '';
+      tables.forEach(function (t) { t.by = null; paint(t); });
+      tally = { sent: 0, booked: 0, refused: 0, same: 0, double: 0 }; show();
+    }
+    function pause(ms) { return wait(calm.matches ? 0 : ms); }
+    function move(el, x, y, ms) {
+      el.style.transition = calm.matches ? 'none' : 'transform ' + ms + 'ms ease-in-out, opacity ' + ms + 'ms ease-in';
+      el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+    async function run(kind) {
+      if (busy) return;
+      busy = true; clear();
+      buttons.forEach(function (b) { b.setAttribute('aria-disabled', 'true'); });
+      var total = kind === 1 ? 2 : kind, requests = [], slow = total < 5 ? 800 : 130;
+      for (var i = 0; i < total; i++) {
+        var el = document.createElementNS(NS, 'g');
+        el.setAttribute('class', 'guest'); el.innerHTML = '<circle r="' + (total < 5 ? 17 : 12) + '"/>';
+        el.style.transform = 'translate(-30px,' + (120 + Math.random() * 240) + 'px)';
+        crowd.appendChild(el); requests.push({ el: el, guest: kind === 1 ? 1 : i + 1 });
+      }
+      tally.sent = total; show();
+      note.textContent = kind === 1 ? 'One guest taps twice. Both requests arrive together.' : 'All ' + total + ' requests arrive together.';
+      void crowd.getBoundingClientRect();
+      requests.forEach(function (r, n) {
+        if (total < 5) move(r.el, 150, 196 + n * 50, 650);
+        else move(r.el, 170 - (n % 5) * 32, 158 + Math.floor(n / 5) * 38, 650);
+      });
+      await pause(1000);
+      for (var r of requests) {
+        move(r.el, 236, 220, slow); await pause(slow);
+        var mine = tables.find(function (t) { return t.by === r.guest; });
+        var free = tables.find(function (t) { return t.open && !t.by; });
+        if (mine) {
+          tally.same += 1; r.el.setAttribute('class', 'guest same'); move(r.el, mine.x, mine.y + 54, 500);
+        } else if (free) {
+          free.by = r.guest; tally.booked += 1; paint(free);
+          r.el.setAttribute('class', 'guest yes'); move(r.el, free.x, free.y - 54, 500);
+        } else {
+          tally.refused += 1; r.el.setAttribute('class', 'guest no');
+          move(r.el, 60 + Math.random() * 130, 480, 650); r.el.style.opacity = 0;
+        }
+        show(); await pause(total < 5 ? 500 : 40);
+      }
+      await pause(450);
+      flash(q('[data-r="double"]'));
+      if (kind === 1) note.textContent = tally.booked ? 'The second tap got the first booking back. The guest has one table, not two.' : 'The restaurant is full, so both taps got the same answer.';
+      else note.textContent = tally.booked + (tally.booked === 1 ? ' guest got a table' : ' guests got tables') + (tally.refused ? ' and ' + tally.refused + (tally.refused === 1 ? ' was' : ' were') + ' told it\'s full.' : '.') + ' Nobody shares a table by mistake.';
+      buttons.forEach(function (b) { b.removeAttribute('aria-disabled'); });
+      busy = false;
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { run(Number(b.dataset.run)); }); });
+    clear();
+  })();
+
+  /* Education demo: a class is saved only if its room, teacher, section and exams are clear */
+  (function () {
+    var box = document.getElementById('timetable'), week = box.querySelector('.week'), card = box.querySelector('.next');
+    var note = box.querySelector('.note'), acts = box.querySelectorAll('.acts button');
+    var days = ['Mon', 'Tue', 'Wed', 'Thu'], times = ['9:00', '10:15', '11:30'], cells = [], run = 0;
+    function make(name, section, teacher, room, slot) { return { name: name, section: section, teacher: teacher, room: room, slot: slot }; }
+    // A slot is day × 3 + period.
+    var exam = { name: 'Exam', section: 'A', room: '102', slot: 6, exam: true };
+    var list = [
+      make('DSA', 'A', 'Rao', '101', 0), make('DBMS', 'B', 'Iyer', '102', 0), make('Maths', 'B', 'Das', '101', 3),
+      make('Java', 'A', 'Iyer', '101', 4), make('OS', 'B', 'Rao', '102', 7),
+      make('DBMS', 'A', 'Iyer', '101'), make('Java', 'B', 'Rao', '102'), make('Maths', 'A', 'Das', '102'),
+      make('DSA', 'B', 'Rao', '101'), make('OS', 'A', 'Das', '101')
+    ];
+    var placed, queue;
+
+    week.innerHTML = '<span></span>' + days.map(function (d) { return '<span class="day">' + d + '</span>'; }).join('');
+    times.forEach(function (time, period) {
+      week.insertAdjacentHTML('beforeend', '<span class="time"><b>' + (period + 1) + '</b> ' + time + '</span>');
+      days.forEach(function (d, day) {
+        var cell = document.createElement('button'), slot = day * 3 + period;
+        cell.type = 'button'; cell.className = 'cell'; cells[slot] = cell; week.appendChild(cell);
+        cell.addEventListener('click', function () { attempt(slot); });
+      });
+    });
+    function chip(c) {
+      return '<span class="class ' + c.section.toLowerCase() + (c.exam ? ' exam' : '') + '"><b>' + c.name + ' ' + c.section + '</b><span>' + (c.exam ? 'Room ' + c.room : c.teacher + ', ' + c.room) + '</span></span>';
+    }
+    function drawCell(slot, fresh) {
+      var here = placed.filter(function (c) { return c.slot === slot; }).sort(function (a, b) { return a.section < b.section ? -1 : 1; });
+      cells[slot].innerHTML = here.map(chip).join('');
+      cells[slot].className = 'cell';
+      cells[slot].setAttribute('aria-label', days[Math.floor(slot / 3)] + ' period ' + (slot % 3 + 1) + ': ' + (here.map(function (c) { return c.name + ' section ' + c.section; }).join(', ') || 'empty'));
+      if (fresh) cells[slot].children[here.indexOf(fresh)].classList.add('new');
+    }
+    function drawCard() {
+      var c = queue[0];
+      card.className = 'class next ' + (c ? c.section.toLowerCase() : 'full');
+      card.innerHTML = c ? '<b>' + c.name + ', section ' + c.section + '</b><span>Prof. ' + c.teacher + ', Room ' + c.room + '</span>' : '<b>The week is full</b><span>10 classes, 1 exam, no clashes</span>';
+    }
+    // Everything already in the slot that this class can't share it with.
+    function clashes(c, slot, among) {
+      var found = {};
+      among.forEach(function (o) {
+        if (o.slot !== slot) return;
+        if (o.room === c.room) found.room = o;
+        if (o.teacher && o.teacher === c.teacher) found.teacher = o;
+        if (o.section === c.section) found[o.exam ? 'exam' : 'section'] = o;
+      });
+      return found;
+    }
+    function check(c, found) {
+      ['room', 'teacher', 'section', 'exam'].forEach(function (key) {
+        var row = box.querySelector('[data-r="' + key + '"]');
+        row.className = 'row' + (found ? found[key] ? ' far' : ' near' : '');
+        row.lastElementChild.textContent = !found ? 'Not checked' : found[key] ? 'Clash' : 'Clear';
+      });
+    }
+    function reason(c, found) {
+      var parts = [];
+      if (found.exam) parts.push('section ' + c.section + ' has an exam');
+      if (found.section) parts.push('section ' + c.section + ' has ' + found.section.name);
+      if (found.teacher) parts.push('Prof. ' + c.teacher + ' is teaching ' + found.teacher.name + ' ' + found.teacher.section);
+      if (found.room) parts.push('Room ' + c.room + ' is taken by ' + found.room.name + ' ' + found.room.section);
+      return 'Not saved: ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' : '') + parts[parts.length - 1] + '.';
+    }
+    function any(found) { return Object.keys(found).length > 0; }
+    function attempt(slot) {
+      if (!queue.length || run) return;
+      var c = queue[0], found = clashes(c, slot, placed);
+      check(c, found);
+      if (any(found)) {
+        note.textContent = reason(c, found);
+        drawCell(slot);
+        placed.filter(function (o) { return o.slot === slot; }).sort(function (a, b) { return a.section < b.section ? -1 : 1; }).forEach(function (o, i) {
+          if (Object.keys(found).some(function (k) { return found[k] === o; })) cells[slot].children[i].classList.add('clash');
+        });
+        return;
+      }
+      queue.shift(); c = Object.assign({}, c, { slot: slot }); placed.push(c);
+      drawCell(slot, c); drawCard();
+      note.textContent = queue.length ? c.name + ' ' + c.section + ' is saved. ' + queue.length + ' to go.' : 'Every class has a room, a teacher and a free section.';
+    }
+    function drawAll() { cells.forEach(function (cell, slot) { drawCell(slot); }); drawCard(); }
+    function begin() {
+      run = 0; placed = [exam].concat(list.filter(function (c) { return c.slot !== undefined; }));
+      queue = list.filter(function (c) { return c.slot === undefined; });
+      drawAll(); check(); note.textContent = 'Start with this one. Drag it over a slot to check it.';
+      acts[0].textContent = 'Generate the whole week';
+    }
+    function shuffled(items) {
+      var a = items.slice();
+      for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+      return a;
+    }
+    // Tries slots in random order and backs up when a class has nowhere left to go.
+    function solve(todo, done) {
+      if (!todo.length) return [];
+      var c = todo[0], tried = [];
+      for (var slot of shuffled(cells.map(function (x, i) { return i; }))) {
+        var found = clashes(c, slot, done);
+        tried.push({ slot: slot, found: found });
+        if (any(found)) continue;
+        var put = Object.assign({}, c, { slot: slot }), rest = solve(todo.slice(1), done.concat(put));
+        if (rest) return [{ put: put, tried: tried }].concat(rest);
+      }
+      return null;
+    }
+    async function generate() {
+      var mine = run = Date.now() + Math.random(), hits = 0;
+      placed = [exam]; queue = shuffled(list); drawAll();
+      note.textContent = 'Trying slots and skipping every clash.';
+      for (var move of solve(queue, placed)) {
+        for (var t of move.tried) {
+          var bad = any(t.found); if (bad) hits += 1;
+          check(move.put, t.found);
+          if (!calm.matches) { cells[t.slot].className = 'cell ' + (bad ? 'bad' : 'good'); await wait(bad ? 240 : 170); }
+          if (run !== mine) return;
+          cells[t.slot].className = 'cell';
+        }
+        placed.push(move.put); queue.shift(); drawCell(move.put.slot, move.put); drawCard();
+        if (!calm.matches) await wait(110);
+        if (run !== mine) return;
+      }
+      run = 0;
+      note.textContent = '10 classes placed. The checks caught ' + hits + (hits === 1 ? ' clash' : ' clashes') + ' on the way.';
+      acts[0].textContent = 'Generate another week';
+    }
+    acts[0].addEventListener('click', generate);
+    acts[1].addEventListener('click', begin);
+
+    // Dragging the card: the slot under the pointer shows whether the class would fit.
+    var grip = null, over = -1;
+    function hover(slot) {
+      if (slot === over) return;
+      if (over >= 0) cells[over].className = 'cell';
+      over = slot;
+      if (slot < 0) return check();
+      var found = clashes(queue[0], slot, placed);
+      cells[slot].className = 'cell ' + (any(found) ? 'bad' : 'good'); check(queue[0], found);
+    }
+    card.addEventListener('pointerdown', function (event) {
+      if (!queue.length || run) return;
+      event.preventDefault();
+      grip = { x: event.clientX, y: event.clientY + scrollY }; card.setPointerCapture(event.pointerId); card.classList.add('held');
+    });
+    card.addEventListener('pointermove', function (event) {
+      if (!grip) return;
+      card.style.transform = 'translate(' + (event.clientX - grip.x) + 'px,' + (event.clientY + scrollY - grip.y) + 'px) rotate(-2deg) scale(.8)';
+      var under = document.elementFromPoint(event.clientX, event.clientY);
+      hover(under ? cells.indexOf(under.closest('.cell')) : -1);
+    });
+    function release(event) {
+      if (!grip) return;
+      var slot = over; grip = null;
+      if (over >= 0) cells[over].className = 'cell';
+      over = -1; card.style.transform = ''; card.classList.remove('held');
+      if (slot >= 0 && event.type === 'pointerup') attempt(slot);
+    }
+    card.addEventListener('pointerup', release); card.addEventListener('pointercancel', release);
+    begin();
+  })();
+
+  /* Things that play once when scrolled into view */
+  function whenSeen(el, share, play) {
+    var watcher = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); play(); }
+    }, { threshold: share });
+    watcher.observe(el);
+  }
+  // 50 units of the corrected milk went into 10 units of powder. The rest of the powder's cost is ₹2,800.
+  var table = document.getElementById('costs'), slider = document.getElementById('price'), touched = false;
+  function correct(price) {
+    var after = [2800 + 50 * price, (2800 + 50 * price) / 10, 4000];
+    document.getElementById('now').textContent = '₹' + Math.round(price);
+    after.forEach(function (cost, i) { table.tBodies[0].rows[i].cells[2].textContent = '₹' + Math.round(cost).toLocaleString('en-IN'); });
+    slider.value = price; slider.setAttribute('aria-valuetext', '₹' + Math.round(price));
+  }
+  slider.parentNode.hidden = false; correct(80);
+  slider.addEventListener('input', function () { touched = true; correct(Number(slider.value)); });
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    var diagram = document.querySelector('.flow svg');
+    diagram.classList.add('wait');
+    whenSeen(diagram, .45, function () { diagram.classList.remove('wait'); diagram.classList.add('go'); });
+    correct(60);
+    whenSeen(table, .7, function () {
+      var from = performance.now() + 400;
+      requestAnimationFrame(function tick(now) {
+        if (touched) return;
+        var t = Math.min(1, Math.max(0, (now - from) / 1600));
+        correct(60 + 20 * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(tick);
+      });
+    });
+    window.addEventListener('beforeprint', function () {
+      diagram.classList.remove('wait', 'go');
+      if (!touched) { touched = true; correct(80); }
+    });
+  }
 })();
 </script>
 </body>

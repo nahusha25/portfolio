@@ -1,65 +1,45 @@
-# Nahusha R — Software Developer Portfolio
+# Nahusha R: portfolio
 
-[![Live Site](https://img.shields.io/badge/Live%20Site-nahushar.online-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nahushar.online)
-[![Hosted on GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-181717?style=for-the-badge&logo=github&logoColor=white)](https://nahushar.online)
+My portfolio site, live at **[nahushar.online](https://nahushar.online)**. I'm a full-stack and ERPNext developer in Bangalore.
 
-> 🌐 **Live Portfolio:** [https://nahushar.online](https://nahushar.online) (or [https://www.nahushar.online](https://www.nahushar.online))
+[![The portfolio's opening screen, with a room-service order moving from a phone to the kitchen and the hotel bill](assets/preview.png)](https://nahushar.online)
 
-A single-page, high-performance developer portfolio for **Nahusha R** — an MCA graduate and Software Developer / Application Developer specializing in ERPNext, Frappe, Python, Java, React, SQL, and relational database systems.
+## Try the demos
 
-## Overview
+Each project has something you can play with in the browser. They are simplified, use sample data and follow the rules of the real apps.
 
-This is a modern static portfolio site built with semantic HTML5, pure CSS3 design tokens, and vanilla JavaScript. It includes a native Developer System Dashboard hero visual, interactive modal views, real-time scroll progress indication, active navigation tracking, instant email clipboard copying, and a viewable/downloadable PDF resume.
+| Demo | What to try |
+|---|---|
+| [Order to Room 101](https://nahushar.online/#demo) | Send an order, then send the delivery twice. The guest is charged once. |
+| [Double-book a table](https://nahushar.online/#restrosphere) | Send 20 guests after the last table. Only one gets it. |
+| [A field worker's day](https://nahushar.online/#workforce) | Check in on the map, pull cable, approve the work and bill it. |
+| [Timetable without a clash](https://nahushar.online/#education) | Drag a class onto the week, or generate all of it. |
+| [Correct an old price](https://nahushar.online/#fifo) | Move the price and see which stock costs change. |
 
-### Sections Included
-- **Hero**: Professional positioning, Developer System Dashboard visual, quick CTA links, contact details, and resume view/download.
-- **About**: Professional profile summary, core specialization metrics, and engineering background.
-- **Education**: 
-  - **Master of Computer Applications (MCA)** — BMS College of Engineering, Bangalore (2024 – 2026)
-  - **Bachelor of Computer Applications (BCA)** — KLE Society's Degree College, Bangalore (2021 – 2024)
-- **Experience**: Industry internships:
-  - **ERPNext Developer Intern** — ATHRU Technologies Pvt. Ltd., Bangalore (Sep 2026 – Present)
-- **Skills**: Organized across:
-  - *Programming Languages*: Python, Java, JavaScript, TypeScript, C, SQL
-  - *Web Technologies*: React, Vue.js, Django, Next.js, HTML5, CSS3, Tailwind CSS, Bootstrap
-  - *ERP & Frameworks*: ERPNext, Frappe, Custom DocTypes, Server/Client Scripts
-  - *Databases & Cloud*: MySQL, SQLite, MariaDB, Redis, Relational Database Design, AWS, GCP
-  - *Tools & Concepts*: Git, GitHub, REST APIs, Socket.IO, Agile, FastAPI, SQLAlchemy, Google OR-Tools
-- **Projects**: The 4 featured projects:
-  - *RestroSphere – Restaurant Management* (Frappe v16, ERPNext, Python, JavaScript, MariaDB, Socket.IO) [Primary Featured]
-  - *Izensphere Stay & Dine – Hotel PMS* (Frappe v16, ERPNext, React, TypeScript, Tailwind CSS, Socket.IO)
-  - *Workforce Management* (Frappe v16, Python, React 19, Vite, Tailwind CSS, MariaDB, Redis, Leaflet)
-  - *Education Management Portal* (Frappe, ERPNext, Python, Vue.js, Tailwind CSS, MariaDB)
-- **Certifications & Achievements**:
-  - Introduction to Generative AI – IBM SkillsBuild
-  - Machine Learning with Python – Infosys Springboard
-  - Java Full-Stack Development Workshop
-  - Active participant, BMS College of Engineering Hackathon
-  - Active participant, VTU Debate Competition
-- **Languages & Interests**:
-  - *Languages*: English, Kannada, Hindi, Marathi
-  - *Interests*: Bike riding, Traveling
-- **Contact**: Direct communication links, one-click email copy, GitHub profile, LinkedIn profile, and resume view/download.
+## The projects
 
-## Tech Stack
-- **Markup**: Semantic HTML5 with accessibility attributes (ARIA).
-- **Styling**: Vanilla CSS3 (CSS Grid, Flexbox, Custom Properties, Responsive Breakpoints).
-- **Interactivity**: Vanilla JavaScript (IntersectionObserver, modal system, scroll spy, clipboard API).
-- **Typography**: Space Grotesk, Inter, and IBM Plex Mono via Google Fonts.
+- [RestroSphere](https://github.com/nahusha25/RestroSphere): restaurant bookings, QR orders, kitchen display and stock
+- [Izensphere Stay & Dine](https://github.com/nahusha25/RestroSphere/tree/hotel-version-16): room service that ends up on the hotel bill
+- [Workforce Management](https://github.com/nahusha25/Workforce-Management): attendance, work logs, payroll and GST invoices for field teams
+- [Education Portal](https://github.com/nahusha25/EduSphere): timetables, attendance, exams and fees
+- [FIFO Repost Engine](https://github.com/nahusha25/fifo-repost-engine): corrects stock costs after an old price changes
 
-## Running Locally
+## How it's built
 
-No external package dependencies or build steps required.
+One `index.html` with plain HTML, CSS and JavaScript. There is no framework and no build step. The demos can be used with a keyboard, and the animations are switched off for visitors who ask for reduced motion.
 
-### Option 1: PowerShell Local Server
+The typeface is Anek Latin, from Google Fonts. The site is hosted on GitHub Pages.
+
+## Run it locally
+
+Open `index.html` in a browser, or start the small server that comes with it:
+
 ```powershell
 .\serve.ps1 -Port 8000
 ```
-Then visit `http://localhost:8000/` in your web browser.
 
-### Option 2: Direct Browser Launch
-Open `index.html` directly in any modern web browser.
+Then open `http://localhost:8000`.
 
----
+## Contact
 
-© 2026 Nahusha R. All rights reserved.
+[nahusha07@gmail.com](mailto:nahusha07@gmail.com) | [LinkedIn](https://www.linkedin.com/in/nahushar) | [Resume](https://nahushar.online/assets/Nahusha_resume.pdf)
