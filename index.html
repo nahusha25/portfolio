@@ -143,13 +143,16 @@
   html:not(.js) .stage button { display: none; }
   @media (prefers-reduced-motion: reduce) { .hit { animation: none; } .bar i, .stages li::before { transition: none; } }
   .under { margin-top: 20px; font-size: 1rem; }
-  /* Laptops with little height: bring more of the demo into the first screen */
+  /* The green always reaches the bottom of the first screen */
+  @media (min-width: 901px) { .hero { min-height: min(100vh - 56px, 900px); } }
+  /* Laptops with little height: fit the whole demo into the first screen */
   @media (min-width: 901px) and (max-height: 760px) {
-    .hero { padding-top: 21px; }
+    .hero { padding-top: 13px; padding-bottom: 14px; }
     .hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.2rem); }
     .pitch { margin-top: 12px; }
     .pitch .intro { font-size: 1.05rem; max-width: 37em; }
-    .stage { margin-top: 22px; }
+    .stage { margin-top: 16px; }
+    .under { margin-top: 10px; }
     .phone { padding: 12px 16px 10px; }
     .dishes { margin: 8px 0; gap: 6px; }
     .dishes span { padding: 7px 12px 5px; }
@@ -160,7 +163,11 @@
     .kitchen, .bill { padding-top: 16px; }
     .kitchen { padding-bottom: 12px; }
     .slot { min-height: 170px; }
-    .bill .say { margin: 8px 0; }
+    .bill { padding-bottom: 24px; }
+    .bill .lines { margin-top: 8px; padding-top: 8px; }
+    .bill .sum { display: flex; margin-top: 4px; }
+    .bill .sum span:last-child { font-size: 1.4rem; }
+    .bill .say { margin: 6px 0; }
   }
 
   /* Projects */
