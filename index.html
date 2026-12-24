@@ -154,7 +154,7 @@
   .restro { --tone: #b83c0b; } .hotel { --tone: #14284f; } .field { --tone: #473bb8; } .campus { --tone: #66405c; } .fifo { --tone: var(--ink); }
   .restro .crop { --iw: 1584; --x: 190; --y: 215; --w: 820; --shape: 820 / 455; }
   .hotel .crop { --iw: 1559; --x: 0; --y: 0; --w: 670; --shape: 670 / 308; }
-  .field .crop { --iw: 780; --x: 72; --y: 616; --w: 634; --shape: 670 / 308; }
+  .field .crop { --iw: 780; --x: 60; --y: 325; --w: 660; --shape: 670 / 308; }
   .campus .crop { --iw: 1917; --x: 572; --y: 148; --w: 780; --shape: 780 / 385; }
   .panel.restro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); padding-top: 0; }
   .restro > span:first-child { padding: 32px 0; }
@@ -550,7 +550,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .shot a img, .panel .crop { transition: none; } .shot a:hover img, .panel:hover .crop { transform: none; } }
   /* Slimmer project tiles. On phones they become a short list of links. */
-  .field .crop { --y: 693; }   .restro .crop { --shape: 820 / 320; } .hotel .crop, .field .crop { --shape: 670 / 220; } .campus .crop { --shape: 780 / 250; }
+  .field .crop { --y: 408; }   .restro .crop { --shape: 820 / 320; } .hotel .crop, .field .crop { --shape: 670 / 220; } .campus .crop { --shape: 780 / 250; }
   .panels { gap: 20px; } .panel { padding-top: 24px; gap: 20px; }
   @media (max-width: 600px) {
     .panels { gap: 8px; margin-top: 20px; }
@@ -737,7 +737,7 @@
     <ul class="panels">
       <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/restro-tables.webp" width="1584" height="678" alt=""></span></a></li>
       <li><a class="panel hotel" href="#izensphere"><span><b>Izensphere Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt=""></span></a></li>
-      <li><a class="panel field" href="#workforce"><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span><span class="crop"><img src="assets/projects/work-attendance.webp" width="780" height="1240" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel field" href="#workforce"><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span><span class="crop"><img src="assets/projects/work-attendance.webp" width="780" height="1316" loading="lazy" alt=""></span></a></li>
       <li><a class="panel campus" href="#education"><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span><span class="crop"><img src="assets/projects/edu-timetable.webp" width="1917" height="981" loading="lazy" alt=""></span></a></li>
       <li><a class="panel fifo" href="#fifo"><span><b>FIFO Repost Engine</b><span>Corrects stock costs after an old price changes.</span></span><span class="swap" aria-hidden="true"><s>₹60</s> ₹80</span></a></li>
     </ul>
@@ -897,7 +897,7 @@
     <article class="project" id="workforce" style="--tone: #473bb8">
       <div class="band">
       <h3>Workforce Management</h3>
-      <p class="what">Follows a field team's day from checking in at the site to getting paid, and turns the approved work into a client invoice.</p>
+      <p class="what">Know who is on site, what got built and what to bill. One day's work goes from a GPS check-in to supervisor approval, payroll and a GST invoice.</p>
 
       <ol class="chain">
         <li><b>Check in</b><span>The worker's location is compared with the site.</span></li>
@@ -936,14 +936,14 @@
       <p class="under">A simplified demo with sample data. The 200 m limit, the rate and the GST match the real app's demo data.</p>
       </div>
 
-      <div class="proof">
+      <div class="proof side">
         <figure class="shot">
-        <a class="zoom" style="--iw: 2010; --x: 8; --y: 8; --w: 500; --shape: 500 / 470" href="assets/projects/work-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/work-dashboard.webp" width="2010" height="486" loading="lazy" alt="Dashboard figures: 83.3 percent attendance, 3,25,706 rupees of billable work, spending and margin, with alerts for pending checks, a damaged tool and unbilled work."></a>
-        <figcaption>What a manager sees first: the key numbers, then anything that needs attention.</figcaption>
-      </figure>
+          <a class="zoom" style="--iw: 2000; --x: 410; --y: 240; --w: 830; --shape: 830 / 400" href="assets/projects/work-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/work-dashboard.webp" width="2000" height="1250" loading="lazy" alt="Dashboard showing 18 of 22 crew checked in, three items that need attention, verified work, costs, margin and money owed by clients."></a>
+          <figcaption>What a director sees first: who is on site, what needs attention, and what the work is worth.</figcaption>
+        </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
-          <p>The same work must never be billed twice. Each approved line is marked with its invoice, so it can't appear on another. Cancelling the invoice makes the line billable again.</p>
+          <p>Two managers could bill the same work at the same moment. I reproduced it with two simultaneous requests, and it created two invoices. Now the work lines are locked and checked again before an invoice is made, so only one goes through and the other manager is asked to preview again.</p>
           <p class="meta"><span class="stack">Frappe, Python, React, Tailwind CSS, MariaDB, Redis, Leaflet</span><a href="https://github.com/nahusha25/Workforce-Management" target="_blank" rel="noopener">Workforce code on GitHub</a></p>
         </div>
       </div>
@@ -951,15 +951,19 @@
       <details class="extra">
         <summary>More about Workforce Management</summary>
         <div class="built"><h4>What I built</h4>
-          <p>Separate views for workers, supervisors, directors and admins. They cover attendance, work logs, site stock, tools on loan, payroll with overtime, payslips, invoices and a dashboard of the last 14 days.</p></div>
+          <p>Separate views for workers, supervisors, directors and admins. They cover attendance, work logs, site stock, tools on loan, payroll with overtime, payslips, invoices and a dashboard. Approving a material takes it out of site stock, and withdrawing the approval puts it back.</p></div>
+        <figure class="shot">
+          <a class="zoom" style="--iw: 2000; --x: 470; --y: 200; --w: 780; --shape: 780 / 690" href="assets/projects/work-review.webp" target="_blank" rel="noopener"><img src="assets/projects/work-review.webp" width="2000" height="1250" loading="lazy" alt="Supervisor review of one worker&#39;s day: check-in 31 metres from the site centre, measured cable lengths, start, progress and end photos, and buttons to approve, correct or reject."></a>
+          <figcaption>A supervisor checks one worker's day: location, measurements and photos. Sample illustrations stand in for site photos.</figcaption>
+        </figure>
         <div class="pair">
         <figure class="shot">
-          <a class="zoom" style="--iw: 1066; --x: 185; --y: 330; --w: 590; --shape: 590 / 366" href="assets/projects/work-invoice.webp" target="_blank" rel="noopener"><img src="assets/projects/work-invoice.webp" width="1066" height="950" loading="lazy" alt="Tax invoice with four lines of fibre-laying work, 18 percent GST and a total of 2,27,127.58 rupees."></a>
+          <a class="zoom" style="--iw: 1536; --x: 30; --y: 30; --w: 800; --shape: 800 / 830" href="assets/projects/work-invoice.webp" target="_blank" rel="noopener"><img src="assets/projects/work-invoice.webp" width="1536" height="1472" loading="lazy" alt="Tax invoice with four lines of fibre-laying work, 18 percent GST and a total of 2,27,127.58 rupees."></a>
           <figcaption>A client invoice, built from approved work with 18% GST.</figcaption>
         </figure>
         <figure class="shot">
-          <a href="assets/projects/work-attendance.webp" target="_blank" rel="noopener"><img src="assets/projects/work-attendance.webp" width="780" height="1240" loading="lazy" alt="Phone screen of a running shift. A yellow label says the worker is 5,123 metres away from a site with a 200 metre radius."></a>
-          <figcaption>Attendance on a phone. This worker is outside the site, so the check-in is flagged.</figcaption>
+          <a href="assets/projects/work-attendance.webp" target="_blank" rel="noopener"><img src="assets/projects/work-attendance.webp" width="780" height="1316" loading="lazy" alt="Phone check-in screen. A radar shows the worker 33 metres from the site centre, inside the 200 metre boundary."></a>
+          <figcaption>Check-in on a phone. The radar shows whether the worker is inside the site boundary.</figcaption>
         </figure>
       </div>
       </details>
