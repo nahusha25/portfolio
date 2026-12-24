@@ -152,8 +152,8 @@
   .crop img { display: block; transform-origin: 0 0; transition: transform .5s cubic-bezier(.2, .7, .2, 1); max-width: none; height: auto; width: calc(100% * var(--iw) / var(--w)); margin: calc(-100% * var(--y) / var(--w)) 0 0 calc(-100% * var(--x) / var(--w)); }
   .panel:hover .crop img { transform: scale(1.03); }
   .restro { --tone: #b83c0b; } .hotel { --tone: #14284f; } .field { --tone: #473bb8; } .campus { --tone: #66405c; } .fifo { --tone: var(--ink); }
-  .restro .crop { --iw: 1584; --x: 190; --y: 215; --w: 820; --shape: 820 / 455; }
-  .hotel .crop { --iw: 1559; --x: 0; --y: 0; --w: 670; --shape: 670 / 308; }
+  .restro .crop { --iw: 2000; --x: 160; --y: 330; --w: 1800; --shape: 820 / 455; }
+  .hotel .crop { --iw: 2000; --x: 146; --y: 660; --w: 1080; --shape: 670 / 308; }
   .field .crop { --iw: 780; --x: 60; --y: 325; --w: 660; --shape: 670 / 308; }
   .campus .crop { --iw: 1917; --x: 572; --y: 148; --w: 780; --shape: 780 / 385; }
   .panel.restro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); padding-top: 0; }
@@ -170,8 +170,8 @@
     .panel, .panel.restro { display: flex; padding: 24px 0 0 22px; gap: 22px; }
     .restro > span:first-child { padding: 0 22px 0 0; }
     .panel b, .restro b { font-size: 1.75rem; }
-    .restro .crop { --x: 455; --y: 288; --w: 490; --shape: 490 / 300; }
-    .hotel .crop { --x: 172; --w: 500; --shape: 500 / 180; }
+    .restro .crop { --x: 300; --y: 520; --w: 920; --shape: 490 / 300; }
+    .hotel .crop { --w: 740; --shape: 500 / 180; }
     .campus .crop { --x: 954; --w: 405; --shape: 405 / 280; }
     .panel.fifo { padding-bottom: 22px; }
   }
@@ -591,6 +591,13 @@
     .shot .zoom ~ figcaption::after { content: " Tap to see the full screenshot."; }
   }
   @media print { .top, .hero, .hero *, .panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  .clip video { display: block; width: 100%; height: auto; outline: 1px solid var(--line); box-shadow: 0 22px 44px -22px #1c1f2666; }
+  .clip-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .clip-acts button { font: inherit; color: inherit; background: none; border: 0; padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  @media (max-width: 600px) {
+    .clip .zoom video { width: calc(100% * var(--iw) / var(--w)); max-width: none; margin: calc(-100% * var(--y) / var(--w)) 0 0 calc(-100% * var(--x) / var(--w)); outline: 0; box-shadow: none; }
+    .shot.clip .zoom ~ figcaption::after { content: none; }
+  }
 </style>
 <meta name="theme-color" content="#0b5d4b">
 </head>
@@ -735,8 +742,8 @@
     <h2>Projects</h2>
     <p class="lead">Four business systems, then a smaller tool for stock costs. All the code is public, and the screenshots use demo data.</p>
     <ul class="panels">
-      <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/restro-tables.webp" width="1584" height="678" alt=""></span></a></li>
-      <li><a class="panel hotel" href="#izensphere"><span><b>Izensphere Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/restro-tables.webp" width="2000" height="1250" alt=""></span></a></li>
+      <li><a class="panel hotel" href="#izensphere"><span><b>Izensphere Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/hotel-rooms.webp" width="2000" height="1250" loading="lazy" alt=""></span></a></li>
       <li><a class="panel field" href="#workforce"><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span><span class="crop"><img src="assets/projects/work-attendance.webp" width="780" height="1316" loading="lazy" alt=""></span></a></li>
       <li><a class="panel campus" href="#education"><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span><span class="crop"><img src="assets/projects/edu-timetable.webp" width="1917" height="981" loading="lazy" alt=""></span></a></li>
       <li><a class="panel fifo" href="#fifo"><span><b>FIFO Repost Engine</b><span>Corrects stock costs after an old price changes.</span></span><span class="swap" aria-hidden="true"><s>₹60</s> ₹80</span></a></li>
@@ -774,25 +781,44 @@
       </div>
 
       <div class="proof side">
-        <figure class="shot">
-        <a class="zoom" style="--iw: 1996; --x: 74; --y: 412; --w: 618; --shape: 618 / 644" href="assets/projects/restro-kds.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-kds.webp" width="1996" height="1380" alt="Kitchen display with orders in three columns: new, preparing and ready to serve. Each dish lists its ingredients and quantities."></a>
-        <figcaption>The kitchen display. Each dish shows the exact ingredients it will use.</figcaption>
-      </figure>
+        <figure class="shot clip">
+          <div class="zoom" style="--iw: 2000; --x: 250; --y: 200; --w: 1380; --shape: 1380 / 800"><video src="assets/projects/restro-replay.mp4" poster="assets/projects/restro-showcase.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="A cutaway of the restaurant filling up between 7:30 and 9 PM, as orders reach the kitchen and stock runs down."></video></div>
+          <figcaption>A demo animation of a busy Friday night, not a screen staff use. The guests are simulated, but the app's own code worked out the orders, stock and payments.</figcaption>
+          <p class="clip-acts"><button type="button" hidden>Pause the clip</button></p>
+        </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
           <p>Two people can try to book the last table at the same moment. The system assigns tables one request at a time, and a double tap returns the first booking instead of making a second.</p>
-          <p class="meta"><span class="stack">Frappe, ERPNext, Python, JavaScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere" target="_blank" rel="noopener">RestroSphere code on GitHub</a></p>
+          <p style="margin-top: 14px"><b>Stock that adds up.</b> Tests replay full evenings and check that opening stock, minus what was cooked, plus deliveries, equals closing stock for every ingredient.</p>
+          <p class="meta"><span class="stack">Frappe, Python, JavaScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere" target="_blank" rel="noopener">RestroSphere code on GitHub</a></p>
         </div>
       </div>
 
       <details class="extra">
         <summary>More about RestroSphere</summary>
         <div class="built"><h4>What I built</h4>
-          <p>Table bookings, a live floor plan, QR ordering, the kitchen display, billing, reports and stock control. Preparing a dish reduces the stock of everything in its recipe.</p></div>
+          <p>Table bookings, a live floor plan, QR ordering, the kitchen display, GST billing, reports and stock control. Starting a dish takes its recipe out of kitchen stock, once. 57 automated tests cover orders, stock, payments and staff access.</p>
+          <p style="margin-top: 12px">It also connects to a hotel, so guests can order to their room: see <a href="#izensphere">Izensphere Stay &amp; Dine</a>.</p></div>
         <figure class="shot">
-        <a class="zoom" style="--iw: 1584; --x: 455; --y: 288; --w: 490; --shape: 490 / 300" href="assets/projects/restro-tables.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-tables.webp" width="1584" height="678" loading="lazy" alt="Restaurant floor plan with occupied and available tables. A panel shows the guests seated at table T-03 and buttons to start an order or move them."></a>
-        <figcaption>The floor plan during service. Dark tables are occupied, and T-06 is booked for 8 PM.</figcaption>
-      </figure>
+          <a class="zoom" style="--iw: 2000; --x: 320; --y: 540; --w: 860; --shape: 860 / 520" href="assets/projects/restro-tables.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-tables.webp" width="2000" height="1250" loading="lazy" alt="Restaurant floor plan with seated and free tables. A side panel shows table T-03: four guests, three dishes being prepared, and a bill of 1,470 rupees."></a>
+          <figcaption>The floor plan during dinner. Dark tables are seated, with the running bill and time at the table.</figcaption>
+        </figure>
+        <div class="pair">
+        <div>
+        <figure class="shot">
+          <a class="zoom" style="--iw: 2000; --x: 1360; --y: 320; --w: 600; --shape: 600 / 640" href="assets/projects/restro-kds.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-kds.webp" width="2000" height="1250" loading="lazy" alt="Kitchen display with tickets in three columns: new, cooking and ready. Each ticket shows its dishes and a timer, and older tickets turn yellow."></a>
+          <figcaption>The kitchen display. Tickets turn yellow after 15 minutes and red after 25.</figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="zoom" style="--iw: 2000; --x: 1445; --y: 10; --w: 545; --shape: 545 / 540" href="assets/projects/restro-pos.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-pos.webp" width="2000" height="1250" loading="lazy" alt="Order screen with photos of each dish. Table T-07 has four dishes, and the total with GST is 1,848 rupees."></a>
+          <figcaption>Taking an order. Staff tap a photo to add a dish, and GST is worked out as they go.</figcaption>
+        </figure>
+        </div>
+        <figure class="shot">
+          <a href="assets/projects/restro-guest.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-guest.webp" width="780" height="1350" loading="lazy" alt="Phone screen for a guest at table T-15, with buttons to call a waiter or ask for the bill, and the progress of their order."></a>
+          <figcaption>What guests see after scanning the QR code: no app and no login.</figcaption>
+        </figure>
+      </div>
       </details>
     </article>
 
@@ -800,7 +826,7 @@
       <div class="band">
       <h3>Izensphere Stay &amp; Dine</h3>
       <p class="what">Joins a hotel system to RestroSphere, so a guest can order food to the room and pay for it at checkout.</p>
-      <p class="credit">The hotel side is based on <a href="https://github.com/Kamra-PMS/kamra-pms" target="_blank" rel="noopener">Kamra PMS</a>, an open-source project. My work is the connection to the restaurant.</p>
+      <p class="credit">The hotel side is based on <a href="https://github.com/Kamra-PMS/kamra-pms" target="_blank" rel="noopener">Kamra PMS</a>, an open-source project. My work is the connection to the restaurant, <a href="#restrosphere">RestroSphere</a>.</p>
       <div class="try">
         <h4>Try to charge a guest twice</h4>
         <p>Send an order to Room 101, then send the delivery a second time.</p>
@@ -849,23 +875,28 @@
       <p class="under">A simplified demo with sample data. It follows the same rules as the real system.</p>
       </div>
 
-      <div class="proof">
+      <div class="proof side">
         <figure class="shot">
-        <a class="zoom" style="--iw: 1559; --x: 150; --y: 0; --w: 540; --shape: 540 / 175" href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt="Hotel bill listing a room-service paneer tikka for 336 rupees above two nights in Room 101, with GST and a grand total of 6,216 rupees."></a>
-          <a class="zoom phone-only" style="--iw: 1559; --x: 1019; --y: 340; --w: 540; --shape: 540 / 154" href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt=""></a>
-        <figcaption>A guest's hotel bill. The first line came from the restaurant kitchen.</figcaption>
-      </figure>
+          <a class="zoom" style="--iw: 2000; --x: 155; --y: 86; --w: 560; --shape: 560 / 480" href="assets/projects/hotel-rooms.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-rooms.webp" width="2000" height="1250" loading="lazy" alt="Rooms screen. An alert says one delivered order is not on a hotel bill, with buttons to add it or take payment. Below are orders on the way to rooms and eight guests staying."></a>
+          <figcaption>The restaurant's Rooms screen: who is staying, what is on its way, and food that still needs to be billed.</figcaption>
+        </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
           <p>If a request is sent twice, the guest must not pay twice. Every charge carries its order number, and the system looks for that number on the bill before adding anything.</p>
-          <p class="meta"><span class="stack">Frappe, ERPNext, Python, React, TypeScript</span><a href="https://github.com/nahusha25/RestroSphere/tree/hotel-version-16" target="_blank" rel="noopener">Izensphere code on GitHub</a></p>
+          <p style="margin-top: 14px"><b>Nothing gets missed either.</b> A guest can't check out while the restaurant still has open food for them. If a charge doesn't reach the hotel bill, it stays on a list until staff retry it or take payment.</p>
+          <p class="meta"><span class="stack">Frappe, Python, JavaScript, React, TypeScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere/tree/hotel-version-16" target="_blank" rel="noopener">Izensphere code on GitHub</a><span>It lives in the hotel-version-16 branch of the RestroSphere repository.</span></p>
         </div>
       </div>
 
       <details class="extra">
         <summary>More about Izensphere</summary>
         <div class="built"><h4>What I built</h4>
-          <p>Room-service orders that reach the kitchen display, use up kitchen stock and land on the guest's bill. Each order is tied to the current stay, not just the room number. There is also one booking page for rooms, tables and in-room dining.</p></div>
+          <p>Room-service orders that reach the kitchen display, use up kitchen stock and land on the guest's bill. Each order is tied to the current stay, not just the room number. Guests who eat at a table can also move that bill to their room. If the front desk blocks room charges for a guest, the restaurant can't add food to that room. There is one booking page for rooms, tables and in-room dining.</p></div>
+        <figure class="shot">
+        <a class="zoom" style="--iw: 1559; --x: 150; --y: 0; --w: 540; --shape: 540 / 175" href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt="Hotel bill listing a room-service paneer tikka for 336 rupees above two nights in Room 101, with GST and a grand total of 6,216 rupees."></a>
+          <a class="zoom phone-only" style="--iw: 1559; --x: 1019; --y: 340; --w: 540; --shape: 540 / 154" href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt=""></a>
+        <figcaption>A guest's hotel bill. The first line came from the restaurant kitchen.</figcaption>
+      </figure>
         <figure class="flow">
         <svg viewBox="0 0 1076 356" role="img" aria-labelledby="flow-t">
           <title id="flow-t">How a room-service order moves between RestroSphere and the hotel app. The same steps are listed in text on small screens.</title>
@@ -1746,6 +1777,22 @@
       if (!touched) { touched = true; correct(80); }
     });
   }
+})();
+</script>
+<script>
+/* The RestroSphere clip plays only while it is on screen, and never for people who ask for less motion. */
+(function () {
+  const clip = document.querySelector('.clip video'), button = document.querySelector('.clip-acts button');
+  if (!clip || !('IntersectionObserver' in window)) return;
+  let wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+  function update() {
+    button.textContent = wanted ? 'Pause the clip' : 'Play the clip';
+    if (wanted && seen) clip.play().catch(function () {}); else clip.pause();
+  }
+  button.hidden = false;
+  button.addEventListener('click', function () { wanted = !wanted; update(); });
+  new IntersectionObserver(function (entries) { seen = entries[entries.length - 1].isIntersecting; update(); }, { threshold: 0.3 }).observe(clip);
+  update();
 })();
 </script>
 </body>
