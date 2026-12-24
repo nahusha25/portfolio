@@ -6,6 +6,7 @@
 <title>Nahusha R, ERPNext and full-stack developer in Bangalore</title>
 <meta name="description" content="Nahusha R builds restaurant, hotel, field-work and campus software with Python, JavaScript and the Frappe framework. Based in Bangalore and open to software developer roles.">
 <meta name="author" content="Nahusha R">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Nahusha R", "jobTitle": "ERPNext and full-stack developer", "url": "https://nahushar.online/", "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN"}, "sameAs": ["https://github.com/nahusha25", "https://www.linkedin.com/in/nahushar"], "knowsAbout": ["Python", "JavaScript", "Frappe", "ERPNext", "SQL", "MariaDB"]}</script>
 <link rel="canonical" href="https://nahushar.online/">
 <meta property="og:title" content="Nahusha R, ERPNext and full-stack developer">
 <meta property="og:description" content="Show me how the work gets done. I'll build the software for it.">
@@ -721,10 +722,10 @@
     <h2>Projects</h2>
     <p class="lead">Four business systems. All the code is public, and the screenshots use demo data.</p>
     <ul class="panels">
-      <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/restro-tables.webp" width="2000" height="1250" alt=""></span></a></li>
-      <li><a class="panel hotel" href="#stay-and-dine"><span><b>Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/hotel-rooms.webp" width="2000" height="1250" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/card-restro.webp" width="1400" height="875" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel hotel" href="#stay-and-dine"><span><b>Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/card-hotel.webp" width="1200" height="750" loading="lazy" alt=""></span></a></li>
       <li><a class="panel field" href="#workforce"><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span><span class="crop"><img src="assets/projects/work-attendance.webp" width="780" height="1316" loading="lazy" alt=""></span></a></li>
-      <li><a class="panel campus" href="#education"><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span><span class="crop"><img src="assets/projects/edu-timetable.webp" width="2000" height="1250" loading="lazy" alt=""></span></a></li>
+      <li><a class="panel campus" href="#education"><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span><span class="crop"><img src="assets/projects/card-edu.webp" width="1200" height="750" loading="lazy" alt=""></span></a></li>
     </ul>
 
     <article class="project" id="restrosphere" style="--tone: #b83c0b">
@@ -766,8 +767,8 @@
         </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
-          <p>Two people can try to book the last table at the same moment. The system assigns tables one request at a time, and a double tap returns the first booking instead of making a second.</p>
-          <p style="margin-top: 14px"><b>Stock that adds up.</b> Tests replay full evenings and check that opening stock, minus what was cooked, plus deliveries, equals closing stock for every ingredient.</p>
+          <p>Two people can try to book the last table at the same moment. The system <a href="https://github.com/nahusha25/RestroSphere/blob/76b0586ca480d02fc73cc9c85e70d48eba66983a/restaurant_management/restaurant_management/services/reservation_service.py#L352-L370" target="_blank" rel="noopener">assigns tables one request at a time</a>, and a double tap returns the first booking instead of making a second.</p>
+          <p style="margin-top: 14px"><b>Stock that adds up.</b> Tests <a href="https://github.com/nahusha25/RestroSphere/blob/76b0586ca480d02fc73cc9c85e70d48eba66983a/restaurant_management/tests/test_service_flow.py#L290-L308" target="_blank" rel="noopener">replay full evenings</a> and check that opening stock, minus what was cooked, plus deliveries, equals closing stock for every ingredient.</p>
           <p class="meta"><span class="stack">Frappe, Python, JavaScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere" target="_blank" rel="noopener">RestroSphere code on GitHub</a></p>
         </div>
       </div>
@@ -775,7 +776,7 @@
       <details class="extra">
         <summary>More about RestroSphere</summary>
         <div class="built"><h4>What I built</h4>
-          <p>Table bookings, a live floor plan, QR ordering, the kitchen display, GST billing, reports and stock control. Starting a dish takes its recipe out of kitchen stock, once. 57 automated tests cover orders, stock, payments and staff access.</p>
+          <p>Table bookings, a live floor plan, QR ordering, the kitchen display, GST billing, reports and stock control. Starting a dish takes its recipe out of kitchen stock, once. <a href="https://github.com/nahusha25/RestroSphere/tree/76b0586ca480d02fc73cc9c85e70d48eba66983a/restaurant_management/tests" target="_blank" rel="noopener">57 automated tests</a> cover orders, stock, payments and staff access.</p>
           <p style="margin-top: 12px">It also connects to a hotel, so guests can order to their room: see <a href="#stay-and-dine">Stay &amp; Dine</a>.</p></div>
         <figure class="shot">
           <a class="zoom" style="--iw: 2000; --x: 320; --y: 540; --w: 860; --shape: 860 / 520" href="assets/projects/restro-tables.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-tables.webp" width="2000" height="1250" loading="lazy" alt="Restaurant floor plan with seated and free tables. A side panel shows table T-03: four guests, three dishes being prepared, and a bill of 1,470 rupees."></a>
@@ -860,7 +861,7 @@
         </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
-          <p>If a request is sent twice, the guest must not pay twice. Every charge carries its order number, and the system looks for that number on the bill before adding anything.</p>
+          <p>If a request is sent twice, the guest must not pay twice. Every charge carries its order number, and the system <a href="https://github.com/nahusha25/RestroSphere/blob/76b0586ca480d02fc73cc9c85e70d48eba66983a/restaurant_management/restaurant_management/services/hotel_link.py#L151-L158" target="_blank" rel="noopener">looks for that number on the bill</a> before adding anything.</p>
           <p style="margin-top: 14px"><b>Nothing gets missed either.</b> A guest can't check out while the restaurant still has open food for them. If a charge doesn't reach the hotel bill, it stays on a list until staff retry it or take payment.</p>
           <p class="meta"><span class="stack">Frappe, Python, JavaScript, React, TypeScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere/tree/hotel-version-16" target="_blank" rel="noopener">Stay &amp; Dine code on GitHub</a><span>It lives in the hotel-version-16 branch of the RestroSphere repository.</span></p>
         </div>
@@ -952,7 +953,7 @@
         </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
-          <p>Two managers could bill the same work at the same moment. I reproduced it with two simultaneous requests, and it created two invoices. Now the work lines are locked and checked again before an invoice is made, so only one goes through and the other manager is asked to preview again.</p>
+          <p>Two managers could bill the same work at the same moment. I <a href="https://github.com/nahusha25/Workforce-Management/blob/f762646692f5098b1c9874c47cdeb22ab2fffaa6/workforce_management/verify_billing_race.py" target="_blank" rel="noopener">reproduced it with two simultaneous requests</a>, and it created two invoices. Now the work lines are <a href="https://github.com/nahusha25/Workforce-Management/commit/172d2d8" target="_blank" rel="noopener">locked and checked again</a> before an invoice is made, so only one goes through and the other manager is asked to preview again.</p>
           <p class="meta"><span class="stack">Frappe, Python, React, Tailwind CSS, MariaDB, Redis, Leaflet</span><a href="https://github.com/nahusha25/Workforce-Management" target="_blank" rel="noopener">Workforce code on GitHub</a></p>
         </div>
       </div>
@@ -1012,8 +1013,8 @@
         </figure>
         <div class="solved">
           <h4>A problem I solved</h4>
-          <p>A timetable falls apart if two classes need the same room. Before a class is saved, the system checks the room, the teacher, the section and its exams, then names whatever clashes.</p>
-          <p style="margin-top: 14px"><b>Hall tickets that are hard to fake.</b> Each QR code opens a signed page that anyone can check without a login. Changing the link makes it invalid, and the page checks again on every scan that the student is still allowed to sit the exam.</p>
+          <p>A timetable falls apart if two classes need the same room. Before a class is saved, the system <a href="https://github.com/nahusha25/EduSphere/blob/e89fbaa5878c3e7168c85e673deaf3bd0668224a/education/education/portal_timetable.py#L38-L142" target="_blank" rel="noopener">checks the room, the teacher, the section and its exams</a>, then names whatever clashes.</p>
+          <p style="margin-top: 14px"><b>Hall tickets that are hard to fake.</b> Each QR code opens a <a href="https://github.com/nahusha25/EduSphere/blob/e89fbaa5878c3e7168c85e673deaf3bd0668224a/education/education/portal_hall_tickets.py#L328-L337" target="_blank" rel="noopener">signed page</a> that anyone can check without a login. <a href="https://github.com/nahusha25/EduSphere/blob/e89fbaa5878c3e7168c85e673deaf3bd0668224a/education/education/test_portal_hall_tickets.py#L104-L108" target="_blank" rel="noopener">Changing the link makes it invalid</a>, and the page checks again on every scan that the student is still allowed to sit the exam.</p>
           <p class="meta"><span class="stack">Frappe, ERPNext, Python, Vue.js, Tailwind CSS, MariaDB</span><a href="https://github.com/nahusha25/EduSphere" target="_blank" rel="noopener">Education Portal code on GitHub</a></p>
         </div>
       </div>
