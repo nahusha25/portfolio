@@ -19,7 +19,7 @@ Each project has something you can play with in the browser. They are simplified
 ## The projects
 
 - [RestroSphere](https://github.com/nahusha25/RestroSphere): restaurant bookings, QR orders, kitchen display and stock
-- [Izensphere Stay & Dine](https://github.com/nahusha25/RestroSphere/tree/hotel-version-16): room service that ends up on the hotel bill
+- [Stay & Dine](https://github.com/nahusha25/RestroSphere/tree/hotel-version-16): room service that ends up on the hotel bill
 - [Workforce Management](https://github.com/nahusha25/Workforce-Management): attendance, work logs, payroll and GST invoices for field teams
 - [Education Portal](https://github.com/nahusha25/EduSphere): timetables, attendance, exams and fees
 - [FIFO Repost Engine](https://github.com/nahusha25/fifo-repost-engine): corrects stock costs after an old price changes
