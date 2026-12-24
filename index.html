@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nahushar.online/">
 <meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://nahushar.online/assets/preview.png?v=2">
+<meta property="og:image" content="https://nahushar.online/assets/preview.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nahusha R, ERPNext and full-stack developer. Show me how the work gets done. I'll build the software for it.">
@@ -32,6 +32,7 @@
     --sun: #ffdc7a;
     --hero: #0b5d4b;
     --on-hero: #fff;
+    --earth: #053229;
     --torn: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px));
   }
   *, *::before, *::after { box-sizing: border-box; }
@@ -60,22 +61,10 @@
   .top li a:hover { text-decoration: underline; text-decoration-color: var(--mark); background: none; }
 
   /* Hero */
-  .top, .hero { background: var(--hero); color: var(--on-hero); box-shadow: 0 0 0 100vmax var(--hero); clip-path: inset(0 -100vmax); }
-  .top a, .top li a:hover, .hero a { text-decoration-color: var(--on-hero); }
+  .top { background: var(--hero); color: var(--on-hero); border-image: linear-gradient(var(--hero), var(--hero)) fill 0 / 0 / 0 100vw; clip-path: inset(0 -100vmax); }
+  .top a, .top li a:hover { text-decoration-color: var(--on-hero); }
   .top .name:hover { background: none; }
-  .hero a:not(.button):hover { background: #fff; color: var(--ink); }
-  .top a:focus-visible, .hero a:focus-visible { outline-color: var(--on-hero); }
-  .pitch .button { background: #fff; color: var(--ink); }
-  .pitch .button:hover { background: var(--docket); }
-  .hero { margin-top: -1px; padding-top: 37px; padding-bottom: 60px; }
-  .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.25rem); font-stretch: 88%; letter-spacing: -0.012em; line-height: 1; }
-  .hero h1 span { display: block; text-wrap: balance; }
-  .pitch { margin-top: 22px; display: flex; justify-content: space-between; align-items: end; gap: 24px 56px; }
-  .pitch .intro { font-size: 1.2rem; line-height: 1.42; max-width: 33em; }
-  .pitch .links { flex: none; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
-  .button { background: var(--ink); color: #fff; text-decoration: none; padding: 13px 22px 11px; font-weight: 600; }
-  .button:hover { background: #3a404d; }
-
+  .top a:focus-visible { outline-color: var(--on-hero); }
   /* Order demo: guest's phone, kitchen display, hotel bill */
   .stage { position: relative; display: grid; grid-template-columns: 270px minmax(0, 1fr) 280px; gap: 44px; margin-top: 38px; font-size: 1rem; line-height: 1.35; }
   .stage::before { content: ""; position: absolute; left: 24px; right: 24px; top: 50%; border-top: 3px dashed var(--on-hero); }
@@ -143,33 +132,6 @@
   html:not(.js) .stage button { display: none; }
   @media (prefers-reduced-motion: reduce) { .hit { animation: none; } .bar i, .stages li::before { transition: none; } }
   .under { margin-top: 20px; font-size: 1rem; }
-  /* The green always reaches the bottom of the first screen */
-  @media (min-width: 901px) { .hero { min-height: min(100vh - 56px, 900px); } }
-  /* Laptops with little height: fit the whole demo into the first screen */
-  @media (min-width: 901px) and (max-height: 760px) {
-    .hero { padding-top: 13px; padding-bottom: 14px; }
-    .hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.2rem); }
-    .pitch { margin-top: 12px; }
-    .pitch .intro { font-size: 1.05rem; max-width: 37em; }
-    .stage { margin-top: 16px; }
-    .under { margin-top: 10px; }
-    .phone { padding: 12px 16px 10px; }
-    .dishes { margin: 8px 0; gap: 6px; }
-    .dishes span { padding: 7px 12px 5px; }
-    .stages { margin-top: 8px; }
-    .stages li { padding: 2px 0 2px 26px; }
-    .stages li::before { top: 6px; }
-    .stages li + li::after { height: 14px; }
-    .kitchen, .bill { padding-top: 16px; }
-    .kitchen { padding-bottom: 12px; }
-    .slot { min-height: 170px; }
-    .bill { padding-bottom: 24px; }
-    .bill .lines { margin-top: 8px; padding-top: 8px; }
-    .bill .sum { display: flex; margin-top: 4px; }
-    .bill .sum span:last-child { font-size: 1.4rem; }
-    .bill .say { margin: 6px 0; }
-  }
-
   /* Projects */
   .work { padding-top: 64px; }
   .work > h2, .plain > h2 { font-size: 2rem; font-stretch: 92%; }
@@ -286,7 +248,7 @@
   .facts { margin-top: 34px; }
   .facts div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
   .facts dt { font-weight: 600; }
-  .contact .mail { font-size: clamp(1.45rem, 4vw, 2.5rem); font-weight: 650; font-stretch: 90%; overflow-wrap: anywhere; }
+  .contact .mail { font-weight: 650; }
   .contact .ways { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
   footer.page { margin-top: 104px; padding-bottom: 40px; color: var(--soft); font-size: 1rem; }
 
@@ -296,8 +258,6 @@
     .bill { padding-left: 18px; padding-right: 18px; }
   }
   @media (max-width: 900px) {
-    .pitch { display: block; }
-    .pitch .links { margin-top: 24px; }
     .stage { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
     .stage::before { display: none; }
     .bill { grid-column: 1 / -1; }
@@ -320,7 +280,6 @@
     .top { padding-top: 16px; top: -46px; }
     .top nav { width: 100%; }
     .top ul { justify-content: space-between; gap: 0; font-size: 1rem; }
-    .hero { padding-top: 33px; padding-bottom: 44px; }
     .stage { grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 32px; }
     .phone { border-width: 6px; border-radius: 22px; padding: 14px 14px 12px; }
     .dishes { grid-template-columns: 1fr 1fr; margin-top: 8px; }
@@ -335,7 +294,6 @@
     .bill { padding: 16px 16px 26px; }
     .bill .lines { margin-top: 8px; padding-top: 8px; }
     .bill .say { margin: 8px 0; min-height: 2.7em; }
-    .hero .intro, .project .what { font-size: 1.18rem; }
     .notes { grid-template-columns: minmax(0, 1fr); }
     .project + .project { margin-top: 76px; }
     .chain { grid-template-columns: minmax(0, 1fr); }
@@ -479,6 +437,159 @@
     .week .class b { font-size: .95rem; text-overflow: clip; }
     .week .class span { display: none; }
   }
+  /* Hero: a building cut open at night. --w is the drawing's width; the ground sits 250/900 of it above the bottom. */
+  .hero { --w: min(62vw, 1120px, max(700px, (100vh - 60px) * 1.25)); --soil: calc(var(--w) * .2778); --side: max(32px, calc((100% - 1240px) / 2 + 32px));
+    position: relative; margin-top: -1px; overflow: hidden; display: grid; grid-template-rows: 1fr var(--soil); min-height: calc(var(--w) * .8);
+    background: linear-gradient(var(--hero), #14785f calc(100% - var(--soil)), var(--earth) calc(100% - var(--soil))); color: #fff; }
+  .hero a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .hero .links a:not(.button):hover { background: #fff; color: var(--ink); }
+  .hero a { text-decoration-color: #fff; }
+  .skyline { position: absolute; left: -2%; bottom: var(--soil); width: 104%; height: clamp(120px, 15vw, 230px); }
+  .skyline .far { fill: #17806687; } .skyline .near { fill: #0c6250; }
+  .moon { position: absolute; right: 7%; top: 48px; width: clamp(44px, 5vw, 76px); aspect-ratio: 1; border-radius: 50%; background: #ffeaa9; box-shadow: 0 0 0 18px #ffeaa914, 0 0 0 44px #ffeaa90d; }
+  .skyline, .moon { translate: calc(var(--mx, 0) * var(--depth, 10px)) 0; transition: translate .5s ease-out; } .moon { --depth: 18px; }
+  .pitch { position: relative; z-index: 1; margin-left: var(--side); width: calc(100% - var(--side) - var(--w) * .83); padding: clamp(14px, 4vh, 52px) 0 30px; align-self: center; }
+  .hero h1 { font-size: clamp(2.5rem, min(4.7vw, 8.2vh), 5rem); font-stretch: 86%; letter-spacing: -0.015em; line-height: .98; }
+  .hero h1 span { display: block; text-wrap: balance; }
+  .pitch .intro { margin-top: 20px; font-size: 1.2rem; line-height: 1.42; max-width: 29em; }
+  .pitch .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+  .button { background: var(--ink); color: #fff; text-decoration: none; padding: 13px 22px 11px; font-weight: 600; }
+  .button:hover { background: #3a404d; }
+  .pitch .button { background: var(--sun); color: var(--ink); } .pitch .button:hover { background: #fff; }
+  .house { position: absolute; right: 0; bottom: 0; width: var(--w); height: auto; display: block; }
+  .house text { fill: #fff; font-size: 16px; font-weight: 650; }
+  .house a { text-decoration: none; }
+  .house .dark text { fill: var(--ink); }
+  .house .hot { fill: #fff; opacity: 0; transition: opacity .2s; }
+  .house a:hover { background: none; } .house a:focus-visible { outline: none; }
+  .room:hover .hot { opacity: .14; } .room:hover text { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .room:focus-visible .hot { opacity: .2; stroke: #fff; stroke-width: 6; }
+  .house .due { fill: var(--ink); font-size: 16px; text-anchor: middle; }
+  .wires path { fill: none; stroke: #5fe3ae; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .16 2; stroke-dashoffset: .2; pointer-events: none; }
+  .cab, .waiter, .wires { pointer-events: none; }
+  .tick, .fire, .tray { opacity: 0; transition: opacity .3s; }
+  .slip { transform: translateY(74px); }
+  .on .tick, .on .fire, .on .tray, .tick.on, .fire.on, .tray.on { opacity: 1; }
+  .fire.on { animation: flicker .28s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+  .pan.on { animation: toss .55s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: right bottom; }
+  @keyframes flicker { from { transform: scale(.9, .8); } to { transform: scale(1.05, 1.2); } }
+  @keyframes toss { from { transform: none; } to { transform: translateY(-6px) rotate(8deg); } }
+  .jars path { transform-box: fill-box; transform-origin: bottom; transition: transform 1s ease-in-out; }
+  .mobile.on { animation: buzz .5s ease-in-out 3; } @keyframes buzz { 50% { fill: #5fe3ae; } }
+  .pin { animation: bob 1.8s ease-in-out infinite alternate; } @keyframes bob { to { transform: translateY(-7px); } }
+  .order { grid-row: 2; position: relative; z-index: 1; margin-left: var(--side); width: calc(100% - var(--side) - var(--w) * .83); padding: clamp(12px, 1.8vw, 30px) 24px 0 0; }
+  .order .say { font-size: 1.2rem; line-height: 1.35; font-weight: 600; min-height: 2.7em; max-width: 25em; }
+  .order button { margin-top: 12px; border: 2px solid #fff; background: none; color: #fff; font: inherit; font-weight: 600; padding: 10px 20px 8px; cursor: pointer; }
+  .order button:hover { background: #fff; color: var(--ink); } .order button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .order button[aria-disabled="true"] { border-color: #6f9f93; color: #b9d3cc; background: none; cursor: default; }
+  .order .hint { margin-top: 12px; font-size: 1rem; color: #b9d3cc; }
+  html:not(.js) .order { visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .house *, .skyline, .moon { animation: none !important; transition: none !important; } }
+  @media (max-width: 900px) {
+    .hero { --w: 132vw; --side: 32px; display: block; min-height: 0; background: linear-gradient(var(--hero), #14785f 70%); }
+    .pitch { width: auto; margin: 0; padding: 28px 32px 0; }
+    .hero h1 { font-size: clamp(2.5rem, 8.6vw, 4.2rem); }
+    .house { position: relative; right: auto; margin-left: -20.5vw; margin-top: -3vw; background: linear-gradient(transparent 65.28%, var(--earth) 65.28%); }
+    .house text { font-size: 21px; } .house .due { font-size: 17px; }
+    .skyline { bottom: auto; top: 0; display: none; } .moon { top: 14px; right: 24px; width: 40px; display: none; }
+    .order { width: auto; margin: 0; padding: 6px 32px 36px; background: var(--earth); }
+  }
+  @media (max-width: 600px) { .pitch { padding: 24px 20px 0; } .order { padding: 6px 20px 32px; } }
+
+  /* Each project opens with a full-width field of its own colour */
+  .page { max-width: 1240px; }
+  .band { --on-hero: #fff; background: var(--tone); color: #fff; border-image: linear-gradient(var(--tone), var(--tone)) fill 0 / 0 / 0 100vw; clip-path: inset(0 -100vmax); padding: clamp(44px, 6vw, 84px) 0 clamp(40px, 5vw, 68px); }
+  .work { padding-top: clamp(56px, 7vw, 96px); }
+  .work > h2, .plain > h2, .about h2, .contact h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-stretch: 88%; letter-spacing: -.012em; }
+  .work > .lead { font-size: 1.2rem; }
+  .project, .project + .project { border: 0; padding: 0; margin-top: clamp(72px, 8vw, 112px); }
+  .project h3, .more h3 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-stretch: 84%; letter-spacing: -.02em; line-height: .96; }
+  .project .what { font-size: clamp(1.2rem, 1.9vw, 1.55rem); margin-top: 18px; }
+  .band .credit, .band .try p, .band .under { color: #fff; }
+  .band a:not(.button) { text-decoration-color: #fff; } .band a:hover { background: #fff; color: var(--ink); } .band a:focus-visible { outline-color: #fff; }
+  .band .site { border: 2px solid #ffffff59; } .band .record { border: 0; color: var(--ink); }
+  .band .try { margin-top: 40px; } .band .try h4 { font-size: 1.55rem; }
+  .band .chain, .js .band .chain { border: 0; background: #fff; color: var(--ink); margin-bottom: 16px; }
+  .band .chain .on { background: var(--sun); color: var(--ink); } .band .chain .on span { color: var(--ink); }
+  .band .kitchen { outline: 2px solid #ffffff40; }
+  .project > .shot { margin-top: 44px; }
+  .shot a img { border: 0; outline: 1px solid var(--line); box-shadow: 0 22px 44px -22px #1c1f2666; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .shot a:hover img { transform: translateY(-5px); }
+  .notes { margin-top: 44px; } .notes h4 { font-size: 1.4rem; font-stretch: 92%; } .notes p { max-width: 38em; }
+  .panel b { font-size: 2.3rem; } .restro b { font-size: 3.2rem; }
+  .panel .crop { transition: transform .4s cubic-bezier(.2, .7, .2, 1); } .panel:hover .crop { transform: translateY(-6px); }
+  .panel.restro:hover .crop { transform: none; }
+  .more { --tone: var(--ink); margin-top: clamp(72px, 8vw, 112px); border: 0; background: var(--ink); color: #fff; border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / 0 / 0 100vw; clip-path: inset(0 -100vmax); padding: clamp(44px, 6vw, 84px) 0; align-items: center; }
+  .more h3 { font-size: clamp(2.6rem, 5vw, 4rem); } .more h3 + p { margin-top: 20px; }
+  .more th, .more td { border-color: #4a505c; } .more thead th { color: #c3c7cf; } .more tbody td:last-child { color: var(--sun); font-weight: 650; font-size: 1.35rem; } .more caption { font-size: 1.35rem; }
+  .more a:hover { color: var(--ink); } .more a:focus-visible, .more input:focus-visible { outline: 3px solid var(--sun); } .price input { accent-color: var(--sun); }
+  .plain { margin-top: clamp(72px, 8vw, 112px); } .plain::before { display: none; } .plain h3 { font-size: 1.7rem; font-stretch: 92%; }
+
+  /* About: the photo runs to the left edge of the screen */
+  .about { margin-top: clamp(72px, 8vw, 112px); display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); }
+  .about .ride { max-width: none; margin: 0; position: relative; min-height: 100%; }
+  .about .ride img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; border: 0; }
+  .about .ride figcaption { position: absolute; left: 32px; top: 24px; margin: 0; color: var(--ink); font-weight: 600; }
+  .about .body { background: #e7e9ec; padding: clamp(44px, 6vw, 88px) max(32px, calc((100vw - 1240px) / 2 + 32px)) clamp(44px, 6vw, 88px) clamp(28px, 5vw, 72px); }
+  .about .body p { margin-top: 18px; font-size: 1.2rem; max-width: 34em; } .about .facts div { border-color: #bfc4cb; }
+
+  .contact { position: relative; overflow: hidden; background: linear-gradient(var(--hero), #14785f); color: #fff; }
+  .contact .page { position: relative; padding-top: clamp(56px, 8vw, 110px); padding-bottom: clamp(150px, 17vw, 250px); }
+  .contact p { font-size: 1.2rem; margin-top: 16px; } .contact .skyline { bottom: 0; }
+  .contact .mail { display: inline-block; font-size: clamp(1.7rem, 7.4vw, 6rem); font-stretch: 84%; letter-spacing: -.02em; line-height: 1.05; text-decoration-color: var(--sun); text-decoration-thickness: .05em; text-underline-offset: .12em; overflow-wrap: normal; }
+  .contact a { text-decoration-color: #fff; } .contact a:hover { background: #fff; color: var(--ink); } .contact a:focus-visible { outline-color: #fff; }
+  .contact .ways { font-size: 1.2rem; }
+  footer.page { max-width: none; margin: 0; padding: 18px 32px; background: var(--earth); color: #b9d3cc; text-align: center; }
+  @media (max-width: 900px) {
+    .about { grid-template-columns: minmax(0, 1fr); } .about { background: #e7e9ec; } .about .ride img { position: static; height: auto; aspect-ratio: 1; } .about .ride figcaption { position: static; padding: 12px 32px 0; } .about .body { padding-left: 32px; padding-right: 32px; }
+    .contact .skyline { display: block; top: auto; bottom: 0; }
+  }
+  @media (max-width: 600px) {
+    .about .body { padding-left: 20px; padding-right: 20px; } .about .ride figcaption { padding: 12px 20px 0; }
+    .panel b, .restro b { font-size: 1.9rem; } .band .try { margin-top: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shot a img, .panel .crop { transition: none; } .shot a:hover img, .panel:hover .crop { transform: none; } }
+  /* Slimmer project tiles. On phones they become a short list of links. */
+  .field .crop { --y: 693; }   .restro .crop { --shape: 820 / 320; } .hotel .crop, .field .crop { --shape: 670 / 220; } .campus .crop { --shape: 780 / 250; }
+  .panels { gap: 20px; } .panel { padding-top: 24px; gap: 20px; }
+  @media (max-width: 600px) {
+    .panels { gap: 8px; margin-top: 20px; }
+    .panel, .panel.restro, .panel.fifo { display: block; padding: 14px 18px 12px; }
+    .panel .crop, .panel .swap, .panel b + span { display: none; }
+    .panel > span:first-child, .restro > span:first-child { padding: 0; }
+    .panel b, .restro b { font-size: 1.4rem; } .panel b::after { content: "↓"; float: right; font-weight: 400; }
+    .project, .project + .project, .more, .about, .plain { margin-top: 48px; }
+    .proof { margin-top: 32px; } .band .try, .solved, .side .solved { margin-top: 24px; } .extra { margin-top: 22px; }
+    .stage { margin-top: 18px; } .record .note { min-height: 4.2em; }
+    .about .facts div { grid-template-columns: 6.6em minmax(0, 1fr); gap: 12px; font-size: 1.05rem; }
+  }
+
+  /* One screenshot and one solved problem per project. The rest opens on request. */
+  .proof { margin-top: 44px; }
+  .proof .shot { margin: 0; }
+  .solved { margin-top: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 56px; }
+  .solved h4 { grid-column: 1 / -1; margin: 0 0 8px; font-size: 1.6rem; font-stretch: 90%; font-weight: 650; }
+  .solved .meta { margin: 0; align-content: start; }
+  .proof.side { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+  .side .solved { margin: 0; display: block; }
+  .side .solved .meta { margin-top: 24px; }
+  .built { margin-top: 26px; } .built h4 { margin: 0 0 6px; font-size: 1.4rem; font-stretch: 92%; font-weight: 650; } .built p { max-width: 44em; }
+  .project, .project + .project, .more, .about, .plain { margin-top: clamp(60px, 6vw, 84px); }
+  .band { padding: clamp(40px, 4.6vw, 64px) 0 clamp(36px, 4vw, 52px); }
+  .phone-only { display: none !important; }
+  .hello { display: flex; align-items: flex-end; gap: 24px; }
+  .hello img { flex: none; width: 124px; height: auto; border: 5px solid #fff; box-shadow: 0 8px 20px -10px #1c1f2680; }
+  .about .hello p { margin-top: 6px; }
+  @media (max-width: 900px) { .proof.side { display: block; } .side .solved { margin-top: 28px; } }
+  @media (max-width: 600px) {
+    .solved { display: block; } .solved .meta { margin-top: 18px; }
+    .hello { gap: 18px; } .hello img { width: 104px; }
+    /* Phones see a readable part of each screenshot. --x, --y and --w are in image pixels. */
+    .shot .zoom { overflow: hidden; aspect-ratio: var(--shape); outline: 1px solid var(--line); box-shadow: 0 16px 32px -20px #1c1f2666; }
+    .shot .zoom img { width: calc(100% * var(--iw) / var(--w)); max-width: none; margin: calc(-100% * var(--y) / var(--w)) 0 0 calc(-100% * var(--x) / var(--w)); outline: 0; box-shadow: none; transform: none; }
+    .shot .phone-only { display: block !important; margin-top: 10px; }
+    .shot .zoom ~ figcaption::after { content: " Tap to see the full screenshot."; }
+  }
   @media print { .top, .hero, .hero *, .panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
 </style>
 <meta name="theme-color" content="#0b5d4b">
@@ -501,10 +612,15 @@
 </header>
 
 <main>
-  <section class="page hero">
-    <h1><span>Show me how the work gets done.</span> <span>I'll build the software for it.</span></h1>
+  <section class="hero" id="scene">
+    <svg class="skyline" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="far" d="M0 220V120h70V80h60v60h50V60h46v80h70v-30h80v40h60V90h56v60h90v-44h50v60h330V96h60v44h50V50h40v90h70V84h70v70h60v-50h80v30h60V74h56v70h112v76z"/>
+      <path class="near" d="M0 220v-46h110v-26h70v40h90v-54h50v54h120v14h70v-34h30v-20h50v-18h24v-10h20v18h36c2-34 26-52 52-56v-20h6v20c26 4 50 22 52 56h36v-18h20v10h24v18h50v20h30v34h90v-30h80v-32h60v50h110v-36h70v28h90v-50h40v66h130v32z"/>
+    </svg>
+    <div class="moon" aria-hidden="true"></div>
     <div class="pitch">
-      <p class="intro">I'm Nahusha, a full-stack and ERPNext developer in Bangalore. My projects so far cover restaurants, hotels, field teams and colleges, built mostly in Python and JavaScript. I'm open to software developer roles.</p>
+      <h1><span>Show me how the work gets done.</span> <span>I'll build the software for it.</span></h1>
+      <p class="intro">I'm Nahusha, a full-stack and ERPNext developer in Bangalore. I've built systems for restaurants, hotels, field teams and colleges. I'm open to software developer roles.</p>
       <div class="links">
         <a class="button" href="#work">See my projects</a>
         <a href="assets/Nahusha_resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
@@ -512,48 +628,107 @@
       </div>
     </div>
 
-    <div class="stage" id="demo">
-      <form class="phone">
-        <h2>Room service</h2>
-        <fieldset class="dishes">
-          <legend class="sr">Choose a dish</legend>
-          <label><input type="radio" name="dish" value="tikka" checked><span>Paneer Tikka <i>₹320</i></span></label>
-          <label><input type="radio" name="dish" value="dal"><span>Dal Makhani <i>₹280</i></span></label>
-        </fieldset>
-        <button class="button" type="submit">Order to Room 101</button>
-        <ol class="stages" aria-label="Order progress">
-          <li>Confirmed</li><li>Preparing</li><li>Ready</li><li>Delivered</li>
-        </ol>
-      </form>
+    <svg class="house" viewBox="0 0 900 720" role="group" aria-label="A building cut open at night. Each room is one of my projects.">
+      <defs>
+        <symbol id="man" viewBox="-20 -90 40 90" overflow="visible"><path d="M-9-36H-1V0H-9zM1-36H9V0H1z" fill="var(--legs,#1c1f26)"/><path d="M-13-32V-56q0-10 10-10h6q10 0 10 10V-32z" fill="var(--shirt)"/><circle cy="-77" r="9.5" fill="var(--skin,#b9784f)"/><path d="M-10-77a10 10.500 0 0 1 20 0q-5-6-10-5t-10 5z" fill="var(--hair,#17130f)"/></symbol>
+        <symbol id="sit" viewBox="-20 -56 40 56" overflow="visible"><path d="M-12 0V-22q0-10 10-10h4q10 0 10 10V0z" fill="var(--shirt)"/><circle cy="-42" r="9" fill="var(--skin,#b9784f)"/><path d="M-9.500-42a9.500 10 0 0 1 19 0q-5-6-9.500-5t-9.500 5z" fill="var(--hair,#17130f)"/></symbol>
+        <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c4" stop-opacity=".55"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></linearGradient>
+        <clipPath id="print"><path d="M262 330h80v82h-80z"/></clipPath>
+        <pattern id="tiles" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M0 0H22M0 0V16" stroke="#c3d2cc" stroke-width="1.500" fill="none"/></pattern>
+      </defs>
 
-      <div class="kitchen">
-        <h2>Kitchen display</h2>
-        <div class="slot">
-          <p class="empty">Waiting for an order</p>
-          <div class="ticket" hidden><b class="id"></b>Room 101<b class="dish"></b><div class="uses"></div></div>
-        </div>
-        <ul class="stock" aria-label="Kitchen stock">
-          <li data-stock="paneer"><div class="row"><span>Paneer</span><span>500 g</span></div><div class="bar"><i></i></div></li>
-          <li data-stock="spices"><div class="row"><span>Spices</span><span>200 g</span></div><div class="bar"><i></i></div></li>
-          <li data-stock="oil"><div class="row"><span>Oil</span><span>150 ml</span></div><div class="bar"><i></i></div></li>
-          <li data-stock="cream"><div class="row"><span>Cream</span><span>300 g</span></div><div class="bar"><i></i></div></li>
-        </ul>
-        <div class="say"><p>Preparing a dish uses up its ingredients.</p><button type="button" class="restock" hidden>Restock the kitchen</button></div>
-      </div>
+      <!-- Street: a parked bike on the left, the field team on the right -->
+      <g class="bike" transform="translate(92 470)">
+        <g fill="#141619" stroke="#f0591c" stroke-width="4"><circle cx="-34" cy="-18" r="15"/><circle cx="34" cy="-18" r="15"/></g>
+        <path d="M-34-18-18-46M34-18 8-22" stroke="#aeb6ba" stroke-width="4" fill="none"/>
+        <path d="M-24-44q14-10 28-2l12 4 22-6-6 10-22 6-8 18h-20l-10-18z" fill="#1c1f26"/><path d="M-22-42q12-8 24-1l-8 12-14 1z" fill="#f0591c"/>
+        <path d="M-18-46l-4-12 9-2" stroke="#1c1f26" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M36-46l8-2v5z" fill="#ff3b30"/>
+      </g>
+      <a href="#workforce" class="room" aria-label="Field team: Workforce Management">
+        <path d="M690 470H900V516H690z" fill="#04251f"/>
+        <path d="M784 470V236M756 256h56M762 276h44" stroke="#04251f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M758 254Q722 300 690 300M810 254q50 30 90 22" stroke="#04251f" stroke-width="2.500" fill="none"/>
+        <path d="M900 506H772Q752 506 745 484" stroke="#ffdc7a" stroke-width="6" fill="none"/><path d="M690 506h36q12 0 14-20" stroke="#ffdc7a" stroke-width="6" fill="none"/>
+        <circle cx="848" cy="440" r="30" fill="#8b7bff"/><circle cx="848" cy="440" r="21" fill="#ffdc7a"/><circle cx="848" cy="440" r="8" fill="#473bb8"/>
+        <use href="#man" x="-20" y="-90" width="40" height="90" transform="translate(738 512)" style="--shirt:#f08a24;--legs:#2c2f6b"/>
+        <path d="M726 434a12 12 0 0 1 24 0h4v4h-32v-4z" fill="#ffdc7a"/><path d="M729 460 742 484M748 460 744 484" stroke="#f08a24" stroke-width="6" stroke-linecap="round"/>
+        <g class="pin"><path d="M738 416c-9-11-14-17-14-24a14 14 0 0 1 28 0c0 7-5 13-14 24z" fill="#5fe3ae"/><circle cx="738" cy="392" r="5" fill="#04251f"/></g>
+        <path class="hot" d="M690 230H900V516H690z"/><text x="708" y="366">Field team</text>
+      </a>
 
-      <div class="bill">
-        <h2>Room 101's hotel bill</h2>
-        <div class="lines">
-          <div class="row" data-bill="food"><span>Food</span><span>₹0.00</span></div>
-          <div class="row" data-bill="gst"><span>GST at 5%</span><span>₹0.00</span></div>
-          <div class="row sum" data-bill="total"><span>Added to the room</span><span>₹0.00</span></div>
-        </div>
-        <p class="say">Food is added when the order is delivered.</p>
-        <button type="button" class="button again" hidden>Send the delivery again</button>
-      </div>
-      <p class="sr" role="status"></p>
+      <!-- Roof -->
+      <path d="M606 150v-34h52v34z" fill="#15191d"/><path d="M602 116q30-20 60 0z" fill="#15191d"/><path d="M606 128h52M606 139h52" stroke="#343b42" stroke-width="2"/>
+
+      <!-- Structure -->
+      <path d="M170 150H690V642H170z" fill="#f8efdc"/><path d="M162 146H698V158H162z" fill="#fffaf0"/>
+      <path d="M401 164H459V630H401z" fill="#0b2b25"/><path d="M430 164V630" stroke="#3d6a5f" stroke-width="2"/>
+
+      <a href="#izensphere" class="room" aria-label="Room 101: Izensphere Stay and Dine">
+        <path d="M182 164H400V310H182z" fill="#2a4f96"/><path d="M182 302H400V310H182z" fill="#14284f"/>
+        <rect x="216" y="202" width="54" height="44" fill="#0b2246" stroke="#f8efdc" stroke-width="4"/><circle cx="254" cy="216" r="5" fill="#ffeaa9"/><path d="M243 202V246" stroke="#f8efdc" stroke-width="3"/>
+        <path d="M348 164V186" stroke="#14284f" stroke-width="2"/><path d="M334 196q14-22 28 0z" fill="#ffdc7a"/><path d="M334 196h28l34 106h-96z" fill="url(#glow)"/>
+        <path d="M190 246h8v56h-8zM198 286h108v16H198z" fill="#8a5a34"/><path d="M198 270h108v18H198z" fill="#fff"/><path d="M242 266h64v26h-64z" fill="#ffdc7a"/><rect x="202" y="260" width="32" height="13" rx="5" fill="#dfe8ff"/>
+        <use href="#man" x="-20" y="-90" width="40" height="90" transform="translate(326 304)" style="--shirt:#ff8a70;--legs:#dfe8ff"/><path d="M334 266l10-8" stroke="#ff8a70" stroke-width="6" stroke-linecap="round"/><rect class="mobile" x="341" y="244" width="9" height="16" rx="2" fill="#fff"/>
+        <path class="hot" d="M182 164H400V310H182z"/><text x="192" y="186">Room 101</text>
+      </a>
+      <a href="#education" class="room" aria-label="Classroom: Education Portal">
+        <path d="M460 164H678V310H460z" fill="#96638a"/><path d="M460 302H678V310H460z" fill="#4d3042"/>
+        <rect x="530" y="196" width="126" height="60" fill="#2d1b27" stroke="#f8efdc" stroke-width="4"/>
+        <path d="M538 204h24v11h-24zM596 220h24v11h-24z" fill="#cddcff"/><path d="M567 220h24v11h-24zM625 204h24v11h-24z" fill="#ffdc7a"/><path d="M538 236h24v11h-24zM625 236h24v11h-24z" fill="#5fe3ae"/><path d="M596 204h24v11h-24z" fill="#ffc2b6"/>
+        <use href="#man" x="-20" y="-90" width="40" height="90" transform="translate(498 304)" style="--shirt:#ffdc7a;--legs:#38212f"/><path d="M508 250l22-18" stroke="#ffdc7a" stroke-width="6" stroke-linecap="round"/>
+        <g style="--shirt:#cddcff"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(562 286)"/></g><g style="--shirt:#5fe3ae;--skin:#d79a6c"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(606 286)"/></g><g style="--shirt:#ff8a70;--skin:#8d5736"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(650 286)"/></g>
+        <path d="M543 278h38v5h-38zM587 278h38v5h-38zM631 278h38v5h-38zM547 283h3v19h-3zM574 283h3v19h-3zM591 283h3v19h-3zM618 283h3v19h-3zM635 283h3v19h-3zM662 283h3v19h-3z" fill="#f8efdc"/>
+        <path class="hot" d="M460 164H678V310H460z"/><text x="470" y="186">Classroom</text>
+      </a>
+      <a href="#izensphere" class="room dark" aria-label="Front desk: the hotel bill in Izensphere Stay and Dine">
+        <path d="M182 322H400V470H182z" fill="#f2cf83"/><path d="M182 462H400V470H182z" fill="#a8752c"/>
+        <path d="M192 356h58v34h-58z" fill="#a8752c"/><path d="M198 362h8v8h-8zM212 362h8v8h-8zM226 362h8v8h-8zM198 376h8v8h-8zM226 376h8v8h-8z" fill="#ffeaa9"/>
+        <use href="#man" x="-20" y="-90" width="40" height="90" transform="translate(228 460)" style="--shirt:#0b5d4b"/>
+        <path d="M192 418h134v9H192z" fill="#5b3413"/><path d="M198 427h122v35H198z" fill="#8a5325"/><path d="M198 440h122" stroke="#74431b" stroke-width="3"/>
+        <g clip-path="url(#print)"><g class="slip"><path d="M266 340h72v72h-72z" fill="#fff"/><path d="M274 366h34M274 376h26M274 386h34" stroke="#a9aeb8" stroke-width="3"/><text x="302" y="358" class="due">₹0.00</text></g></g>
+        <path d="M260 406h84v12h-84z" fill="#1c1f26" transform="translate(-18)"/>
+        <path d="M356 440h28l-4 24h-20z" fill="#b83c0b"/><path d="M370 442q-22-18-18-42 16 14 18 34 0-28 14-44 10 26-10 52z" fill="#0b6b4c"/>
+        <path class="hot" d="M182 322H400V470H182z"/><text x="192" y="345">Front desk</text>
+      </a>
+      <a href="#restrosphere" class="room" aria-label="Restaurant: RestroSphere">
+        <path d="M460 322H678V470H460z" fill="#c94a14"/><path d="M460 462H678V470H460z" fill="#6b2405"/>
+        <path d="M520 322V362M620 322V362" stroke="#6b2405" stroke-width="2"/><path d="M504 376q16-26 32 0zM604 376q16-26 32 0z" fill="#ffdc7a"/><path d="M504 376h32l28 86h-88zM604 376h32l28 86h-88z" fill="url(#glow)"/>
+        <g style="--shirt:#fff"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(488 446)"/></g><g style="--shirt:#14284f;--skin:#d79a6c"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(552 446)"/></g><g style="--shirt:#ffdc7a;--skin:#8d5736"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(588 446)"/></g><g style="--shirt:#5fe3ae"><use href="#sit" x="-20" y="-56" width="40" height="56" transform="translate(652 446)"/></g>
+        <path d="M477 444h22v18h-22zM541 444h22v18h-22zM577 444h22v18h-22zM641 444h22v18h-22z" fill="#6b2405"/>
+        <path d="M496 430h48v5h-48zM596 430h48v5h-48zM517 435h6v27h-6zM617 435h6v27h-6z" fill="#fff"/><path d="M514 416h12v14h-12zM614 416h12v14h-12z" fill="#1c1f26"/><path d="M517 419h3v3h-3zM522 424h2v3h-2zM617 419h3v3h-3zM622 424h2v3h-2z" fill="#fff"/>
+        <path class="hot" d="M460 322H678V470H460z"/><text x="470" y="345">Restaurant</text>
+      </a>
+      <a href="#restrosphere" class="room dark" aria-label="Kitchen: the kitchen display in RestroSphere">
+        <path d="M182 482H400V630H182z" fill="#e6efeb"/><path d="M182 482H400V630H182z" fill="url(#tiles)"/><path d="M182 622H400V630H182z" fill="#7d8a87"/>
+        <use href="#man" x="-20" y="-90" width="40" height="90" transform="translate(226 619)" style="--shirt:#fff;--legs:#fff"/><path d="M216 542q-6-14 5-14 5-7 11 0 11 0 5 14z" fill="#fff" stroke="#b9c7c2" stroke-width="1.500"/><path d="M236 572l20 6" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M219 572q7 5 14 0" stroke="#b83c0b" stroke-width="4" fill="none"/>
+        <g class="fire"><path d="M262 588q-8-12 2-22 0 8 6 6 4-10 2-16 14 12 8 32z" fill="#ff8a24"/><path d="M267 588q-3-7 3-13 7 6 4 13z" fill="#ffdc7a"/></g>
+        <g class="pan"><path d="M254 572h34l-4 10h-26zM286 573l24-6" fill="#1c1f26" stroke="#1c1f26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+        <path d="M192 588h140v7H192z" fill="#3f4854"/><path d="M196 595h132v27H196z" fill="#6b7683"/><path d="M204 600h36v18h-36zM248 600h36v18h-36z" fill="#535d69"/>
+        <path d="M296 482v12M356 482v12" stroke="#3f4854" stroke-width="3"/><rect x="284" y="494" width="84" height="50" rx="4" fill="#1c1f26"/>
+        <path d="M291 501h20v36h-20z" fill="#434956"/><path d="M341 501h20v36h-20z" fill="#434956"/><g class="tick"><path d="M313 499h26v40h-26z" fill="#ffdc7a"/><path d="M317 507h18M317 515h12M317 523h15" stroke="#1c1f26" stroke-width="3"/></g>
+        <path class="hot" d="M182 482H400V630H182z"/><text x="192" y="505">Kitchen</text>
+      </a>
+      <a href="#fifo" class="room" aria-label="Stock room: FIFO Repost Engine">
+        <path d="M460 482H678V630H460z" fill="#474f5f"/><path d="M460 622H678V630H460z" fill="#252a33"/>
+        <path d="M474 520h6v102h-6zM658 520h6v102h-6zM474 566h190v6H474zM474 612h190v6H474z" fill="#b98a4e"/>
+        <g fill="#2b303b"><path d="M488 528h30v38h-30zM526 528h30v38h-30zM564 528h30v38h-30zM602 528h30v38h-30z"/></g>
+        <g class="jars"><path d="M490 530h26v36h-26z" fill="#fff"/><path d="M528 530h26v36h-26z" fill="#ff8a24"/><path d="M566 530h26v36h-26z" fill="#ffdc7a"/><path d="M604 542h26v24h-26z" fill="#5fe3ae"/></g>
+        <g fill="none" stroke="#dfe5ee" stroke-width="2.500"><path d="M488 528h30v38h-30zM526 528h30v38h-30zM564 528h30v38h-30zM602 528h30v38h-30z"/></g>
+        <path d="M486 612q-4-34 14-32 20-2 16 32zM520 612q-4-34 14-32 20-2 16 32z" fill="#d8b98a"/><path d="M562 584h42v28h-42zM610 590h40v22h-40z" fill="#a8752c"/><path d="M562 594h42M610 598h40" stroke="#7d531a" stroke-width="3"/>
+        <path class="hot" d="M460 482H678V630H460z"/><text x="470" y="505">Stock room</text>
+      </a>
+
+      <!-- The order's route -->
+      <g class="wires"><path pathLength="1" d="M346 250H396V519H366"/><path pathLength="1" d="M366 528H396V556H484"/><path pathLength="1" d="M346 250H396V411H326"/></g>
+      <g class="cab"><path d="M408 520h44v110h-44z" fill="#ffe9ad"/><path d="M408 520h44v110h-44z" fill="none" stroke="#f8efdc" stroke-width="4"/></g>
+      <g class="waiter"><use href="#man" x="-20" y="-90" width="40" height="90" transform="translate(376 624)" style="--shirt:#b83c0b;--skin:#9c6240"/><path d="M371 580l-14 0" stroke="#b83c0b" stroke-width="6" stroke-linecap="round"/><g class="tray"><path d="M340 574h26v4h-26z" fill="#1c1f26"/><path d="M343 573a10 10 0 0 1 20 0z" fill="#aeb9bd" stroke="#1c1f26" stroke-width="1.500"/><circle cx="353" cy="562" r="2" fill="#1c1f26"/></g></g>
+    </svg>
+
+    <div class="order">
+      <p class="say">Order dinner to Room 101 and watch it move through the building.</p>
+      <button type="button">Order paneer tikka</button>
+      <p class="hint">Every room is a project. Pick one to go in.</p>
     </div>
-    <p class="under">A simplified demo with sample data. It follows the same rules as the real system. <a href="#izensphere">See the real one</a></p>
   </section>
 
   <section class="page work" id="work">
@@ -568,6 +743,7 @@
     </ul>
 
     <article class="project" id="restrosphere" style="--tone: #b83c0b">
+      <div class="band">
       <h3>RestroSphere</h3>
       <p class="what">Runs a restaurant from the table booking to the final bill. Guests order from a QR code at the table, and the kitchen sees the order within seconds.</p>
 
@@ -595,46 +771,102 @@
         </div>
       </div>
       <p class="under">A simplified demo with sample data. It follows the booking rules of the real app.</p>
+      </div>
 
-      <figure class="shot">
-        <a href="assets/projects/restro-kds.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-kds.webp" width="1996" height="1380" alt="Kitchen display with orders in three columns: new, preparing and ready to serve. Each dish lists its ingredients and quantities."></a>
+      <div class="proof side">
+        <figure class="shot">
+        <a class="zoom" style="--iw: 1996; --x: 74; --y: 412; --w: 618; --shape: 618 / 644" href="assets/projects/restro-kds.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-kds.webp" width="1996" height="1380" alt="Kitchen display with orders in three columns: new, preparing and ready to serve. Each dish lists its ingredients and quantities."></a>
         <figcaption>The kitchen display. Each dish shows the exact ingredients it will use.</figcaption>
       </figure>
-
-      <div class="notes">
-        <div>
-          <h4>What I built</h4>
-          <p>Table bookings, a live floor plan, QR ordering, the kitchen display, billing, reports and stock control. Preparing a dish reduces the stock of everything in its recipe.</p>
-        </div>
-        <div>
+        <div class="solved">
           <h4>A problem I solved</h4>
           <p>Two people can try to book the last table at the same moment. The system assigns tables one request at a time, and a double tap returns the first booking instead of making a second.</p>
+          <p class="meta"><span class="stack">Frappe, ERPNext, Python, JavaScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere" target="_blank" rel="noopener">RestroSphere code on GitHub</a></p>
         </div>
       </div>
 
       <details class="extra">
-        <summary>More screenshots (1)</summary>
-      <figure class="shot">
-        <a href="assets/projects/restro-tables.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-tables.webp" width="1584" height="678" loading="lazy" alt="Restaurant floor plan with occupied and available tables. A panel shows the guests seated at table T-03 and buttons to start an order or move them."></a>
+        <summary>More about RestroSphere</summary>
+        <div class="built"><h4>What I built</h4>
+          <p>Table bookings, a live floor plan, QR ordering, the kitchen display, billing, reports and stock control. Preparing a dish reduces the stock of everything in its recipe.</p></div>
+        <figure class="shot">
+        <a class="zoom" style="--iw: 1584; --x: 455; --y: 288; --w: 490; --shape: 490 / 300" href="assets/projects/restro-tables.webp" target="_blank" rel="noopener"><img src="assets/projects/restro-tables.webp" width="1584" height="678" loading="lazy" alt="Restaurant floor plan with occupied and available tables. A panel shows the guests seated at table T-03 and buttons to start an order or move them."></a>
         <figcaption>The floor plan during service. Dark tables are occupied, and T-06 is booked for 8 PM.</figcaption>
       </figure>
       </details>
-
-      <p class="meta"><span class="stack">Frappe, ERPNext, Python, JavaScript, MariaDB</span><a href="https://github.com/nahusha25/RestroSphere" target="_blank" rel="noopener">RestroSphere code on GitHub</a></p>
     </article>
 
     <article class="project" id="izensphere" style="--tone: #14284f">
+      <div class="band">
       <h3>Izensphere Stay &amp; Dine</h3>
       <p class="what">Joins a hotel system to RestroSphere, so a guest can order food to the room and pay for it at checkout.</p>
       <p class="credit">The hotel side is based on <a href="https://github.com/Kamra-PMS/kamra-pms" target="_blank" rel="noopener">Kamra PMS</a>, an open-source project. My work is the connection to the restaurant.</p>
-      <p class="meta"><a href="#demo">Send an order to Room 101 in the live demo</a></p>
+      <div class="try">
+        <h4>Try to charge a guest twice</h4>
+        <p>Send an order to Room 101, then send the delivery a second time.</p>
+      </div>
+      <div class="stage" id="demo">
+        <form class="phone">
+          <h2>Room service</h2>
+          <fieldset class="dishes">
+            <legend class="sr">Choose a dish</legend>
+            <label><input type="radio" name="dish" value="tikka" checked><span>Paneer Tikka <i>₹320</i></span></label>
+            <label><input type="radio" name="dish" value="dal"><span>Dal Makhani <i>₹280</i></span></label>
+          </fieldset>
+          <button class="button" type="submit">Order to Room 101</button>
+          <ol class="stages" aria-label="Order progress">
+            <li>Confirmed</li><li>Preparing</li><li>Ready</li><li>Delivered</li>
+          </ol>
+        </form>
 
-      <figure class="shot">
-        <a href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt="Hotel bill listing a room-service paneer tikka for 336 rupees above two nights in Room 101, with GST and a grand total of 6,216 rupees."></a>
+        <div class="kitchen">
+          <h2>Kitchen display</h2>
+          <div class="slot">
+            <p class="empty">Waiting for an order</p>
+            <div class="ticket" hidden><b class="id"></b>Room 101<b class="dish"></b><div class="uses"></div></div>
+          </div>
+          <ul class="stock" aria-label="Kitchen stock">
+            <li data-stock="paneer"><div class="row"><span>Paneer</span><span>500 g</span></div><div class="bar"><i></i></div></li>
+            <li data-stock="spices"><div class="row"><span>Spices</span><span>200 g</span></div><div class="bar"><i></i></div></li>
+            <li data-stock="oil"><div class="row"><span>Oil</span><span>150 ml</span></div><div class="bar"><i></i></div></li>
+            <li data-stock="cream"><div class="row"><span>Cream</span><span>300 g</span></div><div class="bar"><i></i></div></li>
+          </ul>
+          <div class="say"><p>Preparing a dish uses up its ingredients.</p><button type="button" class="restock" hidden>Restock the kitchen</button></div>
+        </div>
+
+        <div class="bill">
+          <h2>Room 101's hotel bill</h2>
+          <div class="lines">
+            <div class="row" data-bill="food"><span>Food</span><span>₹0.00</span></div>
+            <div class="row" data-bill="gst"><span>GST at 5%</span><span>₹0.00</span></div>
+            <div class="row sum" data-bill="total"><span>Added to the room</span><span>₹0.00</span></div>
+          </div>
+          <p class="say">Food is added when the order is delivered.</p>
+          <button type="button" class="button again" hidden>Send the delivery again</button>
+        </div>
+        <p class="sr" role="status"></p>
+      </div>
+      <p class="under">A simplified demo with sample data. It follows the same rules as the real system.</p>
+      </div>
+
+      <div class="proof">
+        <figure class="shot">
+        <a class="zoom" style="--iw: 1559; --x: 150; --y: 0; --w: 540; --shape: 540 / 175" href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt="Hotel bill listing a room-service paneer tikka for 336 rupees above two nights in Room 101, with GST and a grand total of 6,216 rupees."></a>
+          <a class="zoom phone-only" style="--iw: 1559; --x: 1019; --y: 340; --w: 540; --shape: 540 / 154" href="assets/projects/hotel-folio.webp" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/projects/hotel-folio.webp" width="1559" height="494" loading="lazy" alt=""></a>
         <figcaption>A guest's hotel bill. The first line came from the restaurant kitchen.</figcaption>
       </figure>
+        <div class="solved">
+          <h4>A problem I solved</h4>
+          <p>If a request is sent twice, the guest must not pay twice. Every charge carries its order number, and the system looks for that number on the bill before adding anything.</p>
+          <p class="meta"><span class="stack">Frappe, ERPNext, Python, React, TypeScript</span><a href="https://github.com/nahusha25/RestroSphere/tree/hotel-version-16" target="_blank" rel="noopener">Izensphere code on GitHub</a></p>
+        </div>
+      </div>
 
-      <figure class="flow">
+      <details class="extra">
+        <summary>More about Izensphere</summary>
+        <div class="built"><h4>What I built</h4>
+          <p>Room-service orders that reach the kitchen display, use up kitchen stock and land on the guest's bill. Each order is tied to the current stay, not just the room number. There is also one booking page for rooms, tables and in-room dining.</p></div>
+        <figure class="flow">
         <svg viewBox="0 0 1076 356" role="img" aria-labelledby="flow-t">
           <title id="flow-t">How a room-service order moves between RestroSphere and the hotel app. The same steps are listed in text on small screens.</title>
           <defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z"/></marker></defs>
@@ -659,21 +891,11 @@
         </ol>
         <figcaption>One room-service order, passed between the two apps.</figcaption>
       </figure>
-
-      <div class="notes">
-        <div>
-          <h4>What I built</h4>
-          <p>Room-service orders that reach the kitchen display, use up kitchen stock and land on the guest's bill. Each order is tied to the current stay, not just the room number. There is also one booking page for rooms, tables and in-room dining.</p>
-        </div>
-        <div>
-          <h4>A problem I solved</h4>
-          <p>If a request is sent twice, the guest must not pay twice. Every charge carries its order number, and the system looks for that number on the bill before adding anything.</p>
-        </div>
-      </div>
-      <p class="meta"><span class="stack">Frappe, ERPNext, Python, React, TypeScript</span><a href="https://github.com/nahusha25/RestroSphere/tree/hotel-version-16" target="_blank" rel="noopener">Izensphere code on GitHub</a></p>
+      </details>
     </article>
 
     <article class="project" id="workforce" style="--tone: #473bb8">
+      <div class="band">
       <h3>Workforce Management</h3>
       <p class="what">Follows a field team's day from checking in at the site to getting paid, and turns the approved work into a client invoice.</p>
 
@@ -712,17 +934,27 @@
         </div>
       </div>
       <p class="under">A simplified demo with sample data. The 200 m limit, the rate and the GST match the real app's demo data.</p>
+      </div>
 
-      <figure class="shot">
-        <a href="assets/projects/work-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/work-dashboard.webp" width="2010" height="486" loading="lazy" alt="Dashboard figures: 83.3 percent attendance, 3,25,706 rupees of billable work, spending and margin, with alerts for pending checks, a damaged tool and unbilled work."></a>
+      <div class="proof">
+        <figure class="shot">
+        <a class="zoom" style="--iw: 2010; --x: 8; --y: 8; --w: 500; --shape: 500 / 470" href="assets/projects/work-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/work-dashboard.webp" width="2010" height="486" loading="lazy" alt="Dashboard figures: 83.3 percent attendance, 3,25,706 rupees of billable work, spending and margin, with alerts for pending checks, a damaged tool and unbilled work."></a>
         <figcaption>What a manager sees first: the key numbers, then anything that needs attention.</figcaption>
       </figure>
+        <div class="solved">
+          <h4>A problem I solved</h4>
+          <p>The same work must never be billed twice. Each approved line is marked with its invoice, so it can't appear on another. Cancelling the invoice makes the line billable again.</p>
+          <p class="meta"><span class="stack">Frappe, Python, React, Tailwind CSS, MariaDB, Redis, Leaflet</span><a href="https://github.com/nahusha25/Workforce-Management" target="_blank" rel="noopener">Workforce code on GitHub</a></p>
+        </div>
+      </div>
 
       <details class="extra">
-        <summary>More screenshots (2)</summary>
-      <div class="pair">
+        <summary>More about Workforce Management</summary>
+        <div class="built"><h4>What I built</h4>
+          <p>Separate views for workers, supervisors, directors and admins. They cover attendance, work logs, site stock, tools on loan, payroll with overtime, payslips, invoices and a dashboard of the last 14 days.</p></div>
+        <div class="pair">
         <figure class="shot">
-          <a href="assets/projects/work-invoice.webp" target="_blank" rel="noopener"><img src="assets/projects/work-invoice.webp" width="1066" height="950" loading="lazy" alt="Tax invoice with four lines of fibre-laying work, 18 percent GST and a total of 2,27,127.58 rupees."></a>
+          <a class="zoom" style="--iw: 1066; --x: 185; --y: 330; --w: 590; --shape: 590 / 366" href="assets/projects/work-invoice.webp" target="_blank" rel="noopener"><img src="assets/projects/work-invoice.webp" width="1066" height="950" loading="lazy" alt="Tax invoice with four lines of fibre-laying work, 18 percent GST and a total of 2,27,127.58 rupees."></a>
           <figcaption>A client invoice, built from approved work with 18% GST.</figcaption>
         </figure>
         <figure class="shot">
@@ -731,21 +963,10 @@
         </figure>
       </div>
       </details>
-
-      <div class="notes">
-        <div>
-          <h4>What I built</h4>
-          <p>Separate views for workers, supervisors, directors and admins. They cover attendance, work logs, site stock, tools on loan, payroll with overtime, payslips, invoices and a dashboard of the last 14 days.</p>
-        </div>
-        <div>
-          <h4>A problem I solved</h4>
-          <p>The same work must never be billed twice. Each approved line is marked with its invoice, so it can't appear on another. Cancelling the invoice makes the line billable again.</p>
-        </div>
-      </div>
-      <p class="meta"><span class="stack">Frappe, Python, React, Tailwind CSS, MariaDB, Redis, Leaflet</span><a href="https://github.com/nahusha25/Workforce-Management" target="_blank" rel="noopener">Workforce code on GitHub</a></p>
     </article>
 
     <article class="project" id="education" style="--tone: #66405c">
+      <div class="band">
       <h3>Education Portal</h3>
       <p class="what">Gives students, teachers and admins their own view of classes, attendance, exams and fees.</p>
       <p class="credit">It extends <a href="https://github.com/frappe/education" target="_blank" rel="noopener">Frappe Education</a>, an open-source project. My work is the portal and the tools described here.</p>
@@ -769,37 +990,35 @@
         </div>
       </div>
       <p class="under">A simplified demo with sample data. The real app makes the same four checks before it saves a class.</p>
+      </div>
 
-      <figure class="shot">
-        <a href="assets/projects/edu-timetable.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-timetable.webp" width="1917" height="981" loading="lazy" alt="A teacher's weekly timetable with lectures, a lab and exams, and a button to mark attendance for each class."></a>
+      <div class="proof side">
+        <figure class="shot">
+        <a class="zoom" style="--iw: 1917; --x: 954; --y: 148; --w: 405; --shape: 405 / 385" href="assets/projects/edu-timetable.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-timetable.webp" width="1917" height="981" loading="lazy" alt="A teacher's weekly timetable with lectures, a lab and exams, and a button to mark attendance for each class."></a>
         <figcaption>A teacher's week. Attendance is marked from the class itself.</figcaption>
       </figure>
+        <div class="solved">
+          <h4>A problem I solved</h4>
+          <p>A timetable falls apart if two classes need the same room. Before a class is saved, the system checks the room, the teacher, the section and its exams, then names whatever clashes.</p>
+          <p class="meta"><span class="stack">Frappe, ERPNext, Python, Vue.js, Tailwind CSS, MariaDB</span><a href="https://github.com/nahusha25/EduSphere" target="_blank" rel="noopener">Education Portal code on GitHub</a></p>
+        </div>
+      </div>
 
       <details class="extra">
-        <summary>More screenshots (2)</summary>
-      <div class="pair">
+        <summary>More about the Education Portal</summary>
+        <div class="built"><h4>What I built</h4>
+          <p>Admissions, attendance, exams, fees and a semester timetable generator. Hall tickets depend on fees and attendance, and an admin can make exceptions.</p></div>
+        <div class="pair">
         <figure class="shot">
-          <a href="assets/projects/edu-attendance.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-attendance.webp" width="1480" height="987" loading="lazy" alt="Attendance sheet listing students with present, absent and leave buttons."></a>
+          <a class="zoom" style="--iw: 1480; --x: 850; --y: 205; --w: 612; --shape: 612 / 480" href="assets/projects/edu-attendance.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-attendance.webp" width="1480" height="987" loading="lazy" alt="Attendance sheet listing students with present, absent and leave buttons."></a>
           <figcaption>Marking a class, with everyone present by default.</figcaption>
         </figure>
         <figure class="shot">
-          <a href="assets/projects/edu-hallticket.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-hallticket.webp" width="1870" height="2024" loading="lazy" alt="Exam hall ticket with student details, a schedule of five exams and a QR code."></a>
+          <a class="zoom" style="--iw: 1870; --x: 18; --y: 194; --w: 930; --shape: 930 / 570" href="assets/projects/edu-hallticket.webp" target="_blank" rel="noopener"><img src="assets/projects/edu-hallticket.webp" width="1870" height="2024" loading="lazy" alt="Exam hall ticket with student details, a schedule of five exams and a QR code."></a>
           <figcaption>A printable hall ticket with a QR code to scan.</figcaption>
         </figure>
       </div>
       </details>
-
-      <div class="notes">
-        <div>
-          <h4>What I built</h4>
-          <p>Admissions, attendance, exams, fees and a semester timetable generator. Hall tickets depend on fees and attendance, and an admin can make exceptions.</p>
-        </div>
-        <div>
-          <h4>A problem I solved</h4>
-          <p>A timetable falls apart if two classes need the same room. Before a class is saved, the system checks the room, the teacher, the section and its exams, then names whatever clashes.</p>
-        </div>
-      </div>
-      <p class="meta"><span class="stack">Frappe, ERPNext, Python, Vue.js, Tailwind CSS, MariaDB</span><a href="https://github.com/nahusha25/EduSphere" target="_blank" rel="noopener">Education Portal code on GitHub</a></p>
     </article>
     <article class="more" id="fifo">
       <div>
@@ -832,15 +1051,18 @@
     </div>
   </section>
 
-  <section class="page plain" id="about">
-    <h2>About</h2>
+  <section class="about" id="about">
+    <figure class="shot ride">
+      <img src="assets/bike.webp" width="1440" height="1620" loading="lazy" alt="Nahusha from behind in a helmet and riding jacket, sitting on a black and orange KTM Duke in thick fog.">
+      <figcaption>A foggy ride on a KTM Duke.</figcaption>
+    </figure>
     <div class="body">
+      <div class="hello">
+        <img src="assets/nahusha.webp" width="420" height="540" loading="lazy" alt="Nahusha R, smiling slightly, in a white shirt.">
+        <div><h2>About</h2><p>Nahusha R, ERPNext and full-stack developer</p></div>
+      </div>
       <p>I like software that has a clear job to do: get the order to the kitchen, get the worker paid, get the bill right. ERP work suits me because one small mistake shows up in someone's stock count or salary, so the details matter.</p>
       <p>Away from the keyboard, I'm usually on my bike or planning a trip.</p>
-      <figure class="shot ride">
-        <img src="assets/bike.webp" width="1440" height="1620" loading="lazy" alt="Nahusha from behind in a helmet and riding jacket, sitting on a black and orange KTM Duke in thick fog.">
-        <figcaption>A foggy ride on a KTM Duke.</figcaption>
-      </figure>
       <dl class="facts">
         <div><dt>Main tools</dt><dd>Python, JavaScript, Frappe, ERPNext, SQL and MariaDB</dd></div>
         <div><dt>Used in projects</dt><dd>React, TypeScript, Vue.js, Tailwind CSS, REST APIs, Redis, Git</dd></div>
@@ -852,9 +1074,13 @@
     </div>
   </section>
 
-  <section class="page plain contact" id="contact">
-    <h2>Contact</h2>
-    <div class="body">
+  <section class="contact" id="contact">
+    <svg class="skyline" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="far" d="M0 220V120h70V80h60v60h50V60h46v80h70v-30h80v40h60V90h56v60h90v-44h50v60h330V96h60v44h50V50h40v90h70V84h70v70h60v-50h80v30h60V74h56v70h112v76z"/>
+      <path class="near" d="M0 220v-46h110v-26h70v40h90v-54h50v54h120v14h70v-34h30v-20h50v-18h24v-10h20v18h36c2-34 26-52 52-56v-20h6v20c26 4 50 22 52 56h36v-18h20v10h24v18h50v20h30v34h90v-30h80v-32h60v50h110v-36h70v28h90v-50h40v66h130v32z"/>
+    </svg>
+    <div class="page">
+      <h2>Contact</h2>
       <p>Hiring, or want me to walk you through any of this code? Email is the quickest way to reach me.</p>
       <p><a class="mail" href="mailto:nahusha07@gmail.com">nahusha07@gmail.com</a></p>
       <div class="ways">
@@ -1020,6 +1246,49 @@
     tell(kitchenSay, 'The kitchen is restocked. Place the order again.');
     restock.hidden = true; orderButton.focus({ preventScroll: true });
   });
+
+  /* Hero: a room-service order travels through the building */
+  (function () {
+    var hero = document.getElementById('scene'), button = hero.querySelector('.order button'), say = hero.querySelector('.say');
+    function h(selector) { return hero.querySelector(selector); }
+    var cab = h('.cab'), waiter = h('.waiter'), slip = h('.slip'), due = h('.due'), wires = hero.querySelectorAll('.wires path'), jars = hero.querySelectorAll('.jars path');
+    var running = false, orders = 0, left = 1, DOWN = 74;
+    function on(selector, yes) { h(selector).classList.toggle('on', yes); }
+    function move(el, x, y, ms) {
+      var to = 'translate(' + x + 'px,' + y + 'px)', from = el.style.transform || getComputedStyle(el).transform;
+      el.style.transform = to;
+      if (calm.matches || !el.animate) return Promise.resolve();
+      return el.animate([{ transform: from }, { transform: to }], { duration: ms, easing: 'ease-in-out' }).finished;
+    }
+    function signal(i) {
+      if (calm.matches || !wires[i].animate) return Promise.resolve();
+      return wires[i].animate([{ strokeDashoffset: .16 }, { strokeDashoffset: -1 }], { duration: 1000, easing: 'ease-in-out' }).finished;
+    }
+    function level(to) { left = to; jars[0].style.transform = 'scaleY(' + to + ')'; jars[1].style.transform = 'scaleY(' + (.4 + to * .6) + ')'; }
+    async function run() {
+      if (running) return;
+      running = true; button.setAttribute('aria-disabled', true);
+      if (left <= 0) level(1);
+      say.textContent = 'Room 101 orders a paneer tikka.'; on('.mobile', true);
+      await move(slip, 0, DOWN, 300); await wait(400); await signal(0);
+      say.textContent = 'The kitchen display has it, and the recipe takes 250 g of paneer out of stock.'; on('.tick', true);
+      await signal(1); level(left - .5); on('.fire', true); on('.pan', true); await wait(2000);
+      on('.fire', false); on('.pan', false); on('.tick', false); on('.tray', true);
+      say.textContent = 'Ready. It goes up to Room 101.'; await wait(400);
+      await move(waiter, 58, 4, 600); move(cab, 0, -320, 1500); await move(waiter, 58, -316, 1500); await move(waiter, 2, -320, 650);
+      on('.tray', false); on('.mobile', false); orders += 1; due.textContent = money(orders * 336);
+      say.textContent = 'Delivered. ' + money(orders * 336) + ' with GST is on the guest\'s bill.';
+      await signal(2); await move(slip, 0, 0, 700);
+      await move(waiter, 58, -316, 600); move(cab, 0, 0, 1300); await move(waiter, 58, 4, 1300); await move(waiter, 0, 0, 500);
+      button.textContent = 'Order again'; button.setAttribute('aria-disabled', false); running = false;
+    }
+    button.addEventListener('click', function () { say.setAttribute('role', 'status'); run(); });
+    slip.style.transform = 'translate(0px,' + DOWN + 'px)';
+    if (!calm.matches) {
+      setTimeout(function () { if (scrollY < innerHeight / 2) run(); }, 1500);
+      if (matchMedia('(hover: hover)').matches) hero.addEventListener('pointermove', function (e) { hero.style.setProperty('--mx', (.5 - e.clientX / innerWidth).toFixed(3)); });
+    }
+  })();
 
   /* Field-work demo. Map units are 0.8 to a metre. */
   (function () {

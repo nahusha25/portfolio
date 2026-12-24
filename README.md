@@ -2,7 +2,7 @@
 
 My portfolio site, live at **[nahushar.online](https://nahushar.online)**. I'm a full-stack and ERPNext developer in Bangalore.
 
-[![The portfolio's opening screen, with a room-service order moving from a phone to the kitchen and the hotel bill](assets/preview.png)](https://nahushar.online)
+[![The portfolio's opening screen, a building cut open at night where each room is one of the projects](assets/preview.png)](https://nahushar.online)
 
 ## Try the demos
 
