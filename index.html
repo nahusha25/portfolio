@@ -139,8 +139,8 @@
   .panels { margin-top: 28px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
   .panels li { grid-column: span 6; display: grid; }
   .panels li:first-child { grid-column: 1 / -1; }
-  .panels li:nth-child(4) { grid-column: span 7; }
-  .panels li:nth-child(5) { grid-column: span 5; }
+  @media (min-width: 1001px) { .panels li:not(:first-child) { grid-column: span 4; } }
+  @media (min-width: 601px) and (max-width: 1000px) { .panels li:last-child { grid-column: 1 / -1; } }
   .panel { display: flex; flex-direction: column; justify-content: space-between; gap: 26px; overflow: hidden; background: var(--tone); color: #fff; text-decoration: none; padding: 28px 0 0 30px; }
   .panel:hover { background: var(--tone); }
   .panel > span:first-child { padding-right: 30px; }
@@ -151,7 +151,7 @@
   .crop { display: block; overflow: hidden; background: #fff; aspect-ratio: var(--shape); }
   .crop img { display: block; transform-origin: 0 0; transition: transform .5s cubic-bezier(.2, .7, .2, 1); max-width: none; height: auto; width: calc(100% * var(--iw) / var(--w)); margin: calc(-100% * var(--y) / var(--w)) 0 0 calc(-100% * var(--x) / var(--w)); }
   .panel:hover .crop img { transform: scale(1.03); }
-  .restro { --tone: #b83c0b; } .hotel { --tone: #14284f; } .field { --tone: #473bb8; } .campus { --tone: #66405c; } .fifo { --tone: var(--ink); }
+  .restro { --tone: #b83c0b; } .hotel { --tone: #14284f; } .field { --tone: #473bb8; } .campus { --tone: #66405c; }
   .restro .crop { --iw: 2000; --x: 160; --y: 330; --w: 1800; --shape: 820 / 455; }
   .hotel .crop { --iw: 2000; --x: 146; --y: 660; --w: 1080; --shape: 670 / 308; }
   .field .crop { --iw: 780; --x: 60; --y: 325; --w: 660; --shape: 670 / 308; }
@@ -160,9 +160,6 @@
   .restro > span:first-child { padding: 32px 0; }
   .restro b { font-size: 2.6rem; }
   .restro .crop { align-self: stretch; }
-  .panel.fifo { padding-bottom: 26px; }
-  .fifo .swap { font-size: clamp(3rem, 6.4vw, 4.9rem); font-weight: 650; font-stretch: 80%; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
-  .fifo .swap s { text-decoration-thickness: 5px; font-weight: 400; }
   @media (prefers-reduced-motion: reduce) { .crop img { transition: none; } .panel:hover .crop img { transform: none; } }
   @media (max-width: 600px) {
     .panels { gap: 16px; }
@@ -173,7 +170,6 @@
     .restro .crop { --x: 300; --y: 520; --w: 920; --shape: 490 / 300; }
     .hotel .crop { --w: 740; --shape: 500 / 180; }
     .campus .crop { --x: 960; --w: 640; --shape: 405 / 280; }
-    .panel.fifo { padding-bottom: 22px; }
   }
 
   /* Order diagram draws itself, one step at a time */
@@ -226,15 +222,6 @@
   .chain b { display: block; font-size: 1.2rem; font-weight: 650; margin-bottom: 4px; }
   .chain span { color: var(--soft); font-size: 1.05rem; line-height: 1.4; display: block; }
 
-  .more { margin-top: 104px; border-top: 2px solid var(--ink); padding-top: 26px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: start; }
-  .more h3 { font-size: 1.75rem; font-stretch: 90%; }
-  .more h3 + p { margin-top: 12px; }
-  .more p + p { margin-top: 16px; }
-  .more table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  .more caption { text-align: left; font-weight: 650; padding-bottom: 8px; }
-  .more th, .more td { text-align: right; font-weight: 400; padding: 8px 0 8px 16px; border-top: 1px solid var(--line); }
-  .more th:first-child { text-align: left; padding-left: 0; }
-  .more thead th { color: var(--soft); }
 
   /* Experience, about, contact */
   .plain::before { content: ""; grid-column: 1 / -1; height: 2px; background: var(--ink); }
@@ -272,7 +259,7 @@
     .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .chain li:nth-child(3) { border-left: 0; }
     .chain li:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .plain, .more { grid-template-columns: minmax(0, 1fr); margin-top: 88px; }
+    .plain { grid-template-columns: minmax(0, 1fr); margin-top: 88px; }
   }
   @media (max-width: 600px) {
     .page { padding-left: 20px; padding-right: 20px; }
@@ -421,10 +408,6 @@
   .record .checks { margin-top: 12px; }
   @media (prefers-reduced-motion: reduce) { .class.new, .class.clash { animation: none; } }
 
-  /* FIFO price slider */
-  .price { margin-top: 18px; }
-  .price label { display: flex; justify-content: space-between; font-weight: 600; }
-  .price input { display: block; width: 100%; height: 32px; margin: 4px 0 0; accent-color: var(--ink); cursor: pointer; }
   @media (max-width: 900px) { .week { min-height: 0; } }
   @media (max-width: 600px) {
     .map.floor { height: auto; aspect-ratio: 720 / 440; }
@@ -503,7 +486,7 @@
   .work > h2, .plain > h2, .about h2, .contact h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-stretch: 88%; letter-spacing: -.012em; }
   .work > .lead { font-size: 1.2rem; }
   .project, .project + .project { border: 0; padding: 0; margin-top: clamp(72px, 8vw, 112px); }
-  .project h3, .more h3 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-stretch: 84%; letter-spacing: -.02em; line-height: .96; }
+  .project h3 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-stretch: 84%; letter-spacing: -.02em; line-height: .96; }
   .project .what { font-size: clamp(1.2rem, 1.9vw, 1.55rem); margin-top: 18px; }
   .band .credit, .band .try p, .band .under { color: #fff; }
   .band a:not(.button) { text-decoration-color: #fff; } .band a:hover { background: #fff; color: var(--ink); } .band a:focus-visible { outline-color: #fff; }
@@ -519,10 +502,6 @@
   .panel b { font-size: 2.3rem; } .restro b { font-size: 3.2rem; }
   .panel .crop { transition: transform .4s cubic-bezier(.2, .7, .2, 1); } .panel:hover .crop { transform: translateY(-6px); }
   .panel.restro:hover .crop { transform: none; }
-  .more { --tone: var(--ink); margin-top: clamp(72px, 8vw, 112px); border: 0; background: var(--ink); color: #fff; border-image: linear-gradient(var(--ink), var(--ink)) fill 0 / 0 / 0 100vw; clip-path: inset(0 -100vmax); padding: clamp(44px, 6vw, 84px) 0; align-items: center; }
-  .more h3 { font-size: clamp(2.6rem, 5vw, 4rem); } .more h3 + p { margin-top: 20px; }
-  .more th, .more td { border-color: #4a505c; } .more thead th { color: #c3c7cf; } .more tbody td:last-child { color: var(--sun); font-weight: 650; font-size: 1.35rem; } .more caption { font-size: 1.35rem; }
-  .more a:hover { color: var(--ink); } .more a:focus-visible, .more input:focus-visible { outline: 3px solid var(--sun); } .price input { accent-color: var(--sun); }
   .plain { margin-top: clamp(72px, 8vw, 112px); } .plain::before { display: none; } .plain h3 { font-size: 1.7rem; font-stretch: 92%; }
 
   /* About: the photo runs to the left edge of the screen */
@@ -554,11 +533,11 @@
   .panels { gap: 20px; } .panel { padding-top: 24px; gap: 20px; }
   @media (max-width: 600px) {
     .panels { gap: 8px; margin-top: 20px; }
-    .panel, .panel.restro, .panel.fifo { display: block; padding: 14px 18px 12px; }
-    .panel .crop, .panel .swap, .panel b + span { display: none; }
+    .panel, .panel.restro { display: block; padding: 14px 18px 12px; }
+    .panel .crop, .panel b + span { display: none; }
     .panel > span:first-child, .restro > span:first-child { padding: 0; }
     .panel b, .restro b { font-size: 1.4rem; } .panel b::after { content: "↓"; float: right; font-weight: 400; }
-    .project, .project + .project, .more, .about, .plain { margin-top: 48px; }
+    .project, .project + .project, .about, .plain { margin-top: 48px; }
     .proof { margin-top: 32px; } .band .try, .solved, .side .solved { margin-top: 24px; } .extra { margin-top: 22px; }
     .stage { margin-top: 18px; } .record .note { min-height: 4.2em; }
     .about .facts div { grid-template-columns: 6.6em minmax(0, 1fr); gap: 12px; font-size: 1.05rem; }
@@ -574,7 +553,7 @@
   .side .solved { margin: 0; display: block; }
   .side .solved .meta { margin-top: 24px; }
   .built { margin-top: 26px; } .built h4 { margin: 0 0 6px; font-size: 1.4rem; font-stretch: 92%; font-weight: 650; } .built p { max-width: 44em; }
-  .project, .project + .project, .more, .about, .plain { margin-top: clamp(60px, 6vw, 84px); }
+  .project, .project + .project, .about, .plain { margin-top: clamp(60px, 6vw, 84px); }
   .band { padding: clamp(40px, 4.6vw, 64px) 0 clamp(36px, 4vw, 52px); }
   .phone-only { display: none !important; }
   .hello { display: flex; align-items: flex-end; gap: 24px; }
@@ -715,7 +694,7 @@
         <path d="M291 501h20v36h-20z" fill="#434956"/><path d="M341 501h20v36h-20z" fill="#434956"/><g class="tick"><path d="M313 499h26v40h-26z" fill="#ffdc7a"/><path d="M317 507h18M317 515h12M317 523h15" stroke="#1c1f26" stroke-width="3"/></g>
         <path class="hot" d="M182 482H400V630H182z"/><text x="192" y="505">Kitchen</text>
       </a>
-      <a href="#fifo" class="room" aria-label="Stock room: FIFO Repost Engine">
+      <a href="#restrosphere" class="room" aria-label="Stock room: kitchen stock in RestroSphere">
         <path d="M460 482H678V630H460z" fill="#474f5f"/><path d="M460 622H678V630H460z" fill="#252a33"/>
         <path d="M474 520h6v102h-6zM658 520h6v102h-6zM474 566h190v6H474zM474 612h190v6H474z" fill="#b98a4e"/>
         <g fill="#2b303b"><path d="M488 528h30v38h-30zM526 528h30v38h-30zM564 528h30v38h-30zM602 528h30v38h-30z"/></g>
@@ -740,13 +719,12 @@
 
   <section class="page work" id="work">
     <h2>Projects</h2>
-    <p class="lead">Four business systems, then a smaller tool for stock costs. All the code is public, and the screenshots use demo data.</p>
+    <p class="lead">Four business systems. All the code is public, and the screenshots use demo data.</p>
     <ul class="panels">
       <li><a class="panel restro" href="#restrosphere"><span><b>RestroSphere</b><span>Table bookings, QR orders, a kitchen display and stock control for a restaurant.</span></span><span class="crop"><img src="assets/projects/restro-tables.webp" width="2000" height="1250" alt=""></span></a></li>
       <li><a class="panel hotel" href="#stay-and-dine"><span><b>Stay &amp; Dine</b><span>Room service that goes from the kitchen to the hotel bill, and is only ever charged once.</span></span><span class="crop"><img src="assets/projects/hotel-rooms.webp" width="2000" height="1250" loading="lazy" alt=""></span></a></li>
       <li><a class="panel field" href="#workforce"><span><b>Workforce Management</b><span>Field teams check in, log work and get paid. Approved work becomes a GST invoice.</span></span><span class="crop"><img src="assets/projects/work-attendance.webp" width="780" height="1316" loading="lazy" alt=""></span></a></li>
       <li><a class="panel campus" href="#education"><span><b>Education Portal</b><span>Timetables that catch clashes, plus attendance, exams, fees and hall tickets.</span></span><span class="crop"><img src="assets/projects/edu-timetable.webp" width="2000" height="1250" loading="lazy" alt=""></span></a></li>
-      <li><a class="panel fifo" href="#fifo"><span><b>FIFO Repost Engine</b><span>Corrects stock costs after an old price changes.</span></span><span class="swap" aria-hidden="true"><s>₹60</s> ₹80</span></a></li>
     </ul>
 
     <article class="project" id="restrosphere" style="--tone: #b83c0b">
@@ -1065,26 +1043,6 @@
         </figure>
       </div>
       </details>
-    </article>
-    <article class="more" id="fifo">
-      <div>
-        <h3>FIFO Repost Engine</h3>
-        <p>When someone corrects an old purchase price, every later stock cost that used it is wrong. This Python library works out what changed and recalculates only that, including goods made from the item.</p>
-        <p>Tests with random stock histories exposed three bugs. I fixed them and wrote up the cause of each.</p>
-        <p class="meta"><a href="https://nahusha25.github.io/fifo-repost-engine/demo.html" target="_blank" rel="noopener">See the demo</a><a href="https://github.com/nahusha25/fifo-repost-engine" target="_blank" rel="noopener">FIFO engine code on GitHub</a></p>
-      </div>
-      <div>
-      <table id="costs">
-        <caption>Milk bought at ₹60 is corrected to <span id="now">₹80</span></caption>
-        <thead><tr><th scope="col">Cost</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Milk used to make powder</th><td>₹5,800</td><td>₹6,800</td></tr>
-          <tr><th scope="row">Powder, per unit</th><td>₹580</td><td>₹680</td></tr>
-          <tr><th scope="row">Milk sold from older stock</th><td>₹4,000</td><td>₹4,000</td></tr>
-        </tbody>
-      </table>
-      <div class="price" hidden><label for="price"><span>Drag to correct the price</span><span>₹60 to ₹100</span></label><input type="range" id="price" min="60" max="100" step="1" value="80"></div>
-      </div>
     </article>
   </section>
 
@@ -1759,33 +1717,12 @@
     }, { threshold: share });
     watcher.observe(el);
   }
-  // 50 units of the corrected milk went into 10 units of powder. The rest of the powder's cost is ₹2,800.
-  var table = document.getElementById('costs'), slider = document.getElementById('price'), touched = false;
-  function correct(price) {
-    var after = [2800 + 50 * price, (2800 + 50 * price) / 10, 4000];
-    document.getElementById('now').textContent = '₹' + Math.round(price);
-    after.forEach(function (cost, i) { table.tBodies[0].rows[i].cells[2].textContent = '₹' + Math.round(cost).toLocaleString('en-IN'); });
-    slider.value = price; slider.setAttribute('aria-valuetext', '₹' + Math.round(price));
-  }
-  slider.parentNode.hidden = false; correct(80);
-  slider.addEventListener('input', function () { touched = true; correct(Number(slider.value)); });
   if (!calm.matches && 'IntersectionObserver' in window) {
     var diagram = document.querySelector('.flow svg');
     diagram.classList.add('wait');
     whenSeen(diagram, .45, function () { diagram.classList.remove('wait'); diagram.classList.add('go'); });
-    correct(60);
-    whenSeen(table, .7, function () {
-      var from = performance.now() + 400;
-      requestAnimationFrame(function tick(now) {
-        if (touched) return;
-        var t = Math.min(1, Math.max(0, (now - from) / 1600));
-        correct(60 + 20 * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) requestAnimationFrame(tick);
-      });
-    });
     window.addEventListener('beforeprint', function () {
       diagram.classList.remove('wait', 'go');
-      if (!touched) { touched = true; correct(80); }
     });
   }
 })();

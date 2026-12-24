@@ -14,7 +14,6 @@ Each project has something you can play with in the browser. They are simplified
 | [Double-book a table](https://nahushar.online/#restrosphere) | Send 20 guests after the last table. Only one gets it. |
 | [A field worker's day](https://nahushar.online/#workforce) | Check in on the map, pull cable, approve the work and bill it. |
 | [Timetable without a clash](https://nahushar.online/#education) | Drag a class onto the week, or generate all of it. |
-| [Correct an old price](https://nahushar.online/#fifo) | Move the price and see which stock costs change. |
 
 ## The projects
 
@@ -22,7 +21,6 @@ Each project has something you can play with in the browser. They are simplified
 - [Stay & Dine](https://github.com/nahusha25/RestroSphere/tree/hotel-version-16): room service that ends up on the hotel bill
 - [Workforce Management](https://github.com/nahusha25/Workforce-Management): attendance, work logs, payroll and GST invoices for field teams
 - [Education Portal](https://github.com/nahusha25/EduSphere): timetables, attendance, exams and fees
-- [FIFO Repost Engine](https://github.com/nahusha25/fifo-repost-engine): corrects stock costs after an old price changes
 
 ## How it's built
 
