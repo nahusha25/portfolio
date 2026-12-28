@@ -1098,7 +1098,7 @@
   </section>
 </main>
 
-<footer class="page">Nahusha R, Bangalore, 2026<br>This site emails me when it is visited, with basic details such as the sections viewed and time spent.</footer>
+<footer class="page">Nahusha R, Bangalore, 2026</footer>
 <script>
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1742,78 +1742,6 @@
   button.addEventListener('click', function () { wanted = !wanted; update(); });
   new IntersectionObserver(function (entries) { seen = entries[entries.length - 1].isIntersecting; update(); }, { threshold: 0.3 }).observe(clip);
   update();
-})();
-</script>
-<script>
-/* Emails Nahusha when the live site is opened, when the resume is opened, and a summary at the end.
-   Each is sent at most once per browser session. Open /?me=1 once to skip your own browser. */
-(function () {
-  const url = 'https://script.google.com/macros/s/AKfycbxmpocRjS9XKRH8dA6-2MWTANb6WgEXpDRPasMlEQ0bkNopL6RhSNf8OMos3Tbq_DUy/exec'; // Google Apps Script web app
-  const tags = new URLSearchParams(location.search);
-  let tag;
-  try {
-    if (tags.get('me') === '1') localStorage.setItem('skipVisitAlert', '1');
-    if (location.hostname !== 'nahushar.online' || navigator.webdriver || localStorage.getItem('skipVisitAlert')) return;
-    tag = (tags.get('ref') || sessionStorage.getItem('visitTag') || 'none').slice(0, 80);
-    sessionStorage.setItem('visitTag', tag);
-  } catch (e) { return; }
-
-  function send(key, lines) {
-    if (sessionStorage.getItem(key)) return;
-    sessionStorage.setItem(key, '1');
-    fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: lines.concat('Link tag: ' + tag).join('\n') }).catch(function () {});
-  }
-
-  send('visitAlertSent', [
-    'What happened: opened the site',
-    'Came from: ' + (document.referrer || 'typed address, or not shared by the browser'),
-    'Timezone: ' + Intl.DateTimeFormat().resolvedOptions().timeZone,
-    'Screen: ' + screen.width + ' x ' + screen.height,
-    'Browser: ' + navigator.userAgent
-  ]);
-
-  let resume = false;
-  function opened(event) {
-    if (event.button > 1 || !event.target.closest('a[href$="resume.pdf"]')) return;
-    resume = true;
-    send('resumeAlertSent', ['What happened: OPENED YOUR RESUME']);
-  }
-  document.addEventListener('click', opened);
-  document.addEventListener('auxclick', opened);
-
-  // A section counts once it has held the middle of the screen for a second.
-  const names = { restrosphere: 'RestroSphere', 'stay-and-dine': 'Stay & Dine', workforce: 'Workforce', education: 'Education Portal', experience: 'Experience', about: 'About', contact: 'Contact' };
-  const viewed = new Set(), waiting = {};
-  if ('IntersectionObserver' in window) {
-    const watcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        const id = entry.target.id;
-        clearTimeout(waiting[id]);
-        if (entry.isIntersecting) waiting[id] = setTimeout(function () { viewed.add(names[id]); }, 1000);
-      });
-    }, { rootMargin: '-50% 0px -49% 0px' });
-    Object.keys(names).forEach(function (id) { const el = document.getElementById(id); if (el) watcher.observe(el); });
-  }
-
-  // Only time with the tab on screen counts. The summary goes out when the page closes, or after 30 seconds in the background.
-  let spent = 0, since = document.hidden ? 0 : Date.now(), leaving;
-  function pause() { if (since) spent += Date.now() - since; since = 0; }
-  function summary() {
-    pause();
-    const s = Math.round(spent / 1000);
-    if (s < 5) return;
-    send('summaryAlertSent', [
-      'What happened: finished looking around',
-      'Time on site: ' + (s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min ' + s % 60 + ' sec'),
-      'Sections viewed: ' + (Array.from(viewed).join(', ') || 'only the top of the page'),
-      'Opened resume: ' + (resume ? 'yes' : 'no')
-    ]);
-  }
-  document.addEventListener('visibilitychange', function () {
-    clearTimeout(leaving);
-    if (document.hidden) { pause(); leaving = setTimeout(summary, 30000); } else if (!since) since = Date.now();
-  });
-  window.addEventListener('pagehide', summary);
 })();
 </script>
 </body>
