@@ -1744,5 +1744,28 @@
   update();
 })();
 </script>
+<script>
+/* Emails Nahusha once per browser session when the live site is opened. Open /?me=1 once to skip your own browser. */
+(function () {
+  const url = 'https://script.google.com/macros/s/AKfycbxmpocRjS9XKRH8dA6-2MWTANb6WgEXpDRPasMlEQ0bkNopL6RhSNf8OMos3Tbq_DUy/exec'; // Google Apps Script web app address, ending in /exec
+  const tags = new URLSearchParams(location.search);
+  try {
+    if (tags.get('me') === '1') localStorage.setItem('skipVisitAlert', '1');
+    if (!url || location.hostname !== 'nahushar.online' || navigator.webdriver) return;
+    if (localStorage.getItem('skipVisitAlert') || sessionStorage.getItem('visitAlertSent')) return;
+    sessionStorage.setItem('visitAlertSent', '1');
+  } catch (e) { return; }
+  fetch(url, {
+    method: 'POST', mode: 'no-cors', keepalive: true,
+    body: [
+      'Came from: ' + (document.referrer || 'typed address, or not shared by the browser'),
+      'Link tag: ' + (tags.get('ref') || 'none').slice(0, 80),
+      'Timezone: ' + Intl.DateTimeFormat().resolvedOptions().timeZone,
+      'Screen: ' + screen.width + ' x ' + screen.height,
+      'Browser: ' + navigator.userAgent
+    ].join('\n')
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
