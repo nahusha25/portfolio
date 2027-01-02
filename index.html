@@ -37,8 +37,7 @@
     --torn: polygon(0 0, 100% 0, 100% calc(100% - 9px), 95% 100%, 90% calc(100% - 9px), 85% 100%, 80% calc(100% - 9px), 75% 100%, 70% calc(100% - 9px), 65% 100%, 60% calc(100% - 9px), 55% 100%, 50% calc(100% - 9px), 45% 100%, 40% calc(100% - 9px), 35% 100%, 30% calc(100% - 9px), 25% 100%, 20% calc(100% - 9px), 15% 100%, 10% calc(100% - 9px), 5% 100%, 0 calc(100% - 9px));
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html { scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: #fff; color: var(--ink);
     font: 400 1.125rem/1.55 'Anek Latin', 'Segoe UI', Arial, sans-serif;
@@ -578,6 +577,41 @@
     .clip .zoom video { width: calc(100% * var(--iw) / var(--w)); max-width: none; margin: calc(-100% * var(--y) / var(--w)) 0 0 calc(-100% * var(--x) / var(--w)); outline: 0; box-shadow: none; }
     .shot.clip .zoom ~ figcaption::after { content: none; }
   }
+  /* Walking into a room: it grows to fill the screen, then the project's colour lifts away on a curve. */
+  .walk { position: fixed; inset: 0; z-index: 100; overflow: hidden; }
+  .walk .door, .walk .veil { position: absolute; inset: 0; }
+  .walk .door { background: var(--hero); }
+  .walk .veil { background: var(--tone); }
+  .walk .inside { position: absolute; margin: 0; max-width: none; overflow: visible; background-image: none; }
+  .walk .sheet { position: absolute; inset: 0; background: var(--tone); }
+  .walk .sheet::after { content: ""; position: absolute; left: -15%; right: -15%; top: calc(100% - 11vh); height: 22vh; border-radius: 50%; background: inherit; }
+  .walk .lip { background: var(--sun); }
+  .walk { --tone: var(--hero); }
+  .walk .sheet b { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 24px; text-align: center; text-wrap: balance; color: #fff; font-size: clamp(2.6rem, 9vw, 7rem); font-weight: 650; font-stretch: 84%; letter-spacing: -.02em; line-height: .96; }
+  .project:focus, .hero:focus { outline: none; }
+  .hop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-bottom: 18px; }
+  .hop a { font-weight: 600; }
+
+  /* Contact receipt: it prints when it scrolls into view and tears off as a contact card */
+  .reach { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 32px 56px; align-items: start; margin-top: 12px; }
+  .printer { position: relative; }
+  .printer .mouth { position: relative; z-index: 1; height: 16px; border-radius: 8px; background: var(--earth); }
+  .printer .feed { margin: -8px 12px 0; overflow: hidden; }
+  .receipt { background: var(--docket); color: var(--ink); padding: 26px 20px 30px; clip-path: var(--torn); font-size: 1.05rem; line-height: 1.4; }
+  .receipt b { display: block; font-size: 1.6rem; font-stretch: 90%; line-height: 1.1; }
+  .receipt dl { margin-top: 14px; border-top: 1.5px dashed var(--docket-line); padding-top: 10px; }
+  .receipt dl div { display: flex; justify-content: space-between; gap: 16px; }
+  .receipt dd { font-weight: 600; text-align: right; }
+  .receipt.torn { position: absolute; z-index: 2; left: 12px; right: 12px; top: 8px; pointer-events: none; }
+  .printer button { display: block; width: calc(100% - 24px); margin: 14px 12px 0; padding: 12px 12px 10px; border: 2px solid #fff; background: none; color: #fff; font: inherit; font-size: 1.125rem; font-weight: 600; cursor: pointer; }
+  .printer button:hover { background: #fff; color: var(--ink); }
+  .printer button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+  .contact .printer .said { margin: 10px 12px 0; font-size: 1rem; min-height: 1.5em; }
+  html:not(.js) .printer button { display: none; }
+  #how { padding-bottom: clamp(60px, 6vw, 84px); }
+  #how .links { margin-top: 24px; }
+  footer a { text-decoration-color: #b9d3cc; } footer a:hover { background: #fff; color: var(--ink); } footer a:focus-visible { outline-color: #fff; }
+  @media (max-width: 900px) { .reach { grid-template-columns: minmax(0, 1fr); } .printer { max-width: 380px; } }
 </style>
 <meta name="theme-color" content="#0b5d4b">
 </head>
@@ -730,6 +764,7 @@
 
     <article class="project" id="restrosphere" style="--tone: #b83c0b">
       <div class="band">
+      <p class="hop"><span>Project 1 of 4</span> <a href="#stay-and-dine">Next: Stay &amp; Dine</a></p>
       <h3>RestroSphere</h3>
       <p class="what">Runs a restaurant from the table booking to the final bill. Guests order from a QR code at the table, and the kitchen sees the order within seconds.</p>
 
@@ -803,6 +838,7 @@
 
     <article class="project" id="stay-and-dine" style="--tone: #14284f">
       <div class="band">
+      <p class="hop"><span>Project 2 of 4</span> <a href="#workforce">Next: Workforce Management</a></p>
       <h3>Stay &amp; Dine</h3>
       <p class="what">Joins a hotel system to RestroSphere, so a guest can order food to the room and pay for it at checkout.</p>
       <p class="credit">The hotel side is based on <a href="https://github.com/Kamra-PMS/kamra-pms" target="_blank" rel="noopener">Kamra PMS</a>, an open-source project. My work is the connection to the restaurant, <a href="#restrosphere">RestroSphere</a>.</p>
@@ -906,6 +942,7 @@
 
     <article class="project" id="workforce" style="--tone: #473bb8">
       <div class="band">
+      <p class="hop"><span>Project 3 of 4</span> <a href="#education">Next: Education Portal</a></p>
       <h3>Workforce Management</h3>
       <p class="what">Know who is on site, what got built and what to bill. One day's work goes from a GPS check-in to supervisor approval, payroll and a GST invoice.</p>
 
@@ -981,6 +1018,7 @@
 
     <article class="project" id="education" style="--tone: #66405c">
       <div class="band">
+      <p class="hop"><span>Project 4 of 4</span> <a href="#scene">Back to the building</a></p>
       <h3>Education Portal</h3>
       <p class="what">Gives students, teachers and admins their own view of classes, attendance, exams and fees.</p>
       <p class="credit">It extends <a href="https://github.com/frappe/education" target="_blank" rel="noopener">Frappe Education</a>, an open-source project. My work is the portal and the tools described here.</p>
@@ -1079,6 +1117,16 @@
     </div>
   </section>
 
+  <section class="page plain" id="how">
+    <h2>How I built this</h2>
+    <div class="body">
+      <p>This whole site is one HTML file, with no framework, no libraries and no build step. The building and the demos are plain SVG, CSS and JavaScript.</p>
+      <p>When you open a room, the script copies that room's drawing and grows it until it fills the screen. Then a curved sheet lifts away to show the project, and your Back button walks you out again.</p>
+      <p>You're welcome to use the code. It has an MIT licence, which doesn't cover my photos, resume, screenshots or writing.</p>
+      <p class="links"><a class="button" href="https://github.com/nahusha25/portfolio" target="_blank" rel="noopener">See the code on GitHub</a></p>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
     <svg class="skyline" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <path class="far" d="M0 220V120h70V80h60v60h50V60h46v80h70v-30h80v40h60V90h56v60h90v-44h50v60h330V96h60v44h50V50h40v90h70V84h70v70h60v-50h80v30h60V74h56v70h112v76z"/>
@@ -1088,17 +1136,34 @@
       <h2>Contact</h2>
       <p>Hiring, or want me to walk you through any of this code? Email is the quickest way to reach me.</p>
       <p><a class="mail" href="mailto:nahusha07@gmail.com">nahusha07@gmail.com</a></p>
+      <div class="reach">
       <div class="ways">
         <a href="tel:+917760443750">+91 77604 43750</a>
         <a href="https://www.linkedin.com/in/nahushar" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/nahusha25" target="_blank" rel="noopener">GitHub</a>
         <a href="assets/Nahusha_resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
       </div>
+      <div class="printer">
+        <div class="mouth"></div>
+        <div class="feed"><div class="receipt">
+          <b>Nahusha R</b>
+          <span>ERPNext and full-stack developer</span>
+          <dl>
+            <div><dt>Based in</dt><dd>Bangalore</dd></div>
+            <div><dt>Looking for</dt><dd>Developer roles</dd></div>
+            <div><dt>Projects</dt><dd>4, all public</dd></div>
+            <div><dt>Phone</dt><dd>+91 77604 43750</dd></div>
+          </dl>
+        </div></div>
+        <button type="button">Tear off my contact card</button>
+        <p class="said" role="status"></p>
+      </div>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="page">Nahusha R, Bangalore, 2026</footer>
+<footer class="page">Nahusha R, Bangalore, 2027. <a href="#how">How I built this</a></footer>
 <script>
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1742,6 +1807,185 @@
   button.addEventListener('click', function () { wanted = !wanted; update(); });
   new IntersectionObserver(function (entries) { seen = entries[entries.length - 1].isIntersecting; update(); }, { threshold: 0.3 }).observe(clip);
   update();
+})();
+</script>
+<script>
+/* Opening a project from the building or a card walks into it, and Back walks out again.
+   The link at the top of each project drops a curtain with the next one's name.
+   Without this script, or for people who ask for less motion, they are ordinary links. */
+(function () {
+  const doors = [...document.querySelectorAll('.room, .panel')], calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const GROW = 440, LIFT = 400, CURVE = 'cubic-bezier(.65, 0, .25, 1)';
+  let trip = null;
+  if (!Element.prototype.animate || !history.scrollRestoration) return;
+
+  const HOLD = 180;
+  function target(door) { return document.getElementById(door.getAttribute('href').slice(1)); }
+  function jump(y) { scrollTo({ top: y, behavior: 'instant' }); }
+  // The time limit keeps the links working if the browser isn't drawing frames.
+  function play(el, frames, duration, more) {
+    const run = el.animate(frames, Object.assign({ duration: duration, easing: CURVE, fill: 'both' }, more));
+    return Promise.race([run.finished, new Promise(function (done) { setTimeout(done, duration + 250); })]);
+  }
+  function add(parent, name) {
+    const el = document.createElement('div');
+    el.className = name; parent.append(el);
+    return el;
+  }
+  // Only one walk at a time: a new one takes the old one's place.
+  function begin(door) {
+    end();
+    trip = add(document.body, 'walk');
+    trip.setAttribute('aria-hidden', 'true'); trip.inert = true;
+    trip.style.setProperty('--tone', target(door).style.getPropertyValue('--tone'));
+    return trip;
+  }
+  function end() { if (trip) trip.remove(); trip = null; }
+
+  // A copy of the room or card, in the same place on screen, that can grow to cover the window or shrink back.
+  function copy(walk, door) {
+    const hot = door.querySelector('.hot'), box = (hot || door).getBoundingClientRect(), w = innerWidth, h = innerHeight;
+    const frame = add(walk, 'door');
+    let inside;
+    if (hot) {
+      const b = hot.getBBox();
+      inside = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      inside.setAttribute('class', 'house inside');
+      inside.setAttribute('viewBox', [b.x, b.y, b.width, b.height].join(' '));
+      inside.append(door.cloneNode(true));
+      inside.querySelector('.hot').remove();
+    } else {
+      inside = door.cloneNode(true); inside.classList.add('inside');
+    }
+    Object.assign(inside.style, { left: box.left + 'px', top: box.top + 'px', width: box.width + 'px', height: box.height + 'px' });
+    frame.append(inside);
+    const veil = add(frame, 'veil'), scale = Math.max(w / box.width, h / box.height);
+    const x = w / 2 - box.left - box.width / 2, y = h / 2 - box.top - box.height / 2;
+    return function (out) {
+      const way = { direction: out ? 'reverse' : 'normal' };
+      return Promise.all([
+        play(frame, [{ clipPath: 'inset(' + [box.top, w - box.right, h - box.bottom, box.left].join('px ') + 'px)' }, { clipPath: 'inset(0px 0px 0px 0px)' }], GROW, way),
+        play(inside, [{ transform: 'none' }, { transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')' }], GROW, way),
+        play(veil, [{ opacity: 0 }, { opacity: 0, offset: .35 }, { opacity: 1 }], GROW, way)
+      ]);
+    };
+  }
+
+  // Goes to the project while the screen is covered, then lifts the sheet away.
+  async function open(walk, door, sheet) {
+    const project = target(door), lip = add(walk, 'sheet lip');
+    history.pushState(null, '', door.getAttribute('href'));
+    history.scrollRestoration = 'auto';
+    project.scrollIntoView({ behavior: 'instant' });
+    project.tabIndex = -1; project.focus({ preventScroll: true });
+    walk.append(sheet);
+    const lift = [{ transform: 'none' }, { transform: 'translateY(-115%)' }];
+    await Promise.all([play(sheet, lift, LIFT), play(lip, lift, LIFT, { delay: 24 })]);
+    if (trip === walk) end();
+  }
+  async function walkIn(door) {
+    const walk = begin(door), y = scrollY;
+    await copy(walk, door)(false);
+    if (trip !== walk) return;
+    // This entry remembers the door, so Back can return to it. The new entry scrolls as usual.
+    history.replaceState({ door: doors.indexOf(door), y: y }, '');
+    history.scrollRestoration = 'manual';
+    const sheet = add(walk, 'sheet');
+    walk.querySelector('.door').remove();
+    open(walk, door, sheet);
+  }
+  async function dropCurtain(link) {
+    const walk = begin(link), sheet = add(walk, 'sheet'), name = target(link).querySelector('h3');
+    if (name) sheet.append(Object.assign(document.createElement('b'), { textContent: name.textContent }));
+    await play(sheet, [{ transform: 'translateY(-115%)' }, { transform: 'none' }], LIFT);
+    await new Promise(function (done) { setTimeout(done, name ? HOLD : 0); });
+    if (trip === walk) open(walk, link, sheet);
+  }
+
+  function arrive(door, y) {
+    jump(y);
+    const box = door.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > innerHeight) door.scrollIntoView({ block: 'center', behavior: 'instant' });
+    door.focus({ preventScroll: true });
+    history.replaceState(null, ''); history.scrollRestoration = 'auto';
+  }
+  async function walkOut(door, y) {
+    const walk = begin(door), sheet = add(walk, 'sheet');
+    await play(sheet, [{ transform: 'translateY(-115%)' }, { transform: 'none' }], LIFT * .75);
+    if (trip !== walk) return;
+    arrive(door, y);
+    const shrink = copy(walk, door)(true);
+    sheet.remove();
+    await shrink;
+    if (trip === walk) end();
+  }
+
+  doors.concat([...document.querySelectorAll('.hop a')]).forEach(function (door) {
+    door.addEventListener('click', function (event) {
+      if (calm.matches || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!trip) (doors.includes(door) ? walkIn : dropCurtain)(door);
+    });
+  });
+  // Other links on the page scroll smoothly. Only clicks do, or Back would glide and could stop in the wrong place.
+  const root = document.documentElement;
+  let gliding, clicked = false;
+  function settle() { clearTimeout(gliding); root.style.scrollBehavior = ''; }
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || calm.matches || !event.target.closest('a[href^="#"]')) return;
+    root.style.scrollBehavior = 'smooth';
+    clicked = true; setTimeout(function () { clicked = false; });
+    clearTimeout(gliding); gliding = setTimeout(settle, 1500);
+  });
+  addEventListener('scrollend', settle);
+  addEventListener('popstate', function (event) {
+    if (!clicked) settle(); // a click on a link fires popstate too
+    end();
+    const door = event.state && doors[event.state.door];
+    if (!door) return;
+    if (calm.matches) arrive(door, event.state.y); else walkOut(door, event.state.y);
+  });
+  // Coming back from another site to the page as it was left at the door.
+  if (history.state && doors[history.state.door]) arrive(doors[history.state.door], history.state.y);
+})();
+</script>
+<script>
+/* The contact receipt prints once it is seen. Tearing it off saves a contact card, and a fresh one prints. */
+(function () {
+  const printer = document.querySelector('.printer'), paper = printer.querySelector('.receipt'), said = printer.querySelector('.said');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:R;Nahusha;;;', 'FN:Nahusha R', 'TITLE:ERPNext and full-stack developer',
+    'TEL;TYPE=CELL:+917760443750', 'EMAIL:nahusha07@gmail.com', 'URL:https://nahushar.online', 'END:VCARD', ''].join('\r\n');
+  function print(delay) {
+    if (calm.matches || !paper.animate) return;
+    paper.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], { duration: 900, delay: delay, easing: 'steps(14)', fill: 'backwards' });
+  }
+  function tear() {
+    if (calm.matches || !paper.animate) return;
+    const torn = paper.cloneNode(true);
+    torn.classList.add('torn'); torn.setAttribute('aria-hidden', 'true'); printer.append(torn);
+    torn.animate([
+      { transform: 'none', transformOrigin: '0 0' },
+      { transform: 'rotate(5deg)', transformOrigin: '0 0', opacity: 1, offset: .35 },
+      { transform: 'translateY(150px) rotate(10deg)', transformOrigin: '0 0', opacity: 1, offset: .75 },
+      { transform: 'translateY(260px) rotate(14deg)', transformOrigin: '0 0', opacity: 0 }
+    ], { duration: 750, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(function () { torn.remove(); }, 800);
+    print(450);
+  }
+  printer.querySelector('button').addEventListener('click', function () {
+    const link = document.createElement('a'), url = URL.createObjectURL(new Blob([card], { type: 'text/vcard' }));
+    link.href = url; link.download = 'Nahusha-R.vcf';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    tear();
+    said.textContent = 'Saved as Nahusha-R.vcf. Open it to add me to your contacts.';
+  });
+  if (!('IntersectionObserver' in window)) return;
+  const watcher = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); print(0); }
+  }, { threshold: .4 });
+  watcher.observe(printer);
 })();
 </script>
 </body>

@@ -2,7 +2,7 @@
 
 My portfolio site, live at **[nahushar.online](https://nahushar.online)**. I'm a full-stack and ERPNext developer in Bangalore.
 
-[![The portfolio's opening screen, a building cut open at night where each room is one of the projects](assets/preview.png)](https://nahushar.online)
+[![A building cut open at night, where each room is a project. Clicking the restaurant walks into it, and Back walks out again](assets/walk-in.gif)](https://nahushar.online)
 
 ## Try the demos
 
@@ -24,7 +24,9 @@ Each project has something you can play with in the browser. They are simplified
 
 ## How it's built
 
-One `index.html` with plain HTML, CSS and JavaScript. There is no framework and no build step. The demos can be used with a keyboard, and the animations are switched off for visitors who ask for reduced motion.
+One `index.html` with plain HTML, CSS and JavaScript. There is no framework and no build step. When you open a room, a script copies its drawing, grows it to fill the screen and lifts a curved sheet away to show the project. Back plays it in reverse.
+
+The demos can be used with a keyboard, and the animations are switched off for visitors who ask for reduced motion.
 
 The typeface is Anek Latin, from Google Fonts. The site is hosted on GitHub Pages.
 
@@ -37,6 +39,10 @@ Open `index.html` in a browser, or start the small server that comes with it:
 ```
 
 Then open `http://localhost:8000`.
+
+## Use the code
+
+You're welcome to. The code has an [MIT licence](LICENSE). It doesn't cover my photos, screenshots, video, resume or writing, so please swap those for your own.
 
 ## Contact
 
