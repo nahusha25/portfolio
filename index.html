@@ -608,9 +608,6 @@
   .printer button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
   .contact .printer .said { margin: 10px 12px 0; font-size: 1rem; min-height: 1.5em; }
   html:not(.js) .printer button { display: none; }
-  #how { padding-bottom: clamp(60px, 6vw, 84px); }
-  #how .links { margin-top: 24px; }
-  footer a { text-decoration-color: #b9d3cc; } footer a:hover { background: #fff; color: var(--ink); } footer a:focus-visible { outline-color: #fff; }
   @media (max-width: 900px) { .reach { grid-template-columns: minmax(0, 1fr); } .printer { max-width: 380px; } }
 </style>
 <meta name="theme-color" content="#0b5d4b">
@@ -1117,16 +1114,6 @@
     </div>
   </section>
 
-  <section class="page plain" id="how">
-    <h2>How I built this</h2>
-    <div class="body">
-      <p>This whole site is one HTML file, with no framework, no libraries and no build step. The building and the demos are plain SVG, CSS and JavaScript.</p>
-      <p>When you open a room, the script copies that room's drawing and grows it until it fills the screen. Then a curved sheet lifts away to show the project, and your Back button walks you out again.</p>
-      <p>You're welcome to use the code. It has an MIT licence, which doesn't cover my photos, resume, screenshots or writing.</p>
-      <p class="links"><a class="button" href="https://github.com/nahusha25/portfolio" target="_blank" rel="noopener">See the code on GitHub</a></p>
-    </div>
-  </section>
-
   <section class="contact" id="contact">
     <svg class="skyline" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <path class="far" d="M0 220V120h70V80h60v60h50V60h46v80h70v-30h80v40h60V90h56v60h90v-44h50v60h330V96h60v44h50V50h40v90h70V84h70v70h60v-50h80v30h60V74h56v70h112v76z"/>
@@ -1163,7 +1150,7 @@
   </section>
 </main>
 
-<footer class="page">Nahusha R, Bangalore, 2027. <a href="#how">How I built this</a></footer>
+<footer class="page">Nahusha R, Bangalore, 2027</footer>
 <script>
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
